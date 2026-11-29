@@ -118,6 +118,16 @@ def schema_for(p):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
 
 
+def related_html(p):
+    """Every blog post ends with links to the AI automation service and all services."""
+    if not p.get("article"):
+        return ""
+    return ('<section class="band" style="padding-top:0"><div class="wrap"><div class="callout" style="max-width:68ch">'
+            '<p><strong>Want this done for your business?</strong> We design and build AI agents and automations for small and '
+            'mid-sized businesses in Kenya, East Africa and worldwide. See our <a href="{{/services/ai-automation/}}">AI automation services</a>, '
+            'browse <a href="{{/services/}}">all services</a> or check <a href="{{/pricing/}}">our prices</a>.</p></div></div></section>')
+
+
 def faq_html(p):
     if not p.get("faq"):
         return ""
@@ -179,6 +189,7 @@ def render(p):
 <main id="main">
 {head_block}
 {p['body']}
+{related_html(p)}
 {faq_html(p)}
 {'' if p.get('no_cta') else CTA}
 </main>

@@ -180,7 +180,7 @@ HOME_HERO = """<header class="hero">
 
 HOME_BODY = """<section class="band" style="padding-top:24px"><div class="wrap">
 <div class="sec-head"><p class="label">What we do</p><h2>One accountable team for everything digital</h2>
-<p class="lede">Most small businesses juggle a web designer, a freelance developer and an SEO contractor who never talk to each other. We put all four disciplines under one roof, one project manager and one invoice.</p></div>
+<p class="lede">Most small businesses juggle a web designer, a freelance developer and an SEO contractor who never talk to each other. We put all four disciplines under one roof, one project manager and one invoice. <a href="{{/services/}}">See all our services</a>, or start with <a href="{{/services/ai-automation/}}">AI automation</a>.</p></div>
 <div class="grid g4">""" + service_cards() + """</div>
 </div></section>
 
@@ -206,7 +206,7 @@ HOME_BODY = """<section class="band" style="padding-top:24px"><div class="wrap">
 <div class="edge"><h3>M-Pesa &amp; mobile money</h3><p>STK Push checkouts, Paybill and Till payments, and reconciliation with your orders.</p></div>
 <div class="edge"><h3>WhatsApp-first</h3><p>WhatsApp Business ordering, support bots and automated follow-ups.</p></div>
 <div class="edge"><h3>Light, fast sites</h3><p>Pages built to load on budget Android phones and slow connections.</p></div>
-<div class="edge"><h3>Local search</h3><p>Google Business Profile and "near me" SEO for Nairobi, Kampala, Dar and Kigali.</p></div>
+<div class="edge"><h3>Local search</h3><p>Google Business Profile and "near me" SEO for Nairobi, Kampala, Dar and Kigali. See our <a href="{{/services/digital-marketing-seo/}}">SEO and AEO services</a>.</p></div>
 </div>
 </div>
 </div></section>
@@ -292,8 +292,8 @@ WEB = service_page(
 
 SOFT = service_page(
  "services/software-development/", "Custom software & apps",
- "Custom Software Development for Small Businesses | Sahara Nova",
- "Custom software, MVP and mobile app development for small businesses. A senior offshore team in Nairobi, weekly sprints, your hours. From $8,000.",
+ "Custom Software Development for Small Businesses | Nairobi",
+ "MVPs, internal tools and mobile apps built in weekly sprints by a senior Nairobi team, with a demo link every Friday. MVPs from $8,000.",
  "Service · Custom software &amp; apps",
  "Custom software development for small businesses",
  "MVPs, internal tools and mobile apps, scoped tightly, built in weekly sprints and handed over with clean, documented code.",
@@ -371,15 +371,21 @@ SEO = service_page(
 
 AI = service_page(
  "services/ai-automation/", "AI & automation",
- "AI Automation Agency for Small Businesses | Sahara Nova",
- "AI agents and workflow automation for small businesses: email orders into Odoo, HubSpot CRM agents, support bots and lead intake. From $1,200.",
+ "AI Automation for Small Businesses in Kenya | Sahara Nova",
+ "AI agents and automation for SMEs in Kenya and East Africa: KES 5.4M in loan applications in week one, lead replies from ~5 days to instant. From $1,200.",
  "Service · AI &amp; automation",
- "AI automation for small businesses",
- "Give your team back the hours lost to copy-pasting, chasing and reporting. We automate the repetitive work and add AI where it pays for itself.",
+ "AI automation for small businesses in Kenya",
+ "AI agents and automations for small and mid-sized businesses in Kenya, East Africa and worldwide. We automate the repetitive work and add AI where it pays for itself.",
  {"name": "AI and business process automation", "type": "Business process automation", "from": "1200"},
  """<section class="band"><div class="wrap"><div class="grid g2" style="gap:48px">
 <div class="prose">
-<h2 style="margin-top:0">Automate the busywork, not the judgement</h2>
+<h2 style="margin-top:0">Results from agents we've built</h2>
+<div class="grid g2" style="gap:16px;margin:18px 0 8px">
+<div class="edge"><span class="fig">KES 5.4M</span><p>in loan top-up applications taken in during a Kenyan lender's first week with its AI agent. A credit analyst still makes every decision.</p></div>
+<div class="edge"><span class="fig">~5 days → instant</span><p>average reply time to new leads after a CRM agent took over first replies across WhatsApp, email, Instagram and Facebook.</p></div>
+</div>
+<p class="meta">Built by our founder, James, in a previous role as an implementation engineer. Client names withheld. <a href="{{/work/}}">Read the case studies</a>.</p>
+<h2>Automate the busywork, not the judgement</h2>
 <p>Most small businesses lose hours every week to manual tasks: moving leads from forms into a CRM, building the same weekly report, answering the same customer questions. We find those tasks, measure them and automate the ones with a clear payback. Our guide to <a href="{{/blog/which-processes-to-automate-with-ai/}}">choosing which processes to automate with AI</a> explains how.</p>
 <h3>Common automations we build</h3>
 <ul>
@@ -393,6 +399,8 @@ AI = service_page(
 </ul>
 <h3>Tools</h3>
 <p>We connect AI agents to the systems you already run, including Odoo ERP, HubSpot CRM, email and your website chat. We use Make, Zapier and n8n for fast, maintainable workflows, and write custom code with leading AI model APIs when a no-code tool isn't enough. Every automation ships with documentation and error alerts, so nothing fails silently.</p>
+<h3>Built for Kenyan and East African businesses</h3>
+<p>Our agents work where your customers already are: WhatsApp, SMS, Instagram and Facebook, in English or Swahili. They connect to M-Pesa payments, and they follow Kenya's Data Protection Act on consent and opt-outs. We work in person in Nairobi and remotely across East Africa and beyond. See <a href="{{/east-africa/}}">how we work with East African businesses</a> and <a href="{{/blog/ai-agents-for-lenders-kenya/}}">AI agents for lenders and SACCOs in Kenya</a>.</p>
 <h3>Responsible AI</h3>
 <p>We keep a human in the loop for anything customer-facing, minimise the personal data sent to AI services, and document which models and vendors process your data.</p>
 </div>
@@ -410,6 +418,8 @@ AI = service_page(
   ("Can you build AI agents for Odoo or HubSpot?", "Yes. We have built an agent that reads emailed orders, including PDFs and spreadsheets, checks stock and prepares quotations in Odoo for approval, and a HubSpot agent that follows up with leads, sets reminders and keeps the CRM up to date. See our <a href=\"{{/work/}}\">case studies</a>, our guide to <a href=\"{{/blog/automate-email-orders-into-odoo-with-ai/}}\">automating email orders into Odoo</a>, or our comparison of <a href=\"{{/blog/hubspot-breeze-vs-custom-ai-agent/}}\">HubSpot's own agents vs a custom agent</a>, or our <a href=\"{{/blog/hubspot-agent-builder/}}\">guide to HubSpot Agent Builder</a>."),
   ("Is our data safe with AI tools?", "We choose business-tier AI services that don't train on your data, minimise what's sent, and document every data flow. We sign a data processing agreement on request."),
   ("How do you measure ROI?", "Before building, we estimate hours saved per month. After launch, we track runs and time saved so you can see the payback."),
+  ("How much does AI automation cost in Kenya?", "Our Automation Sprint, covering one to two workflows, starts at $1,200. An AI assistant starts at $2,500, and a custom AI agent that acts in your ERP or CRM starts at $3,500. Kenyan clients pay the same published prices, in USD or KES by bank transfer. See our <a href=\"{{/pricing/}}\">pricing</a> and our guide to <a href=\"{{/blog/ai-automation-cost-kenya/}}\">AI automation costs in Kenya</a>."),
+  ("Do you only work with businesses in Kenya?", "No. We're based in Nairobi and work with businesses across East Africa and worldwide. Our working day overlaps 6–8 hours with the UK and Europe."),
   ("What does it cost to run an AI agent?", "Running costs are billed at cost: AI model usage, WhatsApp message fees and any automation plan such as Make, Zapier or n8n. Our AI Care Plan, from $250 a month, covers monitoring, fixes and updates. Our guide to <a href=\"{{/blog/ai-automation-cost-kenya/}}\">AI automation costs in Kenya</a> breaks down all three cost layers.")])
 
 WHY_KENYA_BODY = """<section class="band"><div class="wrap"><div class="grid g2" style="gap:48px">
@@ -684,7 +694,7 @@ WEBSITE_COST_KENYA_BODY = """<section class="band"><div class="wrap"><article cl
 <ul>
 <li><strong>Research before design.</strong> A cheaper site starts from a template. A custom site starts from what your customers search for and what they need to see before they call you.</li>
 <li><strong>Speed on real phones.</strong> Most Kenyan visitors arrive on mobile data and mid-range Android phones. Heavy themes and plugins load slowly on those connections, and visitors give up before the page appears.</li>
-<li><strong>SEO foundations.</strong> Page titles, structured data, a sitemap, internal links and Google Business Profile setup decide whether anyone finds the site at all.</li>
+<li><strong>SEO foundations.</strong> Page titles, structured data, a sitemap, internal links and Google Business Profile setup decide whether anyone finds the site at all. Our <a href="{{/services/digital-marketing-seo/}}">SEO and AEO services</a> cover all of it.</li>
 <li><strong>Content.</strong> Writing that answers real questions takes time. Many cheap quotes assume you'll supply all the text.</li>
 <li><strong>Integrations.</strong> M-Pesa checkout, WhatsApp ordering, a CRM or eTIMS-ready invoicing each add real engineering work.</li>
 </ul>
@@ -809,7 +819,7 @@ Authorization: Bearer ACCESS_TOKEN
 </article></div></section>"""
 
 WHATSAPP_BOTS_BODY = """<section class="band"><div class="wrap"><article class="prose">
-""" + BYLINE.format(date="3 November 2026", mins=9) + """
+""" + BYLINE.format(date="3 November 2026 · Updated 29 November 2026", mins=11) + """
 <p>WhatsApp is where many customers already are, which makes it an obvious place for an AI chatbot that answers questions, takes orders or qualifies leads. In the last year Meta has changed both the rules and the prices. AI providers are now restricted, and since 1 October 2026 service replies are no longer free beyond a monthly allowance. This guide sets out what's allowed, what it costs and how to design a bot that stays on the right side of both.</p>
 
 <h2>First: the WhatsApp Business app won't run an AI chatbot</h2>
@@ -836,10 +846,42 @@ WHATSAPP_BOTS_BODY = """<section class="band"><div class="wrap"><article class="
 <li><strong>Your replies inside the 24-hour window (service messages):</strong> the first 1,000 per phone number each month are free, then each one is charged.</li>
 <li><strong>Marketing, utility and authentication templates:</strong> charged per delivered message, by category and the recipient's country.</li>
 <li><strong>Utility templates sent inside the 24-hour window:</strong> charged since 1 October 2026. They used to be free.</li>
-<li><strong>Conversations started from a qualifying Click-to-WhatsApp ad:</strong> exempt from delivery charges for a limited period.</li>
+<li><strong>Conversations started from a qualifying Click-to-WhatsApp ad or Facebook Page button:</strong> free while that free entry point window is open, for up to 7 days.</li>
 </ul>
-<p>Paid service replies are priced at the same rate as utility messages in the recipient's market. For Kenya that's under half a US cent per reply: published reports put it at $0.0040–$0.0044. So a bot that sends 10,000 replies a month from one number pays for 9,000 of them, roughly $36–$40, before any fees your BSP adds and before the cost of the AI model itself.</p>
-<p class="meta">Sources: Meta pricing updates as reported by Tech-ish (1 October 2026) and Techpoint Africa (2026); MediaNama (30 September 2026). Rates vary by country and change regularly, so check Meta's current rate card before budgeting.</p>
+<p>Paid service replies are charged at the utility rate of the recipient's market. Prices depend on the <strong>customer's</strong> country code, not yours.</p>
+
+<h2>WhatsApp rates by country (from 1 October 2026)</h2>
+<div class="table-wrap"><table class="compact"><thead><tr><th>Market</th><th>Marketing</th><th>Utility &amp; service*</th></tr></thead><tbody>
+<tr><td>Kenya&dagger;</td><td class="num">$0.0225</td><td class="num">$0.0040</td></tr>
+<tr><td>South Africa</td><td class="num">$0.0379</td><td class="num">$0.0095</td></tr>
+<tr><td>India</td><td class="num">$0.0118</td><td class="num">$0.0014</td></tr>
+<tr><td>Brazil</td><td class="num">$0.0625</td><td class="num">$0.0068</td></tr>
+<tr><td>Peru</td><td class="num">$0.0703</td><td class="num">$0.0300</td></tr>
+<tr><td>United States</td><td class="num">Paused</td><td class="num">$0.0034</td></tr>
+</tbody></table></div>
+<p class="meta">USD per delivered message, before volume discounts. *Authentication templates cost the same as utility. &dagger;Kenya is in Meta&rsquo;s Rest of Africa pricing region. Source: Meta's WhatsApp Business Platform rate cards effective 1 October 2026. Meta's pricing documentation confirms the service-message rules, Kenya's place in the 40-market Rest of Africa group and Brazil's 0.68¢ utility rate. The full rate table is as published by FlowCall (rechecked 20 November 2026) and FormBeep (29 October 2026), which match. India and Brazil are now billed in local currency, and South Africa and India also have a higher "authentication-international" rate. Meta has paused marketing templates to US (+1) numbers since 1 April 2025. Checked 29 November 2026.</p>
+<p>Two things stand out. Utility, authentication and paid service messages share one rate in each market, and marketing costs several times more everywhere. In Kenya a marketing template costs over five times a utility message.</p>
+
+<h2>Worked examples: what a WhatsApp bot costs per month</h2>
+<h3>1. A support bot</h3>
+<p>One phone number sends 3,000 service replies and 500 order-update templates (utility) a month. The first 1,000 replies are free, so you pay for 2,000 replies plus 500 templates, which is 2,500 messages at the utility rate:</p>
+<div class="table-wrap"><table class="compact"><thead><tr><th>Customers in</th><th>Per month</th></tr></thead><tbody>
+<tr><td>Kenya</td><td class="num">$10.00</td></tr>
+<tr><td>India</td><td class="num">$3.50</td></tr>
+<tr><td>United States</td><td class="num">$8.50</td></tr>
+<tr><td>Brazil</td><td class="num">$17.00</td></tr>
+<tr><td>South Africa</td><td class="num">$23.75</td></tr>
+<tr><td>Peru</td><td class="num">$75.00</td></tr>
+</tbody></table></div>
+<h3>2. A sales bot that sends product images</h3>
+<p>A Kenyan shop sends 1,000 marketing templates a month with product photos, and its bot sends 6,000 replies, including images and catalogue links. Meta's rate card prices each delivered message by category and market, with no separate charge for images or documents:</p>
+<ul>
+<li>1,000 marketing templates × $0.0225 = <strong>$22.50</strong></li>
+<li>5,000 billable replies (6,000 minus 1,000 free) × $0.0040 = <strong>$20.00</strong></li>
+<li>Meta total: <strong>$42.50 a month</strong>. The same bot messaging customers in South Africa would cost $85.40.</li>
+</ul>
+<h3>3. What these examples leave out</h3>
+<p>Add your Business Solution Provider's fees, if you use one, and the cost of the AI model that writes the replies, which your AI provider charges separately by usage. For a busy bot, the AI model can cost more than Meta's message fees, so ask for both in any quote.</p>
 <p>Two practical consequences: a chatty bot that splits one answer into five messages costs five times as much, and an account with no payment method stops delivering service replies once the free 1,000 run out.</p>
 
 <h2>Designing a bot that works and stays compliant</h2>
@@ -1004,10 +1046,10 @@ AI_COST_KENYA_BODY = """<section class="band"><div class="wrap"><article class="
 """
 
 AGENT_BUILDER_BODY = """<section class="band"><div class="wrap"><article class="prose">
-""" + BYLINE.format(date="16 November 2026", mins=7) + """
-<div class="callout"><p><strong>Short answer:</strong> Agent Builder is HubSpot&rsquo;s no-code tool for creating your own AI agents inside HubSpot. It comes with Professional and Enterprise editions, reaches tools outside HubSpot through a fixed list of connectors plus Zapier, and runs on HubSpot Credits at $10 per 1,000. It&rsquo;s a good fit when the whole job lives in HubSpot and those connectors. When the process depends on an ERP, a credit system or an in-house database, or needs strictly enforced steps and approvals, a custom agent is usually the better build.</p></div>
+""" + BYLINE.format(date="16 November 2026 · Updated 29 November 2026", mins=9) + """
+<div class="callout"><p><strong>Short answer:</strong> Agent Builder is HubSpot&rsquo;s no-code tool for creating your own AI agents inside HubSpot. It&rsquo;s available on Starter, Professional and Enterprise editions of the main Hubs, reaches tools outside HubSpot through a fixed list of connectors plus Zapier, and runs on HubSpot Credits at $10 per 1,000. It&rsquo;s a good fit when the whole job lives in HubSpot and those connectors. When the process depends on an ERP, a credit system or an in-house database, or needs strictly enforced steps and approvals, a custom agent is usually the better build.</p></div>
 
-<p>HubSpot opened Agent Hub, its home for AI agents, to public beta in July 2026 for Professional and Enterprise customers. Agent Builder is the part of it most teams ask us about, and the question is usually the same: can you build the agent you need without leaving HubSpot? Often, yes. This guide covers what Agent Builder can do, where its limits are, and how to decide quickly.</p>
+<p>HubSpot opened Agent Hub, its home for AI agents, to public beta in July 2026 for Professional and Enterprise customers, and its help centre now lists Starter editions too. Agent Builder is the part of it most teams ask us about, and the question is usually the same: can you build the agent you need without leaving HubSpot? Often, yes. This guide covers what Agent Builder can do, where its limits are, and how to decide quickly.</p>
 
 <h2>What is HubSpot Agent Builder?</h2>
 <p>HubSpot groups its AI features under the Breeze name. Agent Hub is where agents live: HubSpot&rsquo;s pre-built agents, such as the customer and prospecting agents, alongside any agents you create yourself. Agent Builder is the no-code tool for creating your own. You describe the job, give the agent instructions and knowledge, choose which tools it may use, and set how much freedom it has to act.</p>
@@ -1027,8 +1069,23 @@ AGENT_BUILDER_BODY = """<section class="band"><div class="wrap"><article class="
 <li><strong>Systems off the connector list.</strong> Most ERPs, including Odoo, lenders&rsquo; credit systems and in-house databases aren&rsquo;t supported connectors. Zapier can sometimes bridge the gap, but it adds another dependency, and each Zapier MCP tool call uses two Zapier tasks.</li>
 <li><strong>Strictly enforced steps.</strong> Agent Builder steers behaviour through instructions and settings. A fixed sequence of qualifying questions, an approval before any commitment, or a hard rule about exactly when a person takes over live in prompts, not code. A custom agent can enforce them in code.</li>
 <li><strong>One conversation across the whole business.</strong> When a single conversation has to check stock in an ERP, create an order, update the CRM and alert a person, it is often simpler to build one agent with direct access to each system than to chain connectors.</li>
-<li><strong>Editions below Professional.</strong> Agent Hub and Agent Builder need a Professional or Enterprise edition. If you&rsquo;re on Starter, or your customer data is split across tools, compare the cost of upgrading with the cost of building.</li>
+<li><strong>Limits that vary by edition.</strong> Agent Builder works on Starter, Professional and Enterprise editions of Marketing, Sales, Service, Data and Content Hub, but Starter accounts trigger agents from simpler automations rather than full workflows, and Starter includes only 500 credits a month. HubSpot&rsquo;s ready-made customer agent still needs Professional or Enterprise.</li>
 </ul>
+
+<h2>How to build an agent in Agent Builder, step by step</h2>
+<ol>
+<li><strong>Check access.</strong> A Super Admin turns on HubSpot&rsquo;s generative AI settings (including CRM data and Breeze Assistant access). You need Super Admin or Agent Builder permission.</li>
+<li><strong>Create the agent.</strong> Go to Agents &rsaquo; Agent Hub, then choose Create &rsaquo; Agents. Alternatively, describe the agent to Breeze Assistant and it drafts one for you to refine.</li>
+<li><strong>Write the instructions:</strong> the agent&rsquo;s role, goal, approach and expected output.</li>
+<li><strong>Add actions</strong> from the HubSpot, Default or MCP tabs. Default actions include web browsing and reading or writing CRM records, and MCP connects supported outside tools.</li>
+<li><strong>Add knowledge,</strong> such as knowledge vaults, your brand kit and ideal customer profiles, so the agent has the context on every run.</li>
+<li><strong>Define inputs,</strong> such as the CRM record the agent works on.</li>
+<li><strong>Set access:</strong> who can use and edit the agent.</li>
+<li><strong>Test it.</strong> HubSpot says testing doesn&rsquo;t consume credits. Check the output, refine the instructions and test again.</li>
+<li><strong>Check costs and set limits.</strong> Run history shows estimated credits per run, and you can cap monthly runs.</li>
+<li><strong>Publish and run it</strong> from a workflow (Professional and Enterprise) or an automation (Starter), or add it to CRM record cards.</li>
+</ol>
+<p class="meta">Source: HubSpot Knowledge Base, &ldquo;Create and customize agents in the agent builder&rdquo; (updated 13 October 2026) and &ldquo;Build agents with Breeze Assistant&rdquo; (updated 21 October 2026). Checked 29 November 2026.</p>
 
 <h2>What do agents cost to run?</h2>
 <p>Agents run on HubSpot Credits, priced at $10 per 1,000 credits ($0.01 each).</p>
@@ -1036,9 +1093,12 @@ AGENT_BUILDER_BODY = """<section class="band"><div class="wrap"><article class="
 <tr><td>Customer agent: one resolved text conversation</td><td class="num">50</td><td class="num">$0.50</td></tr>
 <tr><td>Customer agent: one minute of voice (beta)</td><td class="num">50</td><td class="num">$0.50</td></tr>
 <tr><td>Prospecting agent: outreach recommended for one lead</td><td class="num">100</td><td class="num">$1.00</td></tr>
+<tr><td>Data agent: one response for one record</td><td class="num">10</td><td class="num">$0.10</td></tr>
+<tr><td>AI action in a workflow</td><td class="num">10</td><td class="num">$0.10</td></tr>
+<tr><td>Custom agents (beta): one action unit</td><td class="num">1</td><td class="num">$0.01</td></tr>
 </tbody></table></div>
-<p>The monthly allowance for most Hubs is 500 credits on Starter, 3,000 on Professional and 5,000 on Enterprise. A conversation counts as resolved when the agent handles it and it isn&rsquo;t handed to a person within 72 hours. Run the numbers at your own volumes before you commit either way.</p>
-<p class="meta">Source: HubSpot Product and Services Catalog and HubSpot&rsquo;s customer agent page, checked 28 October 2026. HubSpot changes pricing often, so confirm current rates before you budget.</p>
+<p>A custom agent&rsquo;s cost per run depends on how many action units its work needs, so run it in test, then check the estimate in Run history before you switch it on. The monthly allowance for most Hubs is 500 credits on Starter, 3,000 on Professional and 5,000 on Enterprise (Data Hub and Customer Platform include more). Allowances don&rsquo;t add up across products: you get the highest one that applies. A customer-agent conversation counts as resolved when the agent handles it and it isn&rsquo;t handed to a person within 72 hours.</p>
+<p class="meta">Source: HubSpot Product and Services Catalog (credits rate sheet) and HubSpot&rsquo;s customer agent page, checked 29 November 2026. Customers on HubSpot&rsquo;s flexible seats-and-credits pricing have different rates. HubSpot changes pricing often, so confirm current rates before you budget.</p>
 
 <h2>When is Agent Builder enough?</h2>
 <ul>
@@ -1142,6 +1202,15 @@ AI_AUDIT_BODY = """<section class="band"><div class="wrap"><article class="prose
 <li><strong>Systems and data:</strong> where the inputs live, and whether those tools have an API.</li>
 </ul>
 <p>Sitting with the person who does the work for an hour usually tells you more than a workshop. You'll find the workarounds, the spreadsheet that holds everything together, and the step that only one person knows.</p>
+
+<h2>What is AI-led process discovery, and which tools do it?</h2>
+<p><strong>AI-led process discovery uses software to map how work really happens, either from your systems' event logs (process mining) or from recorded desktop activity (task mining), then highlights repetitive steps worth automating. Established tools include Celonis, SAP Signavio, UiPath, Microsoft Power Automate Process Mining, Mimica and Skan.ai.</strong></p>
+<ul>
+<li><strong>Process mining, from system logs:</strong> Celonis, SAP Signavio Process Intelligence, UiPath Process Mining, Microsoft Power Automate Process Mining, IBM Process Mining and Apromore, which has a free Community Edition.</li>
+<li><strong>Task mining, from desktop activity:</strong> Mimica and Skan.ai, which capture work across applications and use AI to build process maps, plus the task-mining modules from UiPath, Celonis and Microsoft.</li>
+</ul>
+<p>These tools are built for large organisations with high volumes and well-logged systems. For most small businesses, an hour shadowing the person who does the work, plus a simple log of volumes and time per task (Step 1 above), finds the same opportunities for far less. Consider a discovery tool once you have many people doing the same process across several systems.</p>
+<p class="meta">Sources: Superkind, "The best AI tools for process mining in 2026" (23 August 2026); Mimica, "Top 10 task mining tools in 2026" (21 September 2026). Both publishers sell related products. Checked 29 November 2026.</p>
 
 <h2>Step 2: score each candidate</h2>
 <p>A good automation candidate scores well on most of these:</p>
@@ -1292,21 +1361,24 @@ EAST_AFRICA_FAQ = [
  ("Can you build a WhatsApp chatbot for my business?", "Yes. We build WhatsApp Business ordering flows, automated replies and AI assistants that answer in English or Swahili and hand over to your team when needed."),
 ]
 
-WEB["updated"] = SEO["updated"] = "2026-10-28"
+WEB["updated"] = "2026-10-28"
+SEO["updated"] = "2026-11-29"
+AI["updated"] = "2026-11-29"
+SOFT["updated"] = "2026-11-29"
 
 PAGES = [
- dict(path="", updated="2026-10-28", title="Digital Agency for Small Businesses | Sahara Nova, Nairobi",
+ dict(path="", updated="2026-11-29", title="Digital Agency for Small Businesses | Sahara Nova, Nairobi",
       description="A digital agency for small businesses, based in Nairobi: websites, custom software, SEO and AI automation for clients worldwide. Your hours, fixed prices.",
       h1="The Nairobi digital agency that works your hours", hero=HOME_HERO, body=HOME_BODY, faq=HOME_FAQ,
       faq_title="Questions small businesses ask us"),
- dict(path="services/", updated="2026-10-28", title="Web, Software, SEO & AI for Small Businesses | Sahara Nova",
+ dict(path="services/", updated="2026-11-29", title="Web, Software, SEO & AI for Small Businesses | Sahara Nova",
       description="Web design and development, custom software and apps, SEO and digital marketing, and AI automation for small and mid-sized businesses, from one team in Nairobi.",
       eyebrow="Services", h1="Everything digital, from one team",
       lede="Four disciplines, one project lead, one invoice. Start with the service you need most and add the others when you're ready.",
       crumbs=[("/services/", "Services")], body=SERVICES_BODY),
  WEB, SOFT, SEO, AI,
- dict(path="why-kenya/", updated="2026-10-28", title="Hire Developers in Kenya: Why Teams Choose Nairobi | Sahara Nova",
-      description="Why hire developers in Kenya: 6–8 hours of overlap with Europe, English-first teams, 40–60% lower costs and Nairobi's deep tech talent pool.",
+ dict(path="why-kenya/", updated="2026-11-29", title="Hire Developers in Kenya: Costs, Time Zones and Vetting",
+      description="Why teams hire developers in Kenya: 6–8 hours of overlap with Europe, English-first communication, lower rates, and a checklist for vetting an agency.",
       eyebrow="Why Kenya", h1="Why hire a development team in Kenya?",
       lede="Time zone overlap with Europe, English as a working language, and rates well below onshore agencies. Here is what working with developers in Nairobi looks like in practice.",
       crumbs=[("/why-kenya/", "Why Kenya")], body=WHY_KENYA_BODY,
@@ -1324,8 +1396,8 @@ PAGES = [
       lede="A Nairobi team building fast websites, M-Pesa-ready apps, WhatsApp automation and local SEO for businesses in Kenya, Uganda, Tanzania and Rwanda.",
       crumbs=[("/east-africa/", "Kenya & East Africa")], body=EAST_AFRICA_BODY, faq=EAST_AFRICA_FAQ,
       area=["Kenya", "Uganda", "Tanzania", "Rwanda"]),
- dict(path="pricing/", updated="2026-10-28", title="Website & Software Development Pricing | Sahara Nova",
-      description="Published prices for small business websites (from $1,500), e-commerce, MVPs, SEO (from $900) and AI agents (from $3,500). Fixed quotes after a free call.",
+ dict(path="pricing/", updated="2026-11-29", title="Website, Software & AI Automation Pricing | Sahara Nova",
+      description="Prices before you call: websites from $1,500, SEO & AEO from $900, automation from $1,200, AI agents from $3,500. Fixed quote 2 working days after a call.",
       eyebrow="Pricing", h1="Transparent pricing, fixed quotes",
       lede="Published starting prices, so you know if we fit your budget before you pick up the phone.",
       crumbs=[("/pricing/", "Pricing")], body=PRICING_BODY, faq=PRICING_FAQ),
@@ -1352,22 +1424,25 @@ PAGES = [
       crumbs=[("/blog/", "Blog"), ("/blog/outsourcing-web-development-to-kenya/", "Outsourcing to Kenya")],
       article={"date": "2026-09-23", "modified": "2026-10-28"}, body=ARTICLE_BODY),
  dict(path="blog/whatsapp-ai-chatbot-rules-and-costs-2026/",
-      title="WhatsApp AI Chatbots in 2026: Rules and Costs | Sahara Nova",
-      description="What's allowed for WhatsApp AI chatbots in 2026, what they cost since October's pricing change, messaging limits, and how to design a compliant bot.",
+      title="WhatsApp Chatbot Costs 2026: Rates by Country and Rules",
+      description="What a WhatsApp chatbot costs since 1 Oct 2026: Meta's rates for Kenya, Brazil, India, Peru, South Africa and the US, worked examples and the rules.",
       eyebrow="Guide", h1="WhatsApp AI chatbots in 2026: rules, costs and what's not allowed",
       lede="Meta has changed both the rules and the prices for WhatsApp bots. Here's what's allowed, what it costs and how to build one that stays compliant.",
       crumbs=[("/blog/", "Blog"), ("/blog/whatsapp-ai-chatbot-rules-and-costs-2026/", "WhatsApp AI chatbots 2026")],
-      article={"date": "2026-11-03"}, body=WHATSAPP_BOTS_BODY,
+      article={"date": "2026-11-03", "modified": "2026-11-29"}, body=WHATSAPP_BOTS_BODY,
       faq=[("Are AI chatbots banned on WhatsApp?", "General-purpose AI assistants, where the AI itself is the product, have been barred from the WhatsApp Business Platform since 15 January 2026. Business chatbots that support your own products and customers, such as order, booking, support and lead-qualification bots, are still allowed."),
-           ("How much does a WhatsApp chatbot cost to run?", "Since 1 October 2026, each phone number gets 1,000 free service replies a month, then each reply is charged at the local utility rate, under half a US cent in Kenya. Template messages are charged per message by category and country. Add your provider's fees and the AI model's cost."),
+           ("How much does a WhatsApp chatbot cost to run?", "Since 1 October 2026, each phone number gets 1,000 free service replies a month, then each reply is charged at the local utility rate: $0.0040 in Kenya, $0.0034 in the US and $0.0095 in South Africa. Template messages are charged per message by category and country. A support bot sending 3,000 replies and 500 order updates a month costs about $10 in Meta fees for Kenyan customers, plus provider fees and AI model costs."),
+           ("What affects how much a WhatsApp chatbot costs?", "Four things: your customers' country, because Meta prices by the recipient's country code; the message category, with marketing templates the most expensive; your volume, since each number gets 1,000 free service replies a month and utility rates fall at higher volume tiers; and costs outside Meta, namely your provider's fees and the AI model that writes the replies."),
+           ("Do AI replies, images or videos cost more on WhatsApp?", "Not in Meta's fees. Meta's rate card prices each delivered message by category and country, whether it's text, an image or a document, and it doesn't charge differently for AI-written replies. The AI model itself is a separate cost from your AI provider, billed by usage."),
+           ("How much does a custom WhatsApp sales bot cost to build?", "With us, an AI assistant starts from $2,500, and a custom AI agent that acts in your CRM, ERP or booking system starts from $3,500. Running costs (Meta's message fees, the AI model and any automation plan) are passed through at cost, and our AI Care Plan, from $250 a month, covers monitoring and updates. See our <a href=\"{{/pricing/}}\">pricing</a>."),
            ("Can I use the free WhatsApp Business app for an AI chatbot?", "No. The Business app is for manual replies with simple automations. An AI chatbot needs the WhatsApp Business Platform (API), through Meta's Cloud API or a Business Solution Provider.")]),
  dict(path="blog/automate-email-orders-into-odoo-with-ai/",
-      title="How to Automate Email Orders Into Odoo With AI | Sahara Nova",
-      description="Turn order emails, PDFs and spreadsheets into Odoo quotations with AI: what Odoo does natively, the flow that works, matching, approvals and API changes.",
+      title="Automate Email Orders in Odoo With AI: A Practical Guide",
+      description="Turn emailed orders, PDFs and spreadsheets into Odoo quotations automatically, with stock checks, human approval and no re-keying. The setup that works.",
       eyebrow="Guide", h1="How to automate email orders into Odoo with AI",
       lede="What Odoo handles on its own, the flow we use for an order agent, and the design decisions that keep bad orders out of your system.",
       crumbs=[("/blog/", "Blog"), ("/blog/automate-email-orders-into-odoo-with-ai/", "Email orders into Odoo")],
-      article={"date": "2026-10-30"}, body=ODOO_ORDERS_BODY,
+      article={"date": "2026-10-30", "modified": "2026-11-29"}, body=ODOO_ORDERS_BODY,
       faq=[("Can Odoo create sales orders from emails automatically?", "An email alias can turn an incoming email into a record, but it won't read the order lines and build a quotation. For that you need a third-party app or a custom AI agent connected to Odoo's API."),
            ("Should an AI agent confirm orders in Odoo on its own?", "Not at first. Have the agent create quotations and a person approve them. Confirming starts your delivery and invoicing workflow, so widen the agent's autonomy only when approvers rarely need to edit its quotations."),
            ("Which Odoo plan do I need to connect an AI agent?", "On Odoo Online, external API access requires the Custom plan; it isn't available on One App Free or Standard. Odoo.sh and on-premise installations can use the API. New integrations should use the JSON-2 API.")]),
@@ -1383,43 +1458,44 @@ PAGES = [
            ("Do I need AI, or is normal automation enough?", "If the inputs are structured, such as form fields or payment statuses, a rule-based workflow in Make, Zapier or n8n is usually cheaper and more predictable. Use AI where a person currently has to read free text, such as emails, documents or chat messages, or where multi-step work spans several systems."),
            ("What results have AI agents produced for Kenyan businesses?", "Two confirmed results from our own projects: a loan top-up agent for a digital lender took in KES 5.4M in applications in its first week, and a CRM sales agent cut average reply time to new leads from about five days to instant.")]),
  dict(path="blog/hubspot-agent-builder/",
-      title="HubSpot Agent Builder: What It Can and Can't Do (2026)",
-      description="What HubSpot's Agent Builder can and can't do in 2026: connectors, credit costs, editions, and when a custom AI agent is the better build.",
-      eyebrow="Guide", h1="HubSpot Agent Builder: what it can and can't do",
+      title="HubSpot Agent Builder: Steps, Credit Costs and Limits (2026)",
+      description="How to build an agent in HubSpot Agent Builder, which editions include it, what it costs in credits, and when a custom AI agent is the better build.",
+      eyebrow="Guide", h1="HubSpot Agent Builder: how it works, what it costs and its limits",
       lede="The honest limits of building agents inside HubSpot: what the connectors cover, what agents cost to run, and the point where a custom agent makes more sense.",
       crumbs=[("/blog/", "Blog"), ("/blog/hubspot-agent-builder/", "HubSpot Agent Builder")],
-      article={"date": "2026-11-16"}, body=AGENT_BUILDER_BODY,
-      faq=[("Is HubSpot Agent Builder free to use?", "It is included with Professional and Enterprise editions rather than sold separately, but agents consume HubSpot Credits when they run, priced at $10 per 1,000. Each edition includes a monthly allowance: 3,000 credits on Professional and 5,000 on Enterprise. Prices checked 28 October 2026."),
+      article={"date": "2026-11-16", "modified": "2026-11-29"}, body=AGENT_BUILDER_BODY,
+      faq=[("Is HubSpot Agent Builder free to use?", "It's included with Starter, Professional and Enterprise editions of the main Hubs rather than sold separately, but agents consume HubSpot Credits when they run, priced at $10 per 1,000. Each edition includes a monthly allowance: 500 credits on Starter, 3,000 on Professional and 5,000 on Enterprise. HubSpot says testing an agent doesn't use credits. Checked 29 November 2026."),
+           ("How do I create an agent in HubSpot Agent Builder?", "Go to Agents, then Agent Hub, and choose Create, then Agents (or ask Breeze Assistant to draft one). Write the instructions, add actions and knowledge, define inputs, test without using credits, then publish and run it from a workflow, an automation or a CRM record card. You need Super Admin or Agent Builder permission."),
            ("Can an Agent Builder agent connect to my ERP or database?", "Only through HubSpot&rsquo;s supported connectors, such as Gmail, Google Calendar, Slack, Notion, Asana, Gong and Xero, or through Zapier. Most ERPs, including Odoo, credit systems and in-house databases are not on the list and need a Zapier workaround or a custom integration."),
            ("Is Agent Builder the same as Breeze?", "No. Breeze is HubSpot&rsquo;s umbrella brand for its AI. Agent Hub is where pre-built and custom agents are managed, and Agent Builder is the no-code tool inside it for creating your own agents."),
            ("When should I build a custom AI agent instead of using Agent Builder?", "When the process depends on systems outside HubSpot&rsquo;s connector list, needs strictly enforced steps and approvals, or must span several business systems in one conversation. A custom agent can still write its results back into HubSpot, so the two work together.")]),
  dict(path="blog/hubspot-breeze-vs-custom-ai-agent/",
-      title="HubSpot Breeze Agents vs a Custom AI Agent | Sahara Nova",
-      description="HubSpot's Breeze agents or a custom AI agent? What each costs in 2026, when HubSpot's own agents are enough, and when a custom agent pays off.",
+      title="HubSpot Breeze vs Custom AI Agent: Costs and Fit (2026)",
+      description="HubSpot's customer agent costs $0.50 per resolved chat. See when Breeze agents are enough, when a custom AI agent pays off, and how to compare costs.",
       eyebrow="Guide", h1="HubSpot's AI agents vs a custom AI agent: which do you need?",
       lede="An honest comparison of what HubSpot's built-in agents do and cost today, and the specific cases where a custom agent is worth building.",
       crumbs=[("/blog/", "Blog"), ("/blog/hubspot-breeze-vs-custom-ai-agent/", "HubSpot vs custom agent")],
-      article={"date": "2026-10-28", "modified": "2026-11-16"}, body=BREEZE_VS_CUSTOM_BODY,
+      article={"date": "2026-10-28", "modified": "2026-11-29"}, body=BREEZE_VS_CUSTOM_BODY,
       faq=[("How much does HubSpot's customer agent cost?", "It runs on HubSpot Credits: 50 credits ($0.50) per resolved text conversation and 50 credits per minute of voice (beta), on top of a Professional or Enterprise subscription. Each edition includes a monthly credit allowance. Prices checked 28 October 2026."),
            ("Can HubSpot's AI agents connect to other systems?", "Yes, through a list of supported connectors such as Gmail, Slack, Notion, Asana, Gong and Xero, and through Zapier. Systems outside that list, such as many ERPs or in-house databases, usually need Zapier or a custom integration."),
            ("When should I build a custom AI agent instead of using HubSpot's?", "When the process depends on systems HubSpot can't reach directly, needs strictly enforced steps and approvals, or spans several business systems in one conversation. Compare build and running costs with your credit spend at real volumes.")]),
  dict(path="blog/which-processes-to-automate-with-ai/",
-      title="Which Processes Should You Automate With AI? | Sahara Nova",
-      description="A practical AI automation audit for small businesses: map the process, score candidates, and choose between simple automation, an AI step or an AI agent.",
+      title="Which Processes to Automate With AI: A 5-Step Audit",
+      description="Find the processes worth automating: map the work, score each task, then pick a rule, an AI step or an agent. Includes AI process discovery tools.",
       eyebrow="Guide", h1="Which processes should you automate with AI? A practical audit",
       lede="Most AI projects that disappoint started with the tool instead of the process. Here's how to choose what to automate, and how, before you spend anything.",
       crumbs=[("/blog/", "Blog"), ("/blog/which-processes-to-automate-with-ai/", "What to automate with AI")],
-      article={"date": "2026-10-27"}, body=AI_AUDIT_BODY,
+      article={"date": "2026-10-27", "modified": "2026-11-29"}, body=AI_AUDIT_BODY,
       faq=[("Which business processes are best to automate with AI?", "Frequent, digital processes with stable steps, connectable systems and mistakes that are easy to catch. Use AI specifically where a person currently has to read free text, such as emails, documents or chat messages."),
            ("Do I need AI, or is normal automation enough?", "If the inputs are already structured, such as form fields or payment statuses, a rule-based workflow in Make, Zapier, n8n or your CRM is usually cheaper and more predictable. Add AI only for unstructured inputs or conversations."),
            ("When should a business not automate a process?", "When the process isn't agreed or keeps changing, happens rarely, has costly mistakes no one reviews, runs on tools without an API, or has no measurable benefit.")]),
  dict(path="blog/ai-agents-for-lenders-kenya/",
-      title="AI Agents for Digital Lenders & SACCOs in Kenya | Sahara Nova",
-      description="How a WhatsApp AI agent took in KES 5.4M in loan top-up applications in a week: the flow, human-in-the-loop credit decisions and compliance basics.",
+      title="AI Agents for Lenders & SACCOs in Kenya: KES 5.4M Case",
+      description="A WhatsApp AI agent took in KES 5.4M in loan top-up applications in its first week. The flow, where analysts decide, and Kenya's compliance rules.",
       eyebrow="Guide", h1="AI agents for digital lenders and SACCOs in Kenya",
       lede="How a top-up agent finds good borrowers, qualifies them on WhatsApp and hands complete applications to your credit team.",
       crumbs=[("/blog/", "Blog"), ("/blog/ai-agents-for-lenders-kenya/", "AI agents for lenders")],
-      article={"date": "2026-10-27", "modified": "2026-11-16"}, body=LENDER_AGENTS_BODY,
+      article={"date": "2026-10-27", "modified": "2026-11-29"}, body=LENDER_AGENTS_BODY,
       faq=[("Can an AI agent approve loans?", "It shouldn't. In the agents we build, the AI finds eligible customers, makes the offer and collects a complete application, and a credit analyst makes every lending decision."),
            ("Can lenders use WhatsApp for loan applications?", "Check first. Meta's WhatsApp Business Policy prohibits promoting payday loans, paycheck advances, peer-to-peer lending and debt collection on WhatsApp, regardless of licences. If your product could fall into those categories, use your app, USSD or a web form for the conversation instead."),
            ("Can a repayment reminder include an M-Pesa prompt?", "It's not practical. An STK Push prompt expires in well under a minute, so a prompt sent with a reminder usually times out unseen. Send the reminder with Paybill details, and trigger the prompt only when the customer asks to pay.")]),
