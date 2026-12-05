@@ -180,7 +180,7 @@ HOME_HERO = """<header class="hero">
 
 HOME_BODY = """<section class="band" style="padding-top:24px"><div class="wrap">
 <div class="sec-head"><p class="label">What we do</p><h2>One accountable team for everything digital</h2>
-<p class="lede">Most small businesses juggle a web designer, a freelance developer and an SEO contractor who never talk to each other. We put all four disciplines under one roof, one project manager and one invoice. <a href="{{/services/}}">See all our services</a>, or start with <a href="{{/services/ai-automation/}}">AI automation</a>.</p></div>
+<p class="lede">Most small businesses juggle a web designer, a freelance developer and an SEO contractor who never talk to each other. We put all four disciplines under one roof, one project manager and one invoice. <a href="{{/services/}}">See all our services</a>, or start with <a href="{{/services/ai-automation/}}">AI automation</a>, such as <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">turning emailed orders into Odoo quotations</a>.</p></div>
 <div class="grid g4">""" + service_cards() + """</div>
 </div></section>
 
@@ -203,8 +203,8 @@ HOME_BODY = """<section class="band" style="padding-top:24px"><div class="wrap">
 <p class="lede">Our home market has its own needs: M-Pesa checkouts, WhatsApp-first customers, patchy mobile data and Android phones on 3G. We design for all of it, and we can meet you in person in Nairobi.</p>
 <div class="btn-row"><a class="btn" href="{{/east-africa/}}">Work with us in East Africa</a></div></div>
 <div class="grid g2" style="gap:16px">
-<div class="edge"><h3>M-Pesa &amp; mobile money</h3><p>STK Push checkouts, Paybill and Till payments, and reconciliation with your orders.</p></div>
-<div class="edge"><h3>WhatsApp-first</h3><p>WhatsApp Business ordering, support bots and automated follow-ups.</p></div>
+<div class="edge"><h3>M-Pesa &amp; mobile money</h3><p>STK Push checkouts, Paybill and Till payments, and reconciliation with your orders. Read our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa STK Push guide</a>.</p></div>
+<div class="edge"><h3>WhatsApp-first</h3><p>WhatsApp Business ordering, support bots and automated follow-ups. See <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">what a WhatsApp chatbot costs in Kenya</a>.</p></div>
 <div class="edge"><h3>Light, fast sites</h3><p>Pages built to load on budget Android phones and slow connections.</p></div>
 <div class="edge"><h3>Local search</h3><p>Google Business Profile and "near me" SEO for Nairobi, Kampala, Dar and Kigali. See our <a href="{{/services/digital-marketing-seo/}}">SEO and AEO services</a>.</p></div>
 </div>
@@ -246,10 +246,10 @@ def deliverables(items):
 
 WEB = service_page(
  "services/web-development/", "Web design & development",
- "Web Design & Development for Small Businesses | Sahara Nova",
- "Custom website design and development for small businesses: fast, SEO-ready sites, Shopify and WooCommerce stores and web apps. Fixed prices from $1,500.",
+ "Website Developer in Kenya & East Africa | Sahara Nova",
+ "Websites, online stores and web apps for businesses in Kenya and East Africa: fast on mobile, SEO-ready and M-Pesa-ready. Fixed prices from $1,500.",
  "Service · Web design &amp; development",
- "Web design and development for small businesses",
+ "Website development for businesses in Kenya and East Africa",
  "Fast, search-ready websites and online stores that bring in enquiries, built by a senior team in Nairobi at a fixed price.",
  {"name": "Web design and development", "type": "Website design and development", "from": "1500"},
  """<section class="band"><div class="wrap"><div class="grid g2" style="gap:48px">
@@ -277,7 +277,11 @@ WEB = service_page(
 <div class="plan"><h3>E-commerce Website</h3><div class="price">$4,500 <small>from</small></div><ul><li>Shopify or WooCommerce</li><li>Up to 50 products loaded</li><li>Payments, shipping, product schema</li></ul></div>
 </div>
 </div></div></section>
-<section class="band alt"><div class="wrap"><div class="sec-head"><p class="label">Included in every build</p><h2>The details that make a site rank and convert</h2></div>""" +
+<section class="band alt"><div class="wrap"><div class="sec-head"><p class="label">Included in every build</p><h2>How much does a website cost in Kenya?</h2>
+<p>Our fixed packages start at $1,500 for a Website Launch site, with Growth and E-commerce Website packages above it, all priced in USD and payable in KES by bank transfer. For the wider market, from KES 15,000 template sites to custom builds, and the yearly costs to budget for after launch, read our guide to <a href="{{/blog/website-cost-in-kenya/}}">how much a website costs in Kenya in 2026</a>. Full package details are on our <a href="{{/pricing/}}">pricing page</a>.</p>
+<p>We build for businesses across Nairobi, Kenya and East Africa, and for clients abroad. Need more than a website? See our <a href="{{/services/ai-automation/}}">AI automation services</a> and <a href="{{/east-africa/}}">how we work with East African businesses</a>.</p>
+
+<h2>The details that make a site rank and convert</h2></div>""" +
  deliverables([("Speed", "Optimised images, minimal scripts and good hosting, aiming for green Core Web Vitals on mobile."),
                ("Search foundations", "Clean URLs, unique titles and meta descriptions, schema markup, XML sitemap and internal linking."),
                ("Accessibility", "Semantic HTML, keyboard navigation and colour contrast checked against WCAG 2.2 AA."),
@@ -313,7 +317,7 @@ SOFT = service_page(
 <h3>How we work</h3>
 <p>Every project starts with a paid discovery week ($800, credited to the build if you go ahead). We map the users, the core workflows and the smallest version worth shipping. After that we build in one-week sprints, and you get a working demo link every Friday. You can change priorities between sprints without renegotiating the whole contract.</p>
 <h3>Recent work</h3>
-<p>We've built an <a href="{{/work/#odoo-order-to-cash-agent}}">order-to-cash agent for an Odoo ERP client</a> and a <a href="{{/work/#loan-top-up-agent}}">loan top-up agent for a digital lender</a>. If you're weighing up an offshore team, read <a href="{{/why-kenya/}}">why companies hire developers in Kenya</a>.</p>
+<p>We've built an <a href="{{/work/#odoo-order-to-cash-agent}}">order-to-cash agent for an Odoo ERP client</a> (see <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">how to automate email orders into Odoo</a>) and a <a href="{{/work/#loan-top-up-agent}}">loan top-up agent for a digital lender</a>. If you're weighing up an offshore team, read <a href="{{/why-kenya/}}">why companies hire developers in Kenya</a>.</p>
 <h3>Typical stack</h3>
 <p>TypeScript, React and Next.js, Node.js, Python, PostgreSQL, React Native and Flutter, hosted on AWS, Google Cloud, Vercel or your own infrastructure.</p>
 </div>
@@ -411,7 +415,7 @@ AI = service_page(
 </div>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><p class="label">Watch an agent work</p><h2>From an emailed order to an approved quotation</h2>
-<p class="lede">This is the order agent we built for an Odoo ERP client. Each step used to be done by hand. Hover over or tap a step to see what the agent does.</p></div>""" + flow_fig("odoo-order-to-cash-agent") + """
+<p class="lede">This is the order agent we built for an Odoo ERP client. Each step used to be done by hand. Hover over or tap a step to see what the agent does. Our guide explains <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">how to automate email orders into Odoo</a> step by step.</p></div>""" + flow_fig("odoo-order-to-cash-agent") + """
 <div class="btn-row"><a class="btn ghost" href="{{/work/#odoo-order-to-cash-agent}}">Read the case study</a></div></div></section>""" + cases_band("Our work", "AI agents we've built"),
  [("What can a small business automate?", "Good candidates are frequent, rule-based and digital: lead routing, follow-up emails, invoicing reminders, reporting, data entry between tools and first-line support questions."),
   ("Do I need to change my existing software?", "Usually not. We connect the tools you already use, such as Odoo, HubSpot, Pipedrive, Xero, QuickBooks, Google Workspace, Microsoft 365 or Shopify, through their APIs."),
@@ -546,6 +550,9 @@ ABOUT_BODY = """<section class="band"><div class="wrap"><div class="grid g2" sty
 <a class="service" href="{{/why-kenya/}}"><h3>Why a team in Kenya</h3><p>Time zone overlap, English-first communication and fair rates.</p><span class="more">Why Kenya →</span></a>
 <a class="service" href="{{/east-africa/}}"><h3>Based in East Africa?</h3><p>Meet us in Nairobi. We build for M-Pesa, WhatsApp and mobile-first customers.</p><span class="more">Kenya &amp; East Africa →</span></a>
 </div></div></section>"""
+
+CONTACT_INTRO = """<section class="band" style="padding-bottom:0"><div class="wrap"><p class="lede" style="max-width:68ch">Planning an AI agent or automation? See <a href="{{/services/ai-automation/}}">what we build</a> and <a href="{{/pricing/}}">our prices</a> first, or just send a short description below. We meet clients in Nairobi and work remotely across East Africa and beyond.</p></div></section>
+"""
 
 CONTACT_BODY = """<section class="band"><div class="wrap"><div class="grid g2" style="gap:48px;align-items:start">
 <form class="contact" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website" data-email=\"""" + SITE["email"] + """\">
@@ -728,8 +735,208 @@ WEBSITE_COST_KENYA_BODY = """<section class="band"><div class="wrap"><article cl
 <p>Expect to pay KES 15,000–80,000 for a simple five-page site from a freelancer. Our own custom business sites, built to win enquiries from Google, start at about KES 195,000. Online shops and web apps cost more because of payments and custom features. Whatever you choose, keep your domain in your own name. If you'd like a fixed price for your project, see <a href="{{/pricing/}}">our pricing</a> or <a href="{{/contact/}}">send us a short brief</a>. You can pay in KES by bank transfer. More on how we work with local businesses is on our <a href="{{/east-africa/}}">Kenya and East Africa page</a>.</p>
 </article></div></section>"""
 
+MPESA_NODE_CODE = r'''<p><strong>daraja.js</strong>: token, STK Push and status query</p>
+<pre><code>// daraja.js — Node.js 18+ (built-in fetch). Keep credentials in environment variables.
+const BASE = process.env.DARAJA_ENV === "production"
+  ? "https://api.safaricom.co.ke"
+  : "https://sandbox.safaricom.co.ke";
+const { CONSUMER_KEY, CONSUMER_SECRET, SHORTCODE, PASSKEY, CALLBACK_URL } = process.env;
+
+let cached = { token: null, expiresAt: 0 };
+
+export async function getToken() {
+  if (cached.token &amp;&amp; Date.now() &lt; cached.expiresAt) return cached.token;
+  const auth = Buffer.from(`${CONSUMER_KEY}:${CONSUMER_SECRET}`).toString("base64");
+  const res = await fetch(`${BASE}/oauth/v1/generate?grant_type=client_credentials`, {
+    headers: { Authorization: `Basic ${auth}` },
+  });
+  if (!res.ok) throw new Error(`Token request failed: ${res.status}`);
+  const data = await res.json();
+  // Refresh a minute early. expires_in is in seconds (about an hour).
+  cached = { token: data.access_token, expiresAt: Date.now() + (Number(data.expires_in) - 60) * 1000 };
+  return cached.token;
+}
+
+// yyyyMMddHHmmss in Nairobi time
+export function timestamp(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Nairobi", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  }).formatToParts(d).map((x) =&gt; [x.type, x.value]));
+  return `${p.year}${p.month}${p.day}${p.hour}${p.minute}${p.second}`;
+}
+
+export function password(ts) {
+  return Buffer.from(`${SHORTCODE}${PASSKEY}${ts}`).toString("base64");
+}
+
+// 0712 345 678, +254712345678 or 712345678 -&gt; 254712345678
+export function normalisePhone(input) {
+  const digits = String(input).replace(/\D/g, "");
+  const local = digits.replace(/^(254|0)/, "");
+  if (!/^[17]\d{8}$/.test(local)) throw new Error("Not a valid Kenyan mobile number");
+  return `254${local}`;
+}
+
+export async function stkPush({ phone, amount, orderRef }) {
+  const ts = timestamp();
+  const msisdn = normalisePhone(phone);
+  const res = await fetch(`${BASE}/mpesa/stkpush/v1/processrequest`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${await getToken()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      BusinessShortCode: SHORTCODE,
+      Password: password(ts),
+      Timestamp: ts,
+      TransactionType: "CustomerPayBillOnline", // "CustomerBuyGoodsOnline" for a Till
+      Amount: Math.round(amount),               // whole shillings
+      PartyA: msisdn,
+      PartyB: SHORTCODE,                        // for a Till: the till number
+      PhoneNumber: msisdn,
+      CallBackURL: CALLBACK_URL,
+      AccountReference: orderRef,
+      TransactionDesc: `Order ${orderRef}`.slice(0, 13),
+    }),
+  });
+  const data = await res.json();
+  if (data.ResponseCode !== "0") throw new Error(data.errorMessage || data.ResponseDescription);
+  return data.CheckoutRequestID; // save this against the order, status "pending"
+}
+
+export async function stkQuery(checkoutRequestId) {
+  const ts = timestamp();
+  const res = await fetch(`${BASE}/mpesa/stkpushquery/v1/query`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${await getToken()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      BusinessShortCode: SHORTCODE, Password: password(ts), Timestamp: ts,
+      CheckoutRequestID: checkoutRequestId,
+    }),
+  });
+  return res.json(); // ResultCode "0" = paid; errorCode means "not known yet"
+}
+
+// Turn CallbackMetadata.Item into { Amount, MpesaReceiptNumber, ... }
+export function parseCallback(body) {
+  const cb = body?.Body?.stkCallback;
+  if (!cb) throw new Error("Not an STK callback");
+  const meta = Object.fromEntries((cb.CallbackMetadata?.Item ?? [])
+    .filter((i) =&gt; "Value" in i).map((i) =&gt; [i.Name, i.Value]));
+  return { checkoutRequestId: cb.CheckoutRequestID, resultCode: Number(cb.ResultCode),
+           resultDesc: cb.ResultDesc, ...meta };
+}</code></pre>
+<p><strong>server.js</strong>: the callback endpoint (Express)</p>
+<pre><code>import express from "express";
+import { parseCallback, stkQuery } from "./daraja.mjs";
+const app = express();
+app.use(express.json());
+
+// Use a long random path, and no "mpesa" or "safaricom" in it.
+app.post("/api/payments/stk-result/:secret", async (req, res) =&gt; {
+  if (req.params.secret !== process.env.CALLBACK_SECRET) return res.sendStatus(404);
+  res.json({ ResultCode: 0, ResultDesc: "Accepted" }); // acknowledge first
+
+  const result = parseCallback(req.body);
+  const order = await db.findPendingByCheckoutId(result.checkoutRequestId);
+  if (!order) return; // unknown or already settled: ignore (idempotent)
+
+  // Callbacks aren't signed, so confirm with a status query before trusting them.
+  const status = await stkQuery(result.checkoutRequestId);
+  if (status.ResultCode === "0" &amp;&amp; Number(result.Amount) === order.amount) {
+    await db.markPaid(order.id, result.MpesaReceiptNumber);
+  } else {
+    await db.recordResult(order.id, result.resultCode); // see the result-code table
+  }
+});</code></pre>'''
+
+MPESA_PY_CODE = r'''<p><strong>daraja.py</strong>: token, STK Push and status query</p>
+<pre><code># daraja.py — Python 3.9+, pip install requests flask
+import base64, os, re, time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import requests
+
+BASE = ("https://api.safaricom.co.ke" if os.getenv("DARAJA_ENV") == "production"
+        else "https://sandbox.safaricom.co.ke")
+SHORTCODE, PASSKEY = os.getenv("SHORTCODE", ""), os.getenv("PASSKEY", "")
+_cache = {"token": None, "expires_at": 0}
+
+def get_token():
+    if _cache["token"] and time.time() &lt; _cache["expires_at"]:
+        return _cache["token"]
+    r = requests.get(f"{BASE}/oauth/v1/generate", params={"grant_type": "client_credentials"},
+                     auth=(os.environ["CONSUMER_KEY"], os.environ["CONSUMER_SECRET"]), timeout=15)
+    r.raise_for_status()
+    data = r.json()
+    _cache.update(token=data["access_token"], expires_at=time.time() + int(data["expires_in"]) - 60)
+    return _cache["token"]
+
+def timestamp(now=None):
+    return (now or datetime.now(ZoneInfo("Africa/Nairobi"))).strftime("%Y%m%d%H%M%S")
+
+def password(ts):
+    return base64.b64encode(f"{SHORTCODE}{PASSKEY}{ts}".encode()).decode()
+
+def normalise_phone(value):
+    local = re.sub(r"^(254|0)", "", re.sub(r"\D", "", str(value)))
+    if not re.fullmatch(r"[17]\d{8}", local):
+        raise ValueError("Not a valid Kenyan mobile number")
+    return "254" + local
+
+def stk_push(phone, amount, order_ref):
+    ts, msisdn = timestamp(), normalise_phone(phone)
+    r = requests.post(f"{BASE}/mpesa/stkpush/v1/processrequest", timeout=30,
+        headers={"Authorization": f"Bearer {get_token()}"},
+        json={"BusinessShortCode": SHORTCODE, "Password": password(ts), "Timestamp": ts,
+              "TransactionType": "CustomerPayBillOnline",  # "CustomerBuyGoodsOnline" for a Till
+              "Amount": round(amount), "PartyA": msisdn,
+              "PartyB": SHORTCODE,                         # for a Till: the till number
+              "PhoneNumber": msisdn, "CallBackURL": os.environ["CALLBACK_URL"],
+              "AccountReference": order_ref, "TransactionDesc": f"Order {order_ref}"[:13]})
+    data = r.json()
+    if data.get("ResponseCode") != "0":
+        raise RuntimeError(data.get("errorMessage") or data.get("ResponseDescription"))
+    return data["CheckoutRequestID"]  # save against the order as "pending"
+
+def stk_query(checkout_request_id):
+    ts = timestamp()
+    r = requests.post(f"{BASE}/mpesa/stkpushquery/v1/query", timeout=30,
+        headers={"Authorization": f"Bearer {get_token()}"},
+        json={"BusinessShortCode": SHORTCODE, "Password": password(ts), "Timestamp": ts,
+              "CheckoutRequestID": checkout_request_id})
+    return r.json()  # ResultCode "0" = paid; an errorCode means "not known yet"
+
+def parse_callback(body):
+    cb = body["Body"]["stkCallback"]
+    meta = {i["Name"]: i["Value"] for i in cb.get("CallbackMetadata", {}).get("Item", []) if "Value" in i}
+    return {"checkout_request_id": cb["CheckoutRequestID"], "result_code": int(cb["ResultCode"]),
+            "result_desc": cb["ResultDesc"], **meta}</code></pre>
+<p><strong>app.py</strong>: the callback endpoint (Flask)</p>
+<pre><code># app.py — Flask callback endpoint
+import os
+from flask import Flask, request, jsonify, abort
+from daraja import parse_callback, stk_query
+
+app = Flask(__name__)
+
+@app.post("/api/payments/stk-result/&lt;secret&gt;")   # no "mpesa" or "safaricom" in the path
+def stk_result(secret):
+    if secret != os.environ["CALLBACK_SECRET"]:
+        abort(404)
+    result = parse_callback(request.get_json(force=True))
+    order = db.find_pending_by_checkout_id(result["checkout_request_id"])
+    if order:  # unknown or already settled: ignore (idempotent)
+        # Callbacks aren't signed, so confirm with a status query before trusting them.
+        status = stk_query(result["checkout_request_id"])
+        if status.get("ResultCode") == "0" and float(result.get("Amount", 0)) == order.amount:
+            db.mark_paid(order.id, result["MpesaReceiptNumber"])
+        else:
+            db.record_result(order.id, result["result_code"])
+    return jsonify(ResultCode=0, ResultDesc="Accepted")</code></pre>'''
+
 MPESA_GUIDE_BODY = """<section class="band"><div class="wrap"><article class="prose">
-""" + BYLINE.format(date="22 October 2026 · Updated 27 October 2026", mins=9) + """
+""" + BYLINE.format(date="22 October 2026 · Updated 5 December 2026", mins=14) + """
+<div class="callout"><p><strong>Short answer:</strong> to add M-Pesa STK Push to a website, get an access token from Safaricom&rsquo;s Daraja API, send an STK Push request from your server with your shortcode, passkey and a callback URL, then confirm each payment with the STK Push query before you mark the order paid. Full Node.js and Python code is below, along with every result code you&rsquo;ll see and what to do about it.</p></div>
 <p>STK Push, also called Lipa na M-Pesa Online or M-Pesa Express, is the checkout most Kenyan customers now expect. They enter their phone number on your site, a prompt appears on their phone, they type their M-Pesa PIN, and the payment is done. No copying Paybill numbers, no mistyped account references.</p>
 <p>This guide explains how an STK Push integration works through Safaricom's Daraja API, what you need before you start, and the mistakes that cause most failed integrations. It's written for business owners who want to understand the process and for developers doing it for the first time.</p>
 
@@ -770,48 +977,64 @@ Authorization: Bearer ACCESS_TOKEN
   "PartyA": "2547XXXXXXXX",
   "PartyB": "174379",
   "PhoneNumber": "2547XXXXXXXX",
-  "CallBackURL": "https://yourdomain.co.ke/api/mpesa/callback/long-random-string",
+  "CallBackURL": "https://yourdomain.co.ke/api/payments/stk-result/long-random-string",
   "AccountReference": "ORDER1042",
   "TransactionDesc": "Order 1042"
 }</code></pre>
 <ul>
-<li><strong>TransactionType</strong> is <code>CustomerPayBillOnline</code> for a Paybill and <code>CustomerBuyGoodsOnline</code> for a Till.</li>
+<li><strong>TransactionType</strong> is <code>CustomerPayBillOnline</code> for a Paybill and <code>CustomerBuyGoodsOnline</code> for a Till. For a Till, <code>BusinessShortCode</code> is your head office or store number and <code>PartyB</code> is the till number.</li>
+<li><strong>CallBackURL</strong> must be public HTTPS, and Safaricom&rsquo;s documentation says to keep words such as &ldquo;M-PESA&rdquo;, &ldquo;Safaricom&rdquo;, &ldquo;exec&rdquo;, &ldquo;cmd&rdquo;, &ldquo;SQL&rdquo; and &ldquo;query&rdquo; out of your URLs. A path like <code>/api/mpesa/callback</code> can be rejected.</li>
 <li><strong>Amount</strong> is a whole number of shillings. No decimals.</li>
 <li><strong>Phone numbers</strong> use the 2547… or 2541… format: no plus sign, no leading zero, no spaces. Normalise whatever the customer types.</li>
 <li><strong>AccountReference and TransactionDesc</strong> are short. Keep them to an order number.</li>
 </ul>
 <p>A successful response includes a <code>CheckoutRequestID</code>. Save it against the order. A response code of 0 here only means Safaricom accepted the request. <strong>It does not mean the customer paid.</strong></p>
-<div class="callout"><p><strong>The prompt expires quickly.</strong> The PIN prompt stays on the customer's phone for well under a minute. Developer guides report anywhere from about 30 to 60 seconds, and it varies with the network. Only send an STK Push when the customer has just pressed "Pay" and is holding their phone. Don't fire one from a reminder, a scheduled job or a chat the customer may not be watching, because it will usually time out unseen.</p></div>
+<div class="callout"><p><strong>The prompt expires quickly.</strong> The PIN prompt only stays on the customer's phone briefly. Reports range from about 30 seconds to three minutes, depending on the phone and network. Only send an STK Push when the customer has just pressed "Pay" and is holding their phone. Don't fire one from a reminder, a scheduled job or a chat the customer may not be watching, because it will usually time out unseen.</p></div>
 <p>If the prompt times out, don't resend it automatically. After 30–45 seconds without a result, show a "Resend M-Pesa prompt" button, confirm the previous attempt has failed before sending another, and use a new reference for each attempt. Offer Paybill or Till details as a fallback.</p>
 
 <h2>Step 3: handle the callback</h2>
 <p>When the customer finishes, Safaricom posts a JSON result to your callback URL. Inside <code>Body.stkCallback</code> you'll find the <code>CheckoutRequestID</code>, a <code>ResultCode</code> and, only for successful payments, <code>CallbackMetadata</code> with the amount, the M-Pesa receipt number, the transaction time and the phone number.</p>
-<div class="table-wrap"><table><thead><tr><th>ResultCode</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
-<tr><td class="num">0</td><td>Paid</td><td>Check the amount, save the receipt number, mark the order paid</td></tr>
-<tr><td class="num">1032</td><td>Customer cancelled</td><td>Let them try again</td></tr>
-<tr><td class="num">1037</td><td>Timed out: no response from the customer, or phone unreachable</td><td>Offer a customer-triggered retry or the Paybill/Till details</td></tr>
-<tr><td class="num">2001</td><td>Wrong PIN</td><td>Let them try again</td></tr>
-<tr><td class="num">1</td><td>Insufficient balance</td><td>Tell the customer clearly</td></tr>
+<p><strong>Daraja callbacks aren't signed.</strong> Anyone who finds your callback URL could post a fake &ldquo;success&rdquo;, so treat the callback as a signal and confirm every payment with the STK Push query (Step 4) before you mark an order paid or release goods.</p>
+<h3>M-Pesa STK Push result codes, and what to do with each</h3>
+<p>Sort result codes into three groups, not just &ldquo;paid&rdquo; and &ldquo;failed&rdquo;:</p>
+<div class="table-wrap"><table><thead><tr><th>ResultCode</th><th>Meaning</th><th>What to do</th></tr></thead><tbody>
+<tr><td class="num">0</td><td>Paid</td><td>Confirm with a status query, check the amount, save the receipt number, fulfil the order once</td></tr>
+<tr><td class="num">1032</td><td>Cancelled by the customer, or the prompt was dismissed</td><td>Final: show &ldquo;Payment cancelled&rdquo; and a retry button</td></tr>
+<tr><td class="num">2001</td><td>Wrong M-Pesa PIN</td><td>Final: let them try again</td></tr>
+<tr><td class="num">1</td><td>Insufficient balance (also returned when a Fuliza overdraft is declined)</td><td>Final: tell the customer clearly</td></tr>
+<tr><td class="num">1019</td><td>The request expired before the customer responded</td><td>Final: offer a retry</td></tr>
+<tr><td class="num">1037</td><td>&ldquo;DS timeout, user cannot be reached&rdquo;: the phone didn't respond in time</td><td><strong>Not known yet.</strong> Payments have completed minutes after a 1037, so keep the order pending and keep querying</td></tr>
+<tr><td class="num">1001</td><td>Another M-Pesa session is already open on that phone</td><td>Not known yet: wait, then query or let the customer retry</td></tr>
+<tr><td class="num">1025, 9999</td><td>Safaricom couldn't send the prompt</td><td>Not known yet: query, then offer a retry or Paybill/Till details</td></tr>
 </tbody></table></div>
-<p class="meta">Result codes: Safaricom Daraja; PaybillKE and Mctaba developer guides, 2026. Branch on <code>ResultCode</code>, not the description text, which can change.</p>
+<p class="meta">Sources: Code With Karani, Kenzobe and Codeskop result-code guides (2026); Nduhukire Medard, &ldquo;M-Pesa ResultCode 1037 doesn't mean the payment failed&rdquo;, DEV Community (November 2026); Codecapsules Daraja tutorial (November 2026). Branch on <code>ResultCode</code>, not the description text, which can change.</p>
 <p>Reply to every callback quickly with an HTTP 200, and do any slow work, such as sending emails, after you respond.</p>
 
 <h2>Step 4: check when no callback arrives</h2>
-<p>Callbacks sometimes arrive late or not at all. Don't count on Safaricom resending one you missed: a developer who tested failed deliveries saw no retry within the following 30–40 minutes. Run a background job that uses the STK Push query endpoint (<code>/mpesa/stkpushquery/v1/query</code>) with the <code>CheckoutRequestID</code> to check any order still pending after two to three minutes.</p>
+<p>Callbacks sometimes arrive late or not at all. Don't count on Safaricom resending one you missed: a developer who tested failed deliveries saw no retry within the following 30–40 minutes. Run a background job that uses the STK Push query endpoint (<code>/mpesa/stkpushquery/v1/query</code>) with the <code>CheckoutRequestID</code>. A sensible schedule: first query about 30 seconds after the push, then at roughly 1, 2, 5 and 10 minutes. If the result is still unknown after that, flag the order for a person to check against your M-Pesa statement. Don't allow a second push for the same order until the first has a final result.</p>
 <p>Read query results carefully. A "transaction does not exist" response (<code>500.001.1001</code>) has been seen for payments that did exist, and "still under processing" means the payment is in progress, not failed. Treat both as "unknown, check again later", and only show the customer a failure once a query confirms it. Meanwhile, show a "waiting for payment" screen that polls your own server.</p>
 
 <h2>Mistakes that cause most failed integrations</h2>
 <ul>
-<li><strong>Trusting the callback blindly.</strong> Anyone who finds your callback URL could post a fake success. Use a long, unguessable callback path, confirm the <code>CheckoutRequestID</code> matches an order you created, check the amount, and use the query endpoint to confirm high-value payments.</li>
+<li><strong>Trusting the callback blindly.</strong> Callbacks aren't signed, so anyone who finds your callback URL could post a fake success. Use a long, unguessable callback path, confirm the <code>CheckoutRequestID</code> matches an order you created, check the amount, and confirm every payment with the query endpoint before marking it paid.</li>
+<li><strong>Treating 1037 as a failure.</strong> Telling a customer their payment failed when it later goes through makes them pay twice. Keep 1037 orders pending and query again.</li>
 <li><strong>Processing or charging twice.</strong> Duplicates happen: double-clicks, your own retries, and occasionally a repeated callback. Store each attempt by <code>CheckoutRequestID</code> with a unique constraint before the callback arrives, ignore callbacks for attempts already marked paid or failed, and block a new STK Push while one is pending for the same order.</li>
 <li><strong>Calling Daraja from the browser.</strong> This exposes your Consumer Secret and passkey. Keep every Daraja call on the server.</li>
-<li><strong>Using a local or HTTP callback URL.</strong> Safaricom needs to reach a public HTTPS address.</li>
+<li><strong>Using a local, HTTP or keyword-filled callback URL.</strong> Safaricom needs a public HTTPS address, and words like &ldquo;mpesa&rdquo; or &ldquo;safaricom&rdquo; in the path can get it rejected.</li>
 <li><strong>Forgetting go-live differences.</strong> Production uses <code>api.safaricom.co.ke</code>, your own shortcode and a production passkey, not the sandbox values.</li>
 <li><strong>No reconciliation.</strong> Match M-Pesa receipt numbers against your Paybill or Till statement regularly, so missed callbacks don't turn into unhappy customers.</li>
 </ul>
 
+<h2>Complete code: Node.js</h2>
+<p>This works with Node.js 18 or later (built-in <code>fetch</code>) and Express. Credentials come from environment variables, and <code>db</code> stands for your own database code. The helpers were checked against Safaricom&rsquo;s documented request format and sample callback payloads. Run every flow in the sandbox before going live.</p>
+""" + MPESA_NODE_CODE + """
+
+<h2>Complete code: Python</h2>
+<p>The same flow for Python 3.9 or later, using <code>requests</code> and Flask. Both versions build the same password and parse callbacks the same way.</p>
+""" + MPESA_PY_CODE + """
+
 <h2>Going live</h2>
-<p>When everything works in the sandbox, start a Go Live application in the Daraja portal with the same account. You'll need your business registration, KRA PIN, the signatory's ID, an active Paybill or Till, and an authorisation letter if the applicant isn't the owner or a director. Safaricom reviews applications manually. Developer guides report a few business days, sometimes longer. Once approved you receive production credentials: Consumer Key and Secret, shortcode and passkey.</p>
+<p>When everything works in the sandbox, start a Go Live application in the Daraja portal with the same account. You'll need your business registration, KRA PIN, the signatory's ID, an active Paybill or Till, and an authorisation letter if the applicant isn't the owner or a director. Safaricom reviews applications manually. Developer guides report a few business days, sometimes longer. Approval also needs the username of a Business Administrator or Business Manager on the M-Pesa Org Portal, and Safaricom sends a one-time PIN to that person&rsquo;s registered line. Once approved you receive production credentials: Consumer Key and Secret, shortcode and passkey.</p>
 <p>Swap the base URL, the shortcode and the passkey. Keep credentials in environment variables, not in your code. Run a few small real payments and check each one against your M-Pesa statement before you announce it.</p>
 
 <h2>Do it yourself or hire help?</h2>
@@ -819,8 +1042,9 @@ Authorization: Bearer ACCESS_TOKEN
 </article></div></section>"""
 
 WHATSAPP_BOTS_BODY = """<section class="band"><div class="wrap"><article class="prose">
-""" + BYLINE.format(date="3 November 2026 · Updated 29 November 2026", mins=11) + """
-<p>WhatsApp is where many customers already are, which makes it an obvious place for an AI chatbot that answers questions, takes orders or qualifies leads. In the last year Meta has changed both the rules and the prices. AI providers are now restricted, and since 1 October 2026 service replies are no longer free beyond a monthly allowance. This guide sets out what's allowed, what it costs and how to design a bot that stays on the right side of both.</p>
+""" + BYLINE.format(date="3 November 2026 · Updated 5 December 2026", mins=11) + """
+<div class="callout"><p><strong>Short answer:</strong> in Kenya and the rest of East Africa, a WhatsApp chatbot pays Meta $0.0040 (about KES 0.52) per reply after the first 1,000 free replies each month, and $0.0225 (about KES 2.93) per marketing message. A support bot handling 3,000 replies and 500 order updates a month costs about KES 1,300 a month in Meta fees, before your provider's fees and the AI model. Business chatbots are allowed. General-purpose AI assistants are not.</p></div>
+<p>WhatsApp is where most of your customers in Kenya and East Africa already are, which makes it an obvious place for an AI chatbot that answers questions, takes orders or qualifies leads. In the last year Meta has changed both the rules and the prices. AI providers are now restricted, and since 1 October 2026 service replies are no longer free beyond a monthly allowance. This guide sets out what's allowed, what it costs and how to design a bot that stays on the right side of both.</p>
 
 <h2>First: the WhatsApp Business app won't run an AI chatbot</h2>
 <p>There are two products. The free <strong>WhatsApp Business app</strong> is for people replying by hand, with simple greetings, away messages and quick replies. To connect an AI chatbot, you need the <strong>WhatsApp Business Platform</strong>, the API, either directly through Meta's Cloud API or through a Business Solution Provider (BSP) such as a messaging platform. The new charges below apply to the Platform. The Business app isn't affected by them.</p>
@@ -850,39 +1074,44 @@ WHATSAPP_BOTS_BODY = """<section class="band"><div class="wrap"><article class="
 </ul>
 <p>Paid service replies are charged at the utility rate of the recipient's market. Prices depend on the <strong>customer's</strong> country code, not yours.</p>
 
-<h2>WhatsApp rates by country (from 1 October 2026)</h2>
+<h2>WhatsApp rates for Kenya and East Africa (from 1 October 2026)</h2>
+<p>Kenya, Uganda, Tanzania, Rwanda and Ethiopia are all in Meta&rsquo;s &ldquo;Rest of Africa&rdquo; pricing group, so the same rates apply to customers in any of them:</p>
+<div class="table-wrap"><table class="compact"><thead><tr><th>Message type</th><th>USD</th><th>About KES</th></tr></thead><tbody>
+<tr><td>Marketing template</td><td class="num">$0.0225</td><td class="num">2.93</td></tr>
+<tr><td>Utility or authentication template</td><td class="num">$0.0040</td><td class="num">0.52</td></tr>
+<tr><td>Service reply, after the first 1,000 a month</td><td class="num">$0.0040</td><td class="num">0.52</td></tr>
+<tr><td>Customer messages to you</td><td class="num">Free</td><td class="num">Free</td></tr>
+</tbody></table></div>
+<p class="meta">USD per delivered message, before volume discounts. KES at the Central Bank of Kenya indicative rate of KSh 130.16 per US dollar (3 December 2026). Meta prices this group in US dollars, so the KES cost moves with the exchange rate and your provider&rsquo;s billing. Sources: Meta&rsquo;s WhatsApp Business Platform pricing documentation (service-message rules and the 40 countries in Rest of Africa) and Meta&rsquo;s rate cards effective 1 October 2026, as published by FlowCall (rechecked 20 November 2026) and FormBeep (29 October 2026), which match. Checked 5 December 2026.</p>
+<p>A marketing message costs over five times a utility message, so the cheapest bots answer customers who message first and keep promotions for opted-in lists.</p>
+
+<h2>Worked examples: what a WhatsApp bot costs per month in Kenya</h2>
+<h3>1. A support bot</h3>
+<p>One phone number sends 3,000 service replies and 500 order-update templates (utility) a month. The first 1,000 replies are free, so you pay for 2,000 replies plus 500 templates, which is 2,500 messages at $0.0040:</p>
+<ul>
+<li>Meta total: <strong>$10.00 a month, about KES 1,302</strong>, for customers anywhere in Kenya, Uganda, Tanzania, Rwanda or Ethiopia.</li>
+</ul>
+<h3>2. A sales bot that sends product images</h3>
+<p>A Kenyan shop sends 1,000 marketing templates a month with product photos, and its bot sends 6,000 replies, including images and catalogue links. Meta&rsquo;s rate card prices each delivered message by category and market, with no separate charge for images or documents:</p>
+<ul>
+<li>1,000 marketing templates × $0.0225 = <strong>$22.50 (about KES 2,929)</strong></li>
+<li>5,000 billable replies (6,000 minus 1,000 free) × $0.0040 = <strong>$20.00 (about KES 2,603)</strong></li>
+<li>Meta total: <strong>$42.50 a month, about KES 5,532</strong></li>
+</ul>
+<h3>3. What these examples leave out</h3>
+<p>Add your Business Solution Provider&rsquo;s fees, if you use one, and the cost of the AI model that writes the replies, which your AI provider charges separately by usage. For a busy bot, the AI model can cost more than Meta&rsquo;s message fees, so ask for both in any quote.</p>
+<p>Two practical consequences: a chatty bot that splits one answer into five messages costs five times as much, and an account with no payment method stops delivering service replies once the free 1,000 run out.</p>
+
+<h3>If you also message customers abroad</h3>
+<p>Rates depend on the customer&rsquo;s country code, not yours. For comparison (USD per message):</p>
 <div class="table-wrap"><table class="compact"><thead><tr><th>Market</th><th>Marketing</th><th>Utility &amp; service*</th></tr></thead><tbody>
-<tr><td>Kenya&dagger;</td><td class="num">$0.0225</td><td class="num">$0.0040</td></tr>
 <tr><td>South Africa</td><td class="num">$0.0379</td><td class="num">$0.0095</td></tr>
 <tr><td>India</td><td class="num">$0.0118</td><td class="num">$0.0014</td></tr>
 <tr><td>Brazil</td><td class="num">$0.0625</td><td class="num">$0.0068</td></tr>
 <tr><td>Peru</td><td class="num">$0.0703</td><td class="num">$0.0300</td></tr>
 <tr><td>United States</td><td class="num">Paused</td><td class="num">$0.0034</td></tr>
 </tbody></table></div>
-<p class="meta">USD per delivered message, before volume discounts. *Authentication templates cost the same as utility. &dagger;Kenya is in Meta&rsquo;s Rest of Africa pricing region. Source: Meta's WhatsApp Business Platform rate cards effective 1 October 2026. Meta's pricing documentation confirms the service-message rules, Kenya's place in the 40-market Rest of Africa group and Brazil's 0.68¢ utility rate. The full rate table is as published by FlowCall (rechecked 20 November 2026) and FormBeep (29 October 2026), which match. India and Brazil are now billed in local currency, and South Africa and India also have a higher "authentication-international" rate. Meta has paused marketing templates to US (+1) numbers since 1 April 2025. Checked 29 November 2026.</p>
-<p>Two things stand out. Utility, authentication and paid service messages share one rate in each market, and marketing costs several times more everywhere. In Kenya a marketing template costs over five times a utility message.</p>
-
-<h2>Worked examples: what a WhatsApp bot costs per month</h2>
-<h3>1. A support bot</h3>
-<p>One phone number sends 3,000 service replies and 500 order-update templates (utility) a month. The first 1,000 replies are free, so you pay for 2,000 replies plus 500 templates, which is 2,500 messages at the utility rate:</p>
-<div class="table-wrap"><table class="compact"><thead><tr><th>Customers in</th><th>Per month</th></tr></thead><tbody>
-<tr><td>Kenya</td><td class="num">$10.00</td></tr>
-<tr><td>India</td><td class="num">$3.50</td></tr>
-<tr><td>United States</td><td class="num">$8.50</td></tr>
-<tr><td>Brazil</td><td class="num">$17.00</td></tr>
-<tr><td>South Africa</td><td class="num">$23.75</td></tr>
-<tr><td>Peru</td><td class="num">$75.00</td></tr>
-</tbody></table></div>
-<h3>2. A sales bot that sends product images</h3>
-<p>A Kenyan shop sends 1,000 marketing templates a month with product photos, and its bot sends 6,000 replies, including images and catalogue links. Meta's rate card prices each delivered message by category and market, with no separate charge for images or documents:</p>
-<ul>
-<li>1,000 marketing templates × $0.0225 = <strong>$22.50</strong></li>
-<li>5,000 billable replies (6,000 minus 1,000 free) × $0.0040 = <strong>$20.00</strong></li>
-<li>Meta total: <strong>$42.50 a month</strong>. The same bot messaging customers in South Africa would cost $85.40.</li>
-</ul>
-<h3>3. What these examples leave out</h3>
-<p>Add your Business Solution Provider's fees, if you use one, and the cost of the AI model that writes the replies, which your AI provider charges separately by usage. For a busy bot, the AI model can cost more than Meta's message fees, so ask for both in any quote.</p>
-<p>Two practical consequences: a chatty bot that splits one answer into five messages costs five times as much, and an account with no payment method stops delivering service replies once the free 1,000 run out.</p>
+<p class="meta">*Authentication templates cost the same as utility. India and Brazil are billed in local currency, and South Africa and India also have a higher &ldquo;authentication-international&rdquo; rate. Meta has paused marketing templates to US (+1) numbers since 1 April 2025. Same sources as above.</p>
 
 <h2>Designing a bot that works and stays compliant</h2>
 <ul>
@@ -892,12 +1121,15 @@ WHATSAPP_BOTS_BODY = """<section class="band"><div class="wrap"><article class="
 <li><strong>Say it's automated.</strong> People are more forgiving of a bot that's honest about being one.</li>
 <li><strong>Write in fewer, fuller messages.</strong> It reads better and, since October, it costs less.</li>
 <li><strong>Respect opt-outs immediately.</strong> In Kenya, the Data Protection Act 2019 and its 2021 regulations require consent and a free, simple opt-out for marketing messages. Other countries have their own equivalents.</li>
-<li><strong>Take payments at the right moment.</strong> If the customer pays by M-Pesa, send the STK Push prompt only when they've just asked to pay and are in the chat. The prompt expires within about a minute. See our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa STK Push guide</a>.</li>
+<li><strong>Take payments at the right moment.</strong> If the customer pays by M-Pesa, send the STK Push prompt only when they've just asked to pay and are in the chat. The prompt only stays open briefly, from about 30 seconds to three minutes. See our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa STK Push guide</a>.</li>
 <li><strong>Log and review conversations,</strong> especially in the first weeks, and fix the answers that go wrong.</li>
 </ul>
 
 <h2>Where a WhatsApp agent earns its keep</h2>
 <p>The strongest cases are where speed decides the sale. In a <a href="{{/work/#hubspot-crm-agent}}">CRM agent we built</a>, leads had been waiting about five days for a reply. The agent now replies instantly on WhatsApp and other channels, and hands over to a person for custom offers and price negotiation. Order intake, booking and delivery updates are also good fits. A bot that only repeats your FAQ page is rarely worth the setup.</p>
+
+<h2>Get a WhatsApp agent built for your business</h2>
+<p>We build WhatsApp agents for businesses in Kenya and East Africa that take orders, answer questions, book appointments and qualify leads, connected to your CRM, ERP or booking system, with M-Pesa payments and a clear handover to your team. See our <a href="{{/services/ai-automation/}}">AI automation services in Kenya</a>, <a href="{{/pricing/}}">published prices</a>, or <a href="{{/contact/}}">tell us what you&rsquo;d like your WhatsApp agent to handle</a>.</p>
 
 <h2>Quick checklist</h2>
 <ol>
@@ -913,7 +1145,9 @@ WHATSAPP_BOTS_BODY = """<section class="band"><div class="wrap"><article class="
 </article></div></section>"""
 
 ODOO_ORDERS_BODY = """<section class="band"><div class="wrap"><article class="prose">
-""" + BYLINE.format(date="30 October 2026", mins=9) + """
+""" + BYLINE.format(date="30 October 2026 · Updated 5 December 2026", mins=9) + """
+<div class="callout"><p><strong>Short answer:</strong> Odoo can&rsquo;t read the order lines in an email by itself. To automate email orders, connect an AI agent (or a well-chosen app) that reads the email, PDF or spreadsheet, matches the customer and products to Odoo records, checks stock and creates a quotation for a person to approve. Keep a person approving every quotation until the agent&rsquo;s accuracy is proven.</p></div>
+<p><strong>From our work:</strong> we built this for an Odoo client whose orders arrived in a shared inbox as email text, PDFs and Excel sheets. The agent creates a quotation for approval, notifies the approver on WhatsApp, prepares a restock request when stock is short, and hands any product it can&rsquo;t match to a person. <a href="{{/work/#odoo-order-to-cash-agent}}">Read the case study</a>.</p>
 <p>If your customers order by email, someone on your team spends part of every day reading those emails and typing them into Odoo. The orders arrive in every shape: a few lines typed into the message, a PDF purchase order, a spreadsheet with forty rows. Re-keying them is slow, and the mistakes show up later as wrong deliveries and credit notes.</p>
 <p>AI is now good at the reading part. This guide covers what Odoo does and doesn't do out of the box, the flow we use for an order agent, and the design decisions that separate a reliable setup from one that quietly creates bad orders. It draws on an <a href="{{/work/#odoo-order-to-cash-agent}}">order agent we built for an Odoo client</a>.</p>
 
@@ -1026,7 +1260,7 @@ AI_COST_KENYA_BODY = """<section class="band"><div class="wrap"><article class="
 <h2>Kenya-specific checks before you build</h2>
 <ul>
 <li><strong>WhatsApp policy.</strong> Meta restricts what some businesses, including some lending products, may do on WhatsApp regardless of how good the bot is. Check the policy before you design around the channel.</li>
-<li><strong>M-Pesa behaviour.</strong> An STK Push prompt expires in well under a minute, so &ldquo;send a payment prompt with the reminder&rdquo; fails in practice. Trigger prompts only when the customer has just asked to pay; our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa integration guide</a> covers the details.</li>
+<li><strong>M-Pesa behaviour.</strong> An STK Push prompt only stays open briefly (reports range from about 30 seconds to three minutes), so &ldquo;send a payment prompt with the reminder&rdquo; fails in practice. Trigger prompts only when the customer has just asked to pay; our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa integration guide</a> covers the details.</li>
 <li><strong>Data protection.</strong> Automated outreach and customer data fall under the Data Protection Act 2019, including consent and opt-out duties, and your business may need to be registered with the ODPC. Confirm your obligations with your own legal or compliance adviser before an agent starts messaging customers.</li>
 </ul>
 
@@ -1124,10 +1358,11 @@ AGENT_BUILDER_BODY = """<section class="band"><div class="wrap"><article class="
 """
 
 BREEZE_VS_CUSTOM_BODY = """<section class="band"><div class="wrap"><article class="prose">
-""" + BYLINE.format(date="28 October 2026 · Updated 16 November 2026", mins=8) + """
+""" + BYLINE.format(date="28 October 2026 · Updated 5 December 2026", mins=9) + """
 <p>If your business runs on HubSpot, you have two ways to add AI agents: switch on HubSpot's own Breeze agents, or build a custom agent around your process. Agencies that build agents, ourselves included, have an obvious bias here, so we'll say it up front: for many HubSpot customers, the built-in agents are the right place to start.</p>
 <p>This guide sets out what HubSpot's agents do today, what they cost, and the specific situations where a custom agent is worth building instead.</p>
-<div class="callout"><p><strong>Short answer:</strong> start with HubSpot&rsquo;s built-in agents if the work lives in HubSpot, the systems you need are on its connector list and you&rsquo;re on Professional or Enterprise. Build a custom agent when the process runs through systems HubSpot can&rsquo;t reach, such as an ERP or an in-house database, needs strictly enforced steps and approvals, or spans several systems in one conversation.</p></div>
+<div class="callout"><p><strong>Short answer:</strong> start with HubSpot&rsquo;s built-in agents if the work lives in HubSpot, the systems you need are on its connector list and your edition includes the agent you need (the ready-made customer agent needs Professional or Enterprise). Build a custom agent when the process runs through systems HubSpot can&rsquo;t reach, such as an ERP or an in-house database, needs strictly enforced steps and approvals, or spans several systems in one conversation.</p></div>
+<p><strong>Looking for HubSpot Agent Builder?</strong> Our <a href="{{/blog/hubspot-agent-builder/}}">HubSpot Agent Builder guide</a> covers how to build an agent step by step, which editions include it and what it costs in credits.</p>
 
 <h2>What HubSpot's agents do today</h2>
 <p>HubSpot groups its AI under the Breeze name. The two agents most businesses ask about are:</p>
@@ -1174,6 +1409,9 @@ BREEZE_VS_CUSTOM_BODY = """<section class="band"><div class="wrap"><article clas
 <h2>An example from our work</h2>
 <p>We built a <a href="{{/work/#hubspot-crm-agent}}">HubSpot CRM agent</a> for a business that was taking about five days to reply to leads and missing many inbound enquiries. The agent sources prospects from Google Places, qualifies them into HubSpot, replies instantly across WhatsApp, email, Instagram and Facebook, and hands over to a person when the lead asks for one or wants a custom offer or a better price. Average reply time went from about five days to instant.</p>
 <p>The lesson wasn't about the platform. The result came from designing the process: which leads to pursue, what to say first, and exactly when a person should step in. Whichever route you take, do that design work first. Our guide to <a href="{{/blog/which-processes-to-automate-with-ai/}}">choosing which processes to automate with AI</a> walks through it.</p>
+
+<h2>Need help with HubSpot Breeze?</h2>
+<p>We help businesses decide whether HubSpot&rsquo;s own agents will do the job, then set them up and test them properly: instructions, knowledge sources, handoff rules and credit limits. When the process runs beyond HubSpot, into an ERP, WhatsApp or an in-house system, we build a custom agent that writes its results back to HubSpot. We&rsquo;re platform-neutral, so if Breeze is enough, we&rsquo;ll tell you. See our <a href="{{/services/ai-automation/}}">AI automation services</a> or <a href="{{/contact/}}">book a call</a>.</p>
 
 <h2>A quick decision checklist</h2>
 <ol>
@@ -1305,7 +1543,7 @@ LENDER_AGENTS_BODY = """<section class="band"><div class="wrap"><article class="
 <h2>Other places an agent helps a lender</h2>
 <ul>
 <li><strong>New loan applications:</strong> the same structured intake for first-time borrowers, on whichever channel your product is allowed to use.</li>
-<li><strong>Repayment reminders:</strong> a polite SMS before the due date with the Paybill and account number. Don't push an M-Pesa prompt with the reminder: an STK Push prompt expires in well under a minute, so it times out unless the customer is holding the phone. Instead, let the customer ask to pay, for example by replying or tapping a link, and send the prompt at that moment. Our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa STK Push guide</a> explains the timing. Keep reminders off WhatsApp, where debt collection is prohibited.</li>
+<li><strong>Repayment reminders:</strong> a polite SMS before the due date with the Paybill and account number. Don't push an M-Pesa prompt with the reminder: an STK Push prompt only stays open briefly, from about 30 seconds to three minutes, so it times out unless the customer is holding the phone. Instead, let the customer ask to pay, for example by replying or tapping a link, and send the prompt at that moment. Our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa STK Push guide</a> explains the timing. Keep reminders off WhatsApp, where debt collection is prohibited.</li>
 <li><strong>Member questions:</strong> balances, statements and loan status, answered from your own system after the member is verified. This depends on your core system having an API the agent can safely read from.</li>
 <li><strong>Lead follow-up:</strong> instant replies to enquiries from your website and social pages. A CRM agent we built cut the reply time to new leads <a href="{{/work/#hubspot-crm-agent}}">from about five days to instant</a>.</li>
 </ul>
@@ -1361,14 +1599,14 @@ EAST_AFRICA_FAQ = [
  ("Can you build a WhatsApp chatbot for my business?", "Yes. We build WhatsApp Business ordering flows, automated replies and AI assistants that answer in English or Swahili and hand over to your team when needed."),
 ]
 
-WEB["updated"] = "2026-10-28"
+WEB["updated"] = "2026-12-05"
 SEO["updated"] = "2026-11-29"
 AI["updated"] = "2026-11-29"
 SOFT["updated"] = "2026-11-29"
 
 PAGES = [
- dict(path="", updated="2026-11-29", title="Digital Agency for Small Businesses | Sahara Nova, Nairobi",
-      description="A digital agency for small businesses, based in Nairobi: websites, custom software, SEO and AI automation for clients worldwide. Your hours, fixed prices.",
+ dict(path="", updated="2026-12-05", title="Sahara Nova | AI Agents & Automation for Businesses in Kenya",
+         description="Sahara Nova builds AI agents, automation, websites and software for businesses in Kenya, East Africa and worldwide. Nairobi team, fixed prices.",
       h1="The Nairobi digital agency that works your hours", hero=HOME_HERO, body=HOME_BODY, faq=HOME_FAQ,
       faq_title="Questions small businesses ask us"),
  dict(path="services/", updated="2026-11-29", title="Web, Software, SEO & AI for Small Businesses | Sahara Nova",
@@ -1406,11 +1644,11 @@ PAGES = [
       eyebrow="About", h1="A small senior team, built for clients anywhere",
       lede="We're a Nairobi-based digital agency that believes small businesses deserve senior, transparent, fairly priced digital work.",
       crumbs=[("/about/", "About")], body=ABOUT_BODY),
- dict(path="contact/", title="Contact Sahara Nova | Get a Fixed Quote",
+ dict(path="contact/", updated="2026-12-05", title="Contact Sahara Nova | Book an AI Automation Call, Nairobi",
       description="Tell us about your website, software, SEO or automation project. We reply within one working day and send a fixed quote within two working days of our call.",
       eyebrow="Contact", h1="Tell us about your project",
       lede="A few details are enough to start. We reply within one working day.",
-      crumbs=[("/contact/", "Contact")], body=CONTACT_BODY, no_cta=True),
+      crumbs=[("/contact/", "Contact")], body=CONTACT_INTRO + CONTACT_BODY, no_cta=True),
  dict(path="blog/", title="Web, SEO & AI Guides for Small Businesses | Sahara Nova",
       description="Practical guides on websites, SEO, software and AI automation for small business owners, from the Sahara Nova team in Nairobi.",
       eyebrow="Blog", h1="Guides for small business owners",
@@ -1424,14 +1662,14 @@ PAGES = [
       crumbs=[("/blog/", "Blog"), ("/blog/outsourcing-web-development-to-kenya/", "Outsourcing to Kenya")],
       article={"date": "2026-09-23", "modified": "2026-10-28"}, body=ARTICLE_BODY),
  dict(path="blog/whatsapp-ai-chatbot-rules-and-costs-2026/",
-      title="WhatsApp Chatbot Costs 2026: Rates by Country and Rules",
-      description="What a WhatsApp chatbot costs since 1 Oct 2026: Meta's rates for Kenya, Brazil, India, Peru, South Africa and the US, worked examples and the rules.",
-      eyebrow="Guide", h1="WhatsApp AI chatbots in 2026: rules, costs and what's not allowed",
-      lede="Meta has changed both the rules and the prices for WhatsApp bots. Here's what's allowed, what it costs and how to build one that stays compliant.",
+      title="WhatsApp Chatbot Cost in Kenya (2026): Meta Rates and Rules",
+      description="What a WhatsApp chatbot costs in Kenya and East Africa in 2026: Meta's rates in USD and KES, worked monthly examples, and the rules your bot must follow.",
+      eyebrow="Guide", h1="WhatsApp chatbot costs in Kenya and East Africa (2026): rates, examples and rules",
+      lede="What a WhatsApp chatbot costs your business in Kenya and East Africa since Meta's October 2026 pricing change, in dollars and shillings, and the rules it has to follow.",
       crumbs=[("/blog/", "Blog"), ("/blog/whatsapp-ai-chatbot-rules-and-costs-2026/", "WhatsApp AI chatbots 2026")],
-      article={"date": "2026-11-03", "modified": "2026-11-29"}, body=WHATSAPP_BOTS_BODY,
+      article={"date": "2026-11-03", "modified": "2026-12-05"}, body=WHATSAPP_BOTS_BODY,
       faq=[("Are AI chatbots banned on WhatsApp?", "General-purpose AI assistants, where the AI itself is the product, have been barred from the WhatsApp Business Platform since 15 January 2026. Business chatbots that support your own products and customers, such as order, booking, support and lead-qualification bots, are still allowed."),
-           ("How much does a WhatsApp chatbot cost to run?", "Since 1 October 2026, each phone number gets 1,000 free service replies a month, then each reply is charged at the local utility rate: $0.0040 in Kenya, $0.0034 in the US and $0.0095 in South Africa. Template messages are charged per message by category and country. A support bot sending 3,000 replies and 500 order updates a month costs about $10 in Meta fees for Kenyan customers, plus provider fees and AI model costs."),
+           ("How much does a WhatsApp chatbot cost in Kenya?", "In Meta fees, each number gets 1,000 free service replies a month. After that, each reply costs $0.0040 (about KES 0.52) for customers in Kenya, Uganda, Tanzania, Rwanda or Ethiopia, and each marketing message costs $0.0225 (about KES 2.93). A support bot sending 3,000 replies and 500 order updates a month pays about KES 1,300 a month to Meta. Add your provider's fees and the AI model's usage cost. Building the bot is a separate, one-off cost."),
            ("What affects how much a WhatsApp chatbot costs?", "Four things: your customers' country, because Meta prices by the recipient's country code; the message category, with marketing templates the most expensive; your volume, since each number gets 1,000 free service replies a month and utility rates fall at higher volume tiers; and costs outside Meta, namely your provider's fees and the AI model that writes the replies."),
            ("Do AI replies, images or videos cost more on WhatsApp?", "Not in Meta's fees. Meta's rate card prices each delivered message by category and country, whether it's text, an image or a document, and it doesn't charge differently for AI-written replies. The AI model itself is a separate cost from your AI provider, billed by usage."),
            ("How much does a custom WhatsApp sales bot cost to build?", "With us, an AI assistant starts from $2,500, and a custom AI agent that acts in your CRM, ERP or booking system starts from $3,500. Running costs (Meta's message fees, the AI model and any automation plan) are passed through at cost, and our AI Care Plan, from $250 a month, covers monitoring and updates. See our <a href=\"{{/pricing/}}\">pricing</a>."),
@@ -1442,7 +1680,7 @@ PAGES = [
       eyebrow="Guide", h1="How to automate email orders into Odoo with AI",
       lede="What Odoo handles on its own, the flow we use for an order agent, and the design decisions that keep bad orders out of your system.",
       crumbs=[("/blog/", "Blog"), ("/blog/automate-email-orders-into-odoo-with-ai/", "Email orders into Odoo")],
-      article={"date": "2026-10-30", "modified": "2026-11-29"}, body=ODOO_ORDERS_BODY,
+      article={"date": "2026-10-30", "modified": "2026-12-05"}, body=ODOO_ORDERS_BODY,
       faq=[("Can Odoo create sales orders from emails automatically?", "An email alias can turn an incoming email into a record, but it won't read the order lines and build a quotation. For that you need a third-party app or a custom AI agent connected to Odoo's API."),
            ("Should an AI agent confirm orders in Odoo on its own?", "Not at first. Have the agent create quotations and a person approve them. Confirming starts your delivery and invoicing workflow, so widen the agent's autonomy only when approvers rarely need to edit its quotations."),
            ("Which Odoo plan do I need to connect an AI agent?", "On Odoo Online, external API access requires the Custom plan; it isn't available on One App Free or Standard. Odoo.sh and on-premise installations can use the API. New integrations should use the JSON-2 API.")]),
@@ -1475,7 +1713,7 @@ PAGES = [
       eyebrow="Guide", h1="HubSpot's AI agents vs a custom AI agent: which do you need?",
       lede="An honest comparison of what HubSpot's built-in agents do and cost today, and the specific cases where a custom agent is worth building.",
       crumbs=[("/blog/", "Blog"), ("/blog/hubspot-breeze-vs-custom-ai-agent/", "HubSpot vs custom agent")],
-      article={"date": "2026-10-28", "modified": "2026-11-29"}, body=BREEZE_VS_CUSTOM_BODY,
+      article={"date": "2026-10-28", "modified": "2026-12-05"}, body=BREEZE_VS_CUSTOM_BODY,
       faq=[("How much does HubSpot's customer agent cost?", "It runs on HubSpot Credits: 50 credits ($0.50) per resolved text conversation and 50 credits per minute of voice (beta), on top of a Professional or Enterprise subscription. Each edition includes a monthly credit allowance. Prices checked 28 October 2026."),
            ("Can HubSpot's AI agents connect to other systems?", "Yes, through a list of supported connectors such as Gmail, Slack, Notion, Asana, Gong and Xero, and through Zapier. Systems outside that list, such as many ERPs or in-house databases, usually need Zapier or a custom integration."),
            ("When should I build a custom AI agent instead of using HubSpot's?", "When the process depends on systems HubSpot can't reach directly, needs strictly enforced steps and approvals, or spans several business systems in one conversation. Compare build and running costs with your credit spend at real volumes.")]),
@@ -1498,7 +1736,7 @@ PAGES = [
       article={"date": "2026-10-27", "modified": "2026-11-29"}, body=LENDER_AGENTS_BODY,
       faq=[("Can an AI agent approve loans?", "It shouldn't. In the agents we build, the AI finds eligible customers, makes the offer and collects a complete application, and a credit analyst makes every lending decision."),
            ("Can lenders use WhatsApp for loan applications?", "Check first. Meta's WhatsApp Business Policy prohibits promoting payday loans, paycheck advances, peer-to-peer lending and debt collection on WhatsApp, regardless of licences. If your product could fall into those categories, use your app, USSD or a web form for the conversation instead."),
-           ("Can a repayment reminder include an M-Pesa prompt?", "It's not practical. An STK Push prompt expires in well under a minute, so a prompt sent with a reminder usually times out unseen. Send the reminder with Paybill details, and trigger the prompt only when the customer asks to pay.")]),
+           ("Can a repayment reminder include an M-Pesa prompt?", "It's not practical. An STK Push prompt only stays open briefly, from about 30 seconds to three minutes, so a prompt sent with a reminder usually times out unseen. Send the reminder with Paybill details, and trigger the prompt only when the customer asks to pay.")]),
  dict(path="blog/website-cost-in-kenya/",
       title="How Much Does a Website Cost in Kenya? (2026 Prices in KES)",
       description="Website prices in Kenya for 2026: DIY, freelancer template sites, custom business sites, online shops and web apps in KES, plus the yearly costs after launch.",
@@ -1510,15 +1748,17 @@ PAGES = [
            ("How much does a custom business website cost in Kenya?", "Prices vary widely between agencies. Sahara Nova's Website Launch package, a custom-designed site with SEO built in, starts at $1,500 (about KES 195,000), payable in KES."),
            ("How much is a .co.ke domain per year?", "Around KES 1,200 a year from most Kenyan registrars. Make sure it is registered in your business's name.")]),
  dict(path="blog/mpesa-stk-push-integration-guide/",
-      title="M-Pesa STK Push Integration: A Step-by-Step Guide (2026)",
-      description="How to add M-Pesa STK Push checkout to your website with the Daraja API: access tokens, the request, callbacks, result codes, going live and common mistakes.",
+      title="M-Pesa STK Push Integration Guide: Node.js and Python Code",
+      description="Add M-Pesa STK Push with the Daraja API: full Node.js and Python code, callback handling, status queries, every result code explained and go-live steps.",
       eyebrow="Guide", h1="M-Pesa STK Push integration: a step-by-step guide",
       lede="How Lipa na M-Pesa Online works through the Daraja API, what you need first, and how to avoid the mistakes behind most failed integrations.",
       crumbs=[("/blog/", "Blog"), ("/blog/mpesa-stk-push-integration-guide/", "M-Pesa STK Push guide")],
-      article={"date": "2026-10-22", "modified": "2026-10-27"}, body=MPESA_GUIDE_BODY,
+      article={"date": "2026-10-22", "modified": "2026-12-05"}, body=MPESA_GUIDE_BODY,
       faq=[("What is M-Pesa STK Push?", "STK Push, also called Lipa na M-Pesa Online or M-Pesa Express, sends a payment prompt straight to the customer's phone. They enter their M-Pesa PIN to pay, with no need to type a Paybill or account number."),
            ("Do I need a Paybill or Till number for STK Push?", "You can build and test in the Daraja sandbox without one, but you need a Paybill or Till registered to your business to go live."),
-           ("How long does an M-Pesa STK Push prompt last?", "Not long: well under a minute. Developer guides report about 30 to 60 seconds, varying with the network. Only send the prompt when the customer is at checkout and ready to pay, and give them a button to resend it if it times out.")]),
+           ("How long does an M-Pesa STK Push prompt last?", "Not long. Reports range from about 30 seconds to three minutes, depending on the phone and network. Only send the prompt when the customer is at checkout and ready to pay, and give them a button to resend it if it times out."),
+           ("What does M-Pesa ResultCode 1037 mean?", "1037 means \"DS timeout, user cannot be reached\": the prompt was sent but the phone didn't respond in time. It doesn't always mean the payment failed, because some payments complete minutes later. Keep the order pending and confirm with the STK Push query before telling the customer anything."),
+           ("Why is my Daraja callback URL not working?", "Check that it's a public HTTPS URL (not localhost), that the path matches exactly, and that it doesn't contain words Safaricom's documentation says to avoid, such as M-PESA, Safaricom, exec, cmd, SQL or query.")]),
  dict(path="privacy/", title="Privacy Policy | Sahara Nova",
       description="How Sahara Nova collects, uses and protects personal data submitted through this website.",
       eyebrow="Legal", h1="Privacy policy", lede="Short, plain English, and no advertising cookies.",

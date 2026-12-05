@@ -5,14 +5,14 @@ Every post, guide, case study and service-page claim follows these rules. They a
 ## 1. Write as a practitioner, not a brochure
 - Explain how something actually behaves in production, including the limits, failure modes and trade-offs, not just how it is supposed to work.
 - **Never recommend a flow because it sounds like it would work.** If we haven't built it, or a credible source doesn't confirm it works in practice, don't present it as advice.
-  - Example: an M-Pesa STK Push prompt expires within about a minute. So "send a repayment reminder with an STK prompt" is impractical, because the customer is rarely holding the phone ready to pay. Trigger the prompt only when the customer has just asked to pay.
+  - Example: an M-Pesa STK Push prompt only stays open briefly (reports range from about 30 seconds to three minutes). So "send a repayment reminder with an STK prompt" is impractical, because the customer is rarely holding the phone ready to pay. Trigger the prompt only when the customer has just asked to pay.
 - Check the platform rules before recommending a channel: Meta/WhatsApp Business policy, Safaricom Daraja terms, CBK, SASRA and ODPC requirements. A design that breaks platform policy is not best practice, however well it works technically.
 - Give the honest answer when a tool is the wrong choice. For example, use a simple rule-based automation when AI isn't needed.
 
 ## 2. Fact-check every claim
 - Every number, rate, price, limit, timeout, regulation or legal duty needs a source, or must be our own measured result. Put a short source line under tables, or link the source inline.
 - Use primary sources first: official documentation (Safaricom Daraja, Meta, CBK, ODPC, Kenya Law, SASRA), the original study, then reputable secondary sources. Check the date. Anything about pricing, policy or APIs should be from the last 12 months.
-- When sources disagree (for example, STK prompt timeouts reported as 30–60 seconds), give the range and say it varies. Don't pick one number.
+- When sources disagree (for example, STK prompt timeouts reported anywhere from 30 seconds to three minutes), give the range and say it varies. Don't pick one number.
 - Don't invent experience. No "the most common problem we see…", "clients usually…" or "in our experience it takes N weeks" unless James has confirmed it. Case-study facts come only from what James has confirmed.
 - Timelines and costs for our work come from our published pricing or from James. Otherwise, leave them out.
 
