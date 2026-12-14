@@ -31,3 +31,5 @@
     });
   }
 })();
+/* GA4: count price reveals (only fires if analytics consent was given and gtag exists) */
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('details.reveal')&&d.open&&typeof window.gtag==='function'){window.gtag('event','price_reveal',{offer:d.getAttribute('data-offer')||''});}},true);

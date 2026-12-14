@@ -40,28 +40,6 @@ ICON = {
  "ai": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
 }
 
-def service_cards():
-    items = [
-        ("/services/ai-automation/", "ai", "AI strategy &amp; agents",
-         "Find where AI pays off in your business, then build agents that work inside your existing systems, with your team approving anything important.",
-         ["AI adoption assessment &amp; roadmap", "AI agents for Odoo, SAP, HubSpot, email &amp; WhatsApp", "Monitoring &amp; improvement after launch"]),
-        ("/services/software-development/", "code", "Custom software &amp; apps",
-         "MVPs, internal tools and mobile apps, scoped tightly and shipped in weekly increments.",
-         ["MVP &amp; SaaS builds", "Dashboards &amp; internal tools", "iOS &amp; Android apps"]),
-        ("/services/web-development/", "web", "Web design &amp; development",
-         "Fast, search-ready websites and online stores that turn visitors into enquiries.",
-         ["Marketing websites &amp; landing pages", "Shopify &amp; WooCommerce stores", "Web apps &amp; customer portals"]),
-        ("/services/digital-marketing-seo/", "seo", "Digital marketing &amp; SEO",
-         "Technical SEO, content and paid campaigns that compound into steady inbound leads.",
-         ["Technical SEO audits &amp; fixes", "Content &amp; link building", "Google &amp; Meta ads"]),
-    ]
-    out = ""
-    for url, ic, t, d, li in items:
-        lis = "".join(f"<li>{x}</li>" for x in li)
-        out += (f'<a class="service" href="{{{{{url}}}}}"><span class="glyph">{ICON[ic]}</span>'
-                f'<h3>{t}</h3><p>{d}</p><ul>{lis}</ul><span class="more">Learn more →</span></a>')
-    return out
-
 # ---------------------------------------------------------------------------
 # AI agent case studies (client names withheld). Add real figures to "results"
 # as (figure, label) pairs, e.g. ("10 min", "average top-up processing time").
@@ -201,6 +179,52 @@ WORK_BODY = ('<section class="band"><div class="wrap"><div class="cases">' + "".
              '</div><p class="meta" style="margin-top:28px">The client agents were designed and built by our founder, James, in a previous role as an implementation engineer; client names withheld. The sales agents are Sahara Nova\'s own, and you can try Nia in the chat on this page. Want an agent like these? See our <a href="{{/services/ai-automation/}}">AI services</a> or <a href="{{/contact/}}">book a 30-minute AI call</a>.</p></div></section>'
              + demos_html() + testimonials_html())
 
+# ---------------------------------------------------------------------------
+# The three offers (Assess -> Build -> Run). Prices sit inside <details> so
+# visitors see the value first; the numbers stay in the HTML for search engines.
+# ---------------------------------------------------------------------------
+OFFERS = [
+ dict(id="kickstart", tag="Assess", name="AI Kickstart", outcome="Find where AI pays off, and get your first win live.",
+      items=["Process audit of how the work flows today", "Ranked automation opportunities, each with an ROI estimate",
+             "A roadmap: what to build first, what to leave alone", "Your first 1–2 workflows automated, with error alerts and documentation",
+             "Delivered in about 2 weeks"],
+      price="$1,200", unit="from", affects="Price depends on how many teams and processes are in scope.",
+      cta="Start with a Kickstart"),
+ dict(id="custom-agent", tag="Build", name="Custom AI Agent", outcome="An agent that does real work inside your ERP, CRM, email or WhatsApp.",
+      items=["Starts with a short paid discovery week that ends in a fixed, itemised quote",
+             "Built with a demo every week, connected to the systems you already run",
+             "A person approves anything important",
+             "Website and WhatsApp assistants included: official WhatsApp Business API, handoff to a person, conversations logged to your CRM"],
+      price="$3,500", unit="from", affects="Includes an $800 discovery week, credited to the build. Price depends on how many systems the agent works in, its channels and languages, and how clean your data is.",
+      cta="Scope my agent"),
+ dict(id="care-plan", tag="Run", name="AI Care Plan", outcome="Keep your agents accurate, monitored and improving.",
+      items=["Monitoring and error alerts", "Fixes, prompt and knowledge updates", "A monthly review of what the agents did and what to improve",
+             "Running costs, such as AI model usage and WhatsApp fees, billed at cost"],
+      price="$250", unit="a month, from", affects="Price depends on how many agents you run and how much traffic they handle.",
+      cta="Ask about the Care Plan"),
+]
+
+def offer_cards(featured="kickstart"):
+    out = ""
+    for o in OFFERS:
+        lis = "".join(f"<li>{x}</li>" for x in o["items"])
+        out += (f'<div class="plan{" feature" if o["id"] == featured else ""}" id="{o["id"]}"><span class="tag">{o["tag"]}</span>'
+                f'<h3>{o["name"]}</h3><p>{o["outcome"]}</p><ul>{lis}</ul>'
+                f'<details class="reveal" data-offer="{o["name"]}"><summary>See starting price</summary>'
+                f'<div class="price">{o["price"]} <small>{o["unit"]}</small></div><p class="meta">{o["affects"]}</p></details>'
+                f'<a class="btn{"" if o["id"] == featured else " ghost"}" href="{{{{/contact/}}}}">{o["cta"]}</a></div>')
+    return '<div class="grid g3">' + out + '</div>'
+
+def supporting_html(intro=True):
+    """Software, web and SEO: offered when the work needs them, not as equal headline services."""
+    items = [("/services/software-development/", "Custom software &amp; apps", "Internal tools, portals and MVPs when an agent needs a system that doesn't exist yet."),
+             ("/services/web-development/", "Websites", "Fast, search-ready websites that bring in the enquiries your agents then handle."),
+             ("/services/digital-marketing-seo/", "SEO &amp; AEO", "Search and AI-answer visibility, so the right buyers find you.")]
+    cards = "".join(f'<a class="edge" href="{{{{{u}}}}}" style="color:inherit;text-decoration:none"><h3>{t}</h3><p>{d} <span class="more">Learn more →</span></p></a>' for u, t, d in items)
+    head = ('<div class="sec-head"><p class="label">When the work needs it</p><h2>The software, web and SEO around your AI</h2>'
+            '<p class="lede">The same team builds what your AI work depends on, so you don\'t have to manage another supplier.</p></div>') if intro else ""
+    return head + '<div class="grid g3">' + cards + '</div>'
+
 HOME_HERO = """<header class="hero">
 <svg class="stars" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g fill="#F4F1EA"><circle cx="820" cy="60" r="1.4"/><circle cx="1010" cy="130" r="1"/><circle cx="930" cy="250" r="1.2"/><circle cx="1120" cy="70" r="1.6"/><circle cx="700" cy="140" r="1"/><circle cx="1080" cy="300" r="1"/><circle cx="760" cy="330" r="1.3"/><circle cx="640" cy="40" r="1"/><circle cx="1160" cy="210" r="1.1"/></g>
@@ -222,22 +246,18 @@ HOME_BODY = """<section class="band" style="padding-top:24px" aria-label="Result
 <p class="meta" style="margin-top:14px">Agents built by our founder, James, in a previous role; client names withheld. <a href="{{/work/}}">See all our work</a>.</p>
 </div></section>
 
-<section class="band"><div class="wrap">
-<div class="sec-head"><p class="label">What we do</p><h2>AI first, with the software, web and SEO around it</h2>
-<p class="lede">We start with where AI can save time or bring in revenue, then build agents that act in the systems you already run, such as <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">turning emailed orders into Odoo quotations</a>. When the work needs a new website, an app or better search visibility, the same team builds that too. <a href="{{/services/}}">See all our services</a>.</p></div>
-<div class="grid g4">""" + service_cards() + """</div>
-</div></section>
-
 <section class="band alt" id="how-we-work"><div class="wrap">
-<div class="sec-head"><p class="label">How we work</p><h2>Assess, build, run</h2>
-<p class="lede">A chatbot on its own rarely changes much. We start from how your business actually runs, automate the steps that pay off, and stay on to keep the agents working.</p></div>
+<div class="sec-head"><p class="label">What we do</p><h2>Assess, build, run</h2>
+<p class="lede">A chatbot on its own rarely changes much. We start from how your business actually runs, build agents that act in the systems you already use, such as <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">turning emailed orders into Odoo quotations</a>, and stay on to keep them working.</p></div>
 <div class="steps">
-<div class="step" data-w="Step 1 · Assess"><h3>Find what's worth automating</h3><p>We map how the work is done today, rank the processes worth automating and estimate the return on each, so you know where AI pays off before you pay for a build. Start with an AI adoption assessment, or an <a href="{{/pricing/}}">Automation Sprint</a> from $1,200 for a single team.</p></div>
-<div class="step" data-w="Step 2 · Build"><h3>Build inside your systems</h3><p>Custom agents start with a paid discovery week ($800, credited to the build) that ends in a fixed, itemised quote. Then we build with weekly demos, connected to your ERP, CRM, email or WhatsApp, with a person approving anything important.</p></div>
-<div class="step" data-w="Step 3 · Run"><h3>Keep it working</h3><p>Once an agent is live, our AI Care Plan, from $250 a month, covers monitoring, error alerts, fixes and improvements. Running costs such as AI model usage are billed at cost.</p></div>
+<div class="step" data-w="Step 1 · Assess"><h3>Find what's worth automating</h3><p>We map how the work is done today, rank the processes worth automating and estimate the return on each, so you know where AI pays off before you pay for a build. Start with an <a href="{{/pricing/#kickstart}}">AI Kickstart</a>: the audit, a roadmap and your first one or two workflows live.</p></div>
+<div class="step" data-w="Step 2 · Build"><h3>Build inside your systems</h3><p>A <a href="{{/pricing/#custom-agent}}">Custom AI Agent</a> starts with a short paid discovery that ends in a fixed, itemised quote. Then we build with weekly demos, connected to your ERP, CRM, email or WhatsApp, with a person approving anything important.</p></div>
+<div class="step" data-w="Step 3 · Run"><h3>Keep it working</h3><p>Once an agent is live, the <a href="{{/pricing/#care-plan}}">AI Care Plan</a> covers monitoring, error alerts, fixes and improvements, with running costs such as AI model usage billed at cost.</p></div>
 </div>
 <div class="btn-row"><a class="btn" href="{{/contact/}}">Book a 30-minute AI call</a><a class="btn ghost" href="{{/services/ai-automation/}}">AI services in detail</a></div>
 </div></section>
+
+<section class="band"><div class="wrap">""" + supporting_html() + """</div></section>
 
 """ + cases_band("Our work", "AI agents we've built and run", alt=False) + """
 <section class="band"><div class="wrap">
@@ -280,28 +300,23 @@ HOME_FAQ = [
  ("What does Sahara Nova do?", "We help businesses adopt AI properly. We find the processes worth automating and estimate the return, build AI agents that work inside your existing systems (such as Odoo, SAP, HubSpot, email and WhatsApp) with a person approving anything important, and then monitor and improve them. We also build the websites, software and SEO around that work."),
  ("Is this just a chatbot?", "No. A chat assistant is one small part. Most of the value comes from agents that act in your systems: reading orders into your ERP, qualifying leads into your CRM or taking in applications for your credit team. See <a href=\"{{/work/}}\">agents we've built</a>."),
  ("Where do you work?", "We're based in Nairobi and work with businesses in Kenya and across East Africa, with in-person meetings in Nairobi, and remotely with businesses anywhere in the world. We invoice in US dollars, and Kenyan clients can pay in shillings."),
- ("How much does an AI agent cost?", "An Automation Sprint, covering one or two workflows, starts at $1,200. A custom AI agent that acts in your ERP or CRM starts at $3,500, after an $800 discovery week that is credited to the build. Running costs are billed at cost, and our AI Care Plan starts at $250 a month. See our <a href=\"{{/pricing/}}\">pricing page</a>."),
+ ("How much does an AI agent cost?", "We keep it to three offers. An AI Kickstart, with the process audit, a roadmap and your first one or two workflows automated, starts at $1,200. A Custom AI Agent that acts in your ERP, CRM or WhatsApp starts at $3,500, after an $800 discovery week that is credited to the build. The AI Care Plan, which keeps agents running, starts at $250 a month, with running costs billed at cost. See our <a href=\"{{/pricing/}}\">pricing page</a>."),
  ("How much does a website cost?", "Our Website Launch package starts from $1,500 for up to six pages with on-page SEO. Larger sites and e-commerce get a fixed quote within two working days of a short call. See our <a href=\"{{/pricing/}}\">pricing page</a>."),
  ("How do we communicate?", "You get one accountable lead (James), a shared Slack or Teams channel if you like, a weekly video call and a demo every week during a build. Most of our day overlaps with UK and European business hours."),
  ("Who owns the code and content?", "You do. Full ownership of code, designs and content transfers to you on final payment. We sign NDAs and data processing agreements on request."),
 ]
 
 SERVICES_BODY = """<section class="band"><div class="wrap">
-<div class="sec-head"><p class="label">Our services</p><h2>AI first, with the software, web and SEO around it</h2>
-<p class="lede">Our main work is AI: finding where it pays off, building agents that work inside your systems, and keeping them running. Software, websites and SEO support that work, or stand on their own when that's what you need.</p></div>
-<div class="grid g2">""" + service_cards() + """</div>
+<div class="sec-head"><p class="label">AI strategy &amp; agents</p><h2>One job: making AI work inside your business</h2>
+<p class="lede">We find where AI pays off, build agents that act in the systems you already run, such as Odoo, SAP, HubSpot, email and WhatsApp, and keep them working. A person approves anything important.</p></div>
+<div class="steps">
+<div class="step" data-w="Assess"><h3>AI Kickstart</h3><p>A process audit, ranked opportunities with an ROI estimate, a roadmap, and your first one or two workflows automated.</p></div>
+<div class="step" data-w="Build"><h3>Custom AI Agent</h3><p>An agent that reads, checks and acts in your ERP, CRM, email or WhatsApp, built with weekly demos.</p></div>
+<div class="step" data-w="Run"><h3>AI Care Plan</h3><p>Monitoring, fixes and improvements once your agents are live.</p></div>
+</div>
+<div class="btn-row"><a class="btn" href="{{/services/ai-automation/}}">AI strategy &amp; agents in detail</a><a class="btn ghost" href="{{/work/}}">See agents we've built</a><a class="btn ghost" href="{{/pricing/}}">Pricing</a></div>
 </div></section>
-<section class="band alt"><div class="wrap">
-<div class="sec-head"><p class="label">How the services connect</p><h2>Built to work together</h2>
-<p class="lede">A new website ships with SEO already in place. A web app includes the automations that feed your CRM. Marketing reports come from data we set up correctly at launch. Hiring one team for all of it means nothing gets lost in the handoffs.</p></div>
-<div class="table-wrap"><table><thead><tr><th>If you need…</th><th>Start with</th><th>Often paired with</th></tr></thead><tbody>
-<tr><td>To know where AI would pay off</td><td><a href="{{/services/ai-automation/}}">AI adoption assessment</a></td><td>Automation Sprint, Custom AI Agent</td></tr>
-<tr><td>Fewer hours lost to admin</td><td><a href="{{/services/ai-automation/}}">Automation Sprint</a></td><td>Custom AI Agent, AI Care Plan</td></tr>
-<tr><td>More enquiries from Google and AI search</td><td><a href="{{/services/digital-marketing-seo/}}">SEO &amp; AEO Foundation</a></td><td>Website rebuild, content retainer</td></tr>
-<tr><td>A new or better website</td><td><a href="{{/services/web-development/}}">Website Launch</a></td><td>SEO retainer, care plan</td></tr>
-<tr><td>Software that doesn't exist yet</td><td><a href="{{/services/software-development/}}">MVP build</a></td><td>Automation, Dedicated Developer</td></tr>
-</tbody></table></div>
-</div></section>"""
+<section class="band alt"><div class="wrap">""" + supporting_html() + """</div></section>"""
 
 def service_page(path, crumb, title, desc, eyebrow, h1, lede, svc, sections, faq):
     return dict(path=path, title=title, description=desc, eyebrow=eyebrow, h1=h1, lede=lede,
@@ -461,18 +476,18 @@ AI = service_page(
 
 <h2 id="assess">1. Assess: find where AI pays off</h2>
 <p>Most businesses lose hours every week to manual work: re-keying orders into the ERP, chasing leads, building the same report, answering the same questions. Not all of it is worth automating. We map how the work is done today and pick the processes with a clear payback. Our guide to <a href="{{/blog/which-processes-to-automate-with-ai/}}">choosing which processes to automate with AI</a> explains how we judge them.</p>
-<h3>AI adoption assessment</h3>
+<h3>AI Kickstart</h3>
 <ul>
 <li><strong>Process audit:</strong> how each team's work actually flows, and where time goes</li>
 <li><strong>Ranked opportunities:</strong> a list of processes worth automating, from quick wins to bigger agents</li>
 <li><strong>ROI estimate:</strong> hours saved or revenue gained for each, against the cost to build and run</li>
 <li><strong>Roadmap:</strong> what to build first, what to leave alone and what needs a person</li>
+<li><strong>A first win:</strong> one or two workflows automated, with error alerts and documentation</li>
 </ul>
-<p class="meta">Price: TODO(James): assessment price.</p>
-<p>If you already know the process, start with an <strong>Automation Sprint</strong>: a process audit of one team and one or two workflows automated, from $1,200.</p>
+<p>The Kickstart also gets your first one or two workflows automated, so you see a result in about two weeks, not just a report. See <a href="{{/pricing/#kickstart}}">pricing</a>.</p>
 
 <h2 id="build">2. Build: agents that work inside your systems</h2>
-<p>An AI agent doesn't just answer questions. It reads, checks and acts in the systems you already run, such as Odoo, SAP, HubSpot, email and WhatsApp, and a person approves anything important. Custom agents start with a paid discovery week ($800, credited to the build) that ends in a fixed, itemised quote. Then we build with a demo every week.</p>
+<p>An AI agent doesn't just answer questions. It reads, checks and acts in the systems you already run, such as Odoo, SAP, HubSpot, email and WhatsApp, and a person approves anything important. A Custom AI Agent starts with a paid discovery week ($800, credited to the build) that ends in a fixed, itemised quote. Then we build with a demo every week.</p>
 <h3>Agents and automations we build</h3>
 <ul>
 <li><strong>Orders and documents:</strong> emailed orders, PDFs and spreadsheets read into your ERP as quotations for approval. See <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">automating email orders into Odoo</a></li>
@@ -488,20 +503,18 @@ AI = service_page(
 <p>An agent needs looking after once it's live: prompts and knowledge go out of date, systems change and edge cases turn up. Our <strong>AI Care Plan</strong>, from $250 a month, covers monitoring, error alerts, fixes, prompt and knowledge updates and a monthly review. Running costs, such as AI model usage, WhatsApp message fees and automation plans, are billed at cost. Our guide to <a href="{{/blog/ai-automation-cost-kenya/}}">AI automation costs in Kenya</a> breaks down all three cost layers.</p>
 
 <h3>Where chat assistants fit</h3>
-<p>A chat assistant on your website or WhatsApp is often the front door to an agent: it answers from your own documents, asks the qualifying questions and hands over to a person. We build it as part of the agent work, connected to your CRM, rather than as a standalone bot. See <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">WhatsApp AI rules and costs</a>, or try Nia, our own agent, in the chat on this page.</p>
+<p>A chat assistant on your website or WhatsApp is often the front door to an agent: it answers from your own documents, asks the qualifying questions and hands over to a person. We build it as part of a Custom AI Agent, connected to your CRM, rather than as a standalone bot. See <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">WhatsApp AI rules and costs</a>, or try Nia, our own agent, in the chat on this page.</p>
 <h3>Built for Kenyan and East African businesses</h3>
 <p>Our agents work where your customers already are: WhatsApp, SMS, Instagram and Facebook, in English or Swahili. They connect to M-Pesa payments, and they follow Kenya's Data Protection Act on consent and opt-outs. We work in person in Nairobi and remotely across East Africa and beyond. See <a href="{{/east-africa/}}">how we work with East African businesses</a>.</p>
 <h3>Responsible AI</h3>
 <p>We keep a human in the loop for anything customer-facing, minimise the personal data sent to AI services, and document which models and vendors process your data.</p>
 </div>
 <div class="grid" style="align-content:start">
-<div class="plan"><span class="tag">Assess</span><h3>AI adoption assessment</h3><p class="meta">Price: TODO(James)</p>
-<ul><li>Process audit</li><li>Ranked automation opportunities</li><li>ROI estimate</li><li>Roadmap</li></ul><a class="btn ghost" href="{{/contact/}}">Book a 30-minute AI call</a></div>
-<div class="plan feature"><span class="tag">Quick win</span><h3>Automation Sprint</h3><div class="price">$1,200 <small>from</small></div>
-<ul><li>Process audit of one team</li><li>1–2 workflows automated</li><li>Error alerts &amp; documentation</li><li>Delivered in about 2 weeks</li></ul><a class="btn" href="{{/contact/}}">Find my quick wins</a></div>
-<div class="plan"><span class="tag">Build</span><h3>Custom AI Agent</h3><div class="price">$3,500 <small>from</small></div><ul><li>$800 discovery week, credited</li><li>Acts in your ERP or CRM</li><li>Human-in-the-loop controls</li></ul></div>
-<div class="plan"><span class="tag">Run</span><h3>AI Care Plan</h3><div class="price">$250 <small>/mo, from</small></div><ul><li>Monitoring &amp; error alerts</li><li>Fixes and improvements</li><li>Monthly review</li></ul></div>
-<div class="plan"><h3>AI Assistant</h3><div class="price">$2,500 <small>from</small></div><ul><li>Website or internal assistant</li><li>Trained on your documents</li><li>Human handoff &amp; analytics</li></ul></div>
+<div class="sec-head" style="margin:0"><p class="label">Three offers</p><h3>Assess, build, run</h3></div>
+<div class="plan feature"><span class="tag">Assess</span><h3>AI Kickstart</h3><p>Audit, ROI estimate, roadmap and your first 1–2 workflows live.</p></div>
+<div class="plan"><span class="tag">Build</span><h3>Custom AI Agent</h3><p>An agent inside your ERP, CRM, email or WhatsApp. Website and WhatsApp assistants included.</p></div>
+<div class="plan"><span class="tag">Run</span><h3>AI Care Plan</h3><p>Monitoring, fixes and improvements once it's live.</p></div>
+<div class="btn-row"><a class="btn" href="{{/contact/}}">Book a 30-minute AI call</a><a class="btn ghost" href="{{/pricing/}}">See pricing</a></div>
 </div>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><p class="label">Watch an agent work</p><h2>From an emailed order to an approved quotation</h2>
@@ -512,7 +525,7 @@ AI = service_page(
   ("Can you build AI agents for Odoo or HubSpot?", "Yes. We have built an agent that reads emailed orders, including PDFs and spreadsheets, checks stock and prepares quotations in Odoo for approval, and a HubSpot agent that follows up with leads, sets reminders and keeps the CRM up to date. See our <a href=\"{{/work/}}\">case studies</a>, our guide to <a href=\"{{/blog/automate-email-orders-into-odoo-with-ai/}}\">automating email orders into Odoo</a>, or our comparison of <a href=\"{{/blog/hubspot-breeze-vs-custom-ai-agent/}}\">HubSpot's own agents vs a custom agent</a>, or our <a href=\"{{/blog/hubspot-agent-builder/}}\">guide to HubSpot Agent Builder</a>."),
   ("Is our data safe with AI tools?", "We choose business-tier AI services that don't train on your data, minimise what's sent, and document every data flow. We sign a data processing agreement on request."),
   ("How do you measure ROI?", "Before building, we estimate hours saved per month. After launch, we track runs and time saved so you can see the payback."),
-  ("How much does AI automation cost in Kenya?", "Our Automation Sprint, covering one to two workflows, starts at $1,200. An AI assistant starts at $2,500, and a custom AI agent that acts in your ERP or CRM starts at $3,500. Kenyan clients pay the same published prices, in USD or KES by bank transfer. See our <a href=\"{{/pricing/}}\">pricing</a> and our guide to <a href=\"{{/blog/ai-automation-cost-kenya/}}\">AI automation costs in Kenya</a>."),
+  ("How much does AI automation cost in Kenya?", "Our AI Kickstart, with the process audit, a roadmap and one to two workflows automated, starts at $1,200. A Custom AI Agent that acts in your ERP, CRM or WhatsApp, website and WhatsApp assistants included, starts at $3,500. Kenyan clients pay the same published prices, in USD or KES by bank transfer. See our <a href=\"{{/pricing/}}\">pricing</a> and our guide to <a href=\"{{/blog/ai-automation-cost-kenya/}}\">AI automation costs in Kenya</a>."),
   ("Do you only work with businesses in Kenya?", "No. We're based in Nairobi and work with businesses across East Africa and worldwide. Our working day overlaps 6–8 hours with the UK and Europe."),
   ("What does it cost to run an AI agent?", "Running costs are billed at cost: AI model usage, WhatsApp message fees and any automation plan such as Make, Zapier or n8n. Our AI Care Plan, from $250 a month, covers monitoring, fixes and updates. Our guide to <a href=\"{{/blog/ai-automation-cost-kenya/}}\">AI automation costs in Kenya</a> breaks down all three cost layers.")])
 
@@ -576,32 +589,32 @@ WHY_KENYA_BODY = """<section class="band"><div class="wrap">
 </div></div></section>"""
 
 PRICING_BODY = """<section class="band"><div class="wrap">
-<div class="sec-head"><p class="label">Projects</p><h2>Fixed-price packages</h2><p class="lede">AI work comes first, followed by the websites, software and SEO around it. Every project starts with a free 30-minute call. Packages get a written, fixed quote within two working days of it. MVPs and custom AI agents start with an $800 discovery week, credited to the build, which ends in a fixed, itemised quote. The prices below are starting points. Your quote depends on scope, content and integrations.</p></div>
-<div class="grid g4">
-<div class="plan feature"><span class="tag">Quick win</span><h3>Automation Sprint</h3><div class="price">$1,200 <small>from</small></div><ul><li>Process audit</li><li>1–2 workflows automated</li><li>Error alerts &amp; docs</li><li>About 2 weeks</li></ul><a class="btn" href="{{/contact/}}">Find quick wins</a></div>
-<div class="plan"><h3>Custom AI Agent</h3><div class="price">$3,500 <small>from</small></div><ul><li>Agents that act in your ERP or CRM</li><li>e.g. order intake, lead follow-up</li><li>Human-in-the-loop controls</li><li><a href="{{/work/}}">See examples</a></li></ul><a class="btn ghost" href="{{/contact/}}">Scope my agent</a></div>
-<div class="plan"><h3>AI Assistant</h3><div class="price">$2,500 <small>from</small></div><ul><li>Website or internal assistant</li><li>Trained on your documents</li><li>Human handoff &amp; analytics</li><li>3–4 weeks</li></ul><p class="meta">Why more than a freelancer bot: on WhatsApp it uses the official WhatsApp Business API, it hands over to a person, logs conversations to your CRM, and we monitor it.</p><a class="btn ghost" href="{{/contact/}}">Get a quote</a></div>
-<div class="plan"><h3>Website Launch</h3><div class="price">$1,500 <small>from</small></div><ul><li>Up to 6 pages, custom design</li><li>On-page SEO, schema, sitemap</li><li>Analytics &amp; Search Console</li><li>2–3 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Get a quote</a></div>
-<div class="plan"><h3>Growth Website</h3><div class="price">$3,500 <small>from</small></div><ul><li>Up to 15 pages + CMS/blog</li><li>Conversion tracking &amp; CRM forms</li><li>Keyword map + 3 articles</li><li>4–6 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Get a quote</a></div>
-<div class="plan"><h3>E-commerce Website</h3><div class="price">$4,500 <small>from</small></div><ul><li>Shopify or WooCommerce</li><li>Up to 50 products loaded</li><li>Payments, shipping, product SEO</li><li>4–8 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Get a quote</a></div>
-<div class="plan"><h3>MVP / Web App</h3><div class="price">$8,000 <small>from</small></div><ul><li>$800 discovery week (credited) &amp; prototype</li><li>Core features, weekly demos</li><li>Deployment &amp; documentation</li><li>6–10 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Scope my project</a></div>
-<div class="plan"><h3>SEO &amp; AEO Foundation</h3><div class="price">$900 <small>from</small></div><ul><li>Technical audit + quick fixes</li><li>Keyword research &amp; page map</li><li>AEO setup for AI search</li><li>Google Business Profile</li><li>90-day roadmap</li></ul><a class="btn ghost" href="{{/contact/}}">Book an audit</a></div>
-</div>
-<p class="meta" style="margin-top:14px">SEO &amp; AEO Foundation fixes cover anything that needs no developer time, such as titles, metadata, Search Console and Google Business Profile; larger fixes are quoted separately. Mobile apps, and M-Pesa integration for an existing site, are quoted after discovery.</p>
+<div class="sec-head"><p class="label">Three offers</p><h2>Assess, build, run</h2><p class="lede">Start with a Kickstart, build an agent once the payback is clear, and keep it running with a Care Plan. Every project starts with a free 30-minute call and gets a written, fixed quote within two working days of it.</p></div>
+""" + offer_cards() + """
+<p class="meta" style="margin-top:14px">Prices are starting points in USD; Kenyan clients can pay in KES by bank transfer at the day's exchange rate. Your fixed quote depends on scope and integrations, and lists third-party costs separately.</p>
 </div></section>
-<section class="band alt"><div class="wrap">
-<div class="sec-head"><p class="label">Ongoing</p><h2>Monthly plans</h2></div>
-<div class="table-wrap"><table><thead><tr><th>Plan</th><th>From</th><th>Includes</th></tr></thead><tbody>
-<tr><td><strong>AI Care Plan</strong></td><td class="num">$250/mo</td><td>Monitoring, error alerts, fixes, prompt and knowledge updates, monthly review (running costs billed at cost)</td></tr>
-<tr><td><strong>SEO, AEO &amp; Content Retainer</strong></td><td class="num">$750/mo</td><td>2 articles a month, on-page work, link building, AI-answer visibility checks, monthly report</td></tr>
-<tr><td><strong>Dedicated Developer</strong></td><td class="num">$6,000/mo</td><td>Full-time engineer on your hours, managed by our tech lead</td></tr>
+<section class="band alt" id="other-services"><div class="wrap">
+<div class="sec-head"><p class="label">When the work needs it</p><h2>Software, websites and SEO</h2>
+<p class="lede">The same team builds the software, websites and search visibility around your AI work. These are quoted the same way: a free call, then a fixed quote.</p></div>
+<details class="reveal" data-offer="Other services"><summary>See software, website and SEO prices</summary>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Service</th><th>From</th><th>Includes</th></tr></thead><tbody>
+<tr><td><strong><a href="{{/services/web-development/}}">Website Launch</a></strong></td><td class="num">$1,500</td><td>Up to 6 pages, custom design, on-page SEO, analytics; 2–3 weeks</td></tr>
+<tr><td><strong>Growth Website</strong></td><td class="num">$3,500</td><td>Up to 15 pages, CMS/blog, conversion tracking, keyword map + 3 articles; 4–6 weeks</td></tr>
+<tr><td><strong>E-commerce Website</strong></td><td class="num">$4,500</td><td>Shopify or WooCommerce, up to 50 products, payments and shipping; 4–8 weeks</td></tr>
+<tr><td><strong><a href="{{/services/software-development/}}">MVP / Web App</a></strong></td><td class="num">$8,000</td><td>$800 discovery week (credited), core features, weekly demos; 6–10 weeks</td></tr>
+<tr><td><strong><a href="{{/services/digital-marketing-seo/}}">SEO &amp; AEO Foundation</a></strong></td><td class="num">$900</td><td>Technical audit and quick fixes, keyword map, AEO setup, Google Business Profile, 90-day roadmap</td></tr>
+<tr><td><strong>SEO, AEO &amp; Content Retainer</strong></td><td class="num">$750/mo</td><td>2 articles a month, on-page work, link building, AI-answer checks, monthly report</td></tr>
 <tr><td><strong>Website Care Plan</strong></td><td class="num">$150/mo</td><td>Hosting, updates, backups, uptime monitoring, 2 hours of changes</td></tr>
-<tr><td><strong>Ad Management</strong></td><td class="num">$500/mo</td><td>Google or Meta campaigns, conversion tracking, monthly optimisation (ad spend separate)</td></tr>
+<tr><td><strong>Ad Management</strong></td><td class="num">$500/mo</td><td>Google or Meta campaigns and conversion tracking (ad spend separate)</td></tr>
+<tr><td><strong>Dedicated Developer</strong></td><td class="num">$6,000/mo</td><td>Full-time engineer on your hours</td></tr>
 </tbody></table></div>
-<p class="meta" style="margin-top:14px">Prices in USD, excluding any applicable taxes, paid by bank transfer. Clients in Kenya pay the same prices and can pay in KES by bank transfer at the day's exchange rate. Projects: 50% to start, 50% on launch. Plans: monthly in advance, cancel with 30 days' notice.</p>
+<p class="meta" style="margin-top:10px">SEO &amp; AEO Foundation fixes cover anything that needs no developer time; larger fixes are quoted separately. Mobile apps, and M-Pesa integration for an existing site, are quoted after discovery.</p>
+</details>
+<p class="meta" style="margin-top:18px">Projects: 50% to start, 50% on launch. Monthly plans: paid in advance, cancel with 30 days' notice. Prices exclude any applicable taxes.</p>
 </div></section>"""
 
 PRICING_FAQ = [
+ ("Why only three offers?", "Because most AI work follows the same path: find where AI pays off (AI Kickstart), build the agent that captures it (Custom AI Agent), then keep it running (AI Care Plan). Website and WhatsApp assistants are part of a Custom AI Agent, not a separate product. Software, websites and SEO are quoted separately when the work needs them."),
  ("How much does a website cost for a small business?", "A professional small business website with custom design and on-page SEO typically costs $1,500–$5,000 with us. UK agencies typically charge £3,000–£5,000 for a five-page site, and UK freelancers £1,500–£3,000 (Whito, October 2026). E-commerce and web apps cost more because of payments, integrations and custom features."),
  ("Why are your prices lower than UK or US agencies?", "Our team is based in Nairobi, where operating costs are lower. You get the same process and quality standards, with the saving passed on to you."),
  ("Are there hidden costs?", "No. Your quote lists everything, including third-party costs such as hosting, premium plugins, stock images, ad spend, AI model usage, WhatsApp message fees and automation plans such as Make, Zapier or n8n. You pay those directly or we pass them through at cost."),
@@ -1334,7 +1347,7 @@ ODOO_ORDERS_BODY = """<section class="band"><div class="wrap"><article class="pr
 
 AI_COST_KENYA_BODY = """<section class="band"><div class="wrap"><article class="prose">
 """ + BYLINE.format(date="16 November 2026", mins=8) + """
-<div class="callout"><p><strong>Short answer:</strong> in Kenya, AI automation has three costs: the one-off build, the monthly running costs, and maintenance. As a benchmark from our own published prices, a simple workflow automation starts at $1,200, an AI assistant at $2,500 and a custom AI agent that acts in your ERP or CRM at $3,500, with running costs billed at cost and maintenance from $250 a month. Prices are in USD; Kenyan businesses can pay in KES. Choose a provider on process fit, system reach, human approval points and written maintenance terms, not on the demo.</p></div>
+<div class="callout"><p><strong>Short answer:</strong> in Kenya, AI automation has three costs: the one-off build, the monthly running costs, and maintenance. As a benchmark from our own published prices, an AI Kickstart (process audit, roadmap and one or two workflows automated) starts at $1,200 and a custom AI agent that acts in your ERP, CRM or WhatsApp at $3,500, assistants included, with running costs billed at cost and maintenance from $250 a month. Prices are in USD; Kenyan businesses can pay in KES. Choose a provider on process fit, system reach, human approval points and written maintenance terms, not on the demo.</p></div>
 
 <p>&ldquo;What does AI automation cost?&rdquo; is usually the first question we get from Kenyan business owners, and most providers answer it with &ldquo;it depends&rdquo;. It does depend, but you can still put real numbers on it. This guide breaks the cost into its three layers, shows what moves each one up or down, and gives you the questions that separate a serious provider from a demo.</p>
 
@@ -1352,9 +1365,8 @@ AI_COST_KENYA_BODY = """<section class="band"><div class="wrap"><article class="
 <h3>1. The build (one-off)</h3>
 <p>As a benchmark, these are our own published prices, in USD, payable in KES by Kenyan businesses:</p>
 <div class="table-wrap"><table><thead><tr><th>Project</th><th>From</th><th>Notes</th></tr></thead><tbody>
-<tr><td>Automation Sprint (1&ndash;2 workflows)</td><td class="num">$1,200</td><td>Process audit included, about 2 weeks</td></tr>
-<tr><td>AI assistant</td><td class="num">$2,500</td><td>Trained on your documents, human handoff</td></tr>
-<tr><td>Custom AI agent</td><td class="num">$3,500</td><td>Starts with an $800 discovery week, credited to the build</td></tr>
+<tr><td>AI Kickstart (audit, roadmap, 1&ndash;2 workflows)</td><td class="num">$1,200</td><td>About 2 weeks</td></tr>
+<tr><td>Custom AI agent (assistants included)</td><td class="num">$3,500</td><td>Starts with an $800 discovery week, credited to the build</td></tr>
 </tbody></table></div>
 <p class="meta">Source: <a href="{{/pricing/}}">our published pricing</a>. Other agencies price differently; use these as a sanity check, not a market survey.</p>
 <p>What moves a build up from the &ldquo;from&rdquo; price: the number of systems the agent must work in, approval steps and compliance requirements, extra channels (adding voice or Instagram to a WhatsApp agent), and messy data that needs cleaning before anything can be automated.</p>
@@ -1609,7 +1621,7 @@ AI_AUDIT_BODY = """<section class="band"><div class="wrap"><article class="prose
 </ul>
 
 <h2>The bottom line</h2>
-<p>Map the process, score it honestly, use the simplest tool that does the job, and keep a person responsible for anything that matters. That sequence decides whether automation saves money or becomes another abandoned pilot. If you'd like a second opinion on which of your processes are worth automating, our <a href="{{/services/ai-automation/}}">Automation Sprint</a> starts with exactly this audit, or <a href="{{/contact/}}">send us a short description of the process</a>.</p>
+<p>Map the process, score it honestly, use the simplest tool that does the job, and keep a person responsible for anything that matters. That sequence decides whether automation saves money or becomes another abandoned pilot. If you'd like a second opinion on which of your processes are worth automating, our <a href="{{/services/ai-automation/}}">AI Kickstart</a> starts with exactly this audit, or <a href="{{/contact/}}">send us a short description of the process</a>.</p>
 <p class="meta">Sources: Gartner, "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027", 25 June 2025. Oldroyd, McElheran and Elkington, "The Short Life of Online Sales Leads", Harvard Business Review, March 2011.</p>
 </article></div></section>"""
 
@@ -1722,8 +1734,8 @@ PAGES = [
       faq_title="Questions about working with us"),
  dict(path="services/", updated="2026-12-14", title="AI, Software, Web & SEO Services for Businesses | Sahara Nova",
       description="AI strategy and AI agents first, plus custom software, web design and SEO for businesses in Kenya, East Africa and worldwide, from one team in Nairobi.",
-      eyebrow="Services", h1="AI strategy and agents, plus the software, web and SEO around them",
-      lede="One founder-led team in Nairobi. Start with the AI work, or with the service you need most, and add the others when you're ready.",
+      eyebrow="Services", h1="AI strategy and agents, with the software, web and SEO around them",
+      lede="We're AI specialists first. One founder-led team in Nairobi, which also builds the software, websites and search visibility your AI work depends on.",
       crumbs=[("/services/", "Services")], body=SERVICES_BODY),
  WEB, SOFT, SEO, AI,
  dict(path="why-kenya/", updated="2026-12-14", title="Hire Developers in Kenya: Costs, Time Zones and Vetting",
@@ -1746,9 +1758,9 @@ PAGES = [
       crumbs=[("/east-africa/", "Kenya & East Africa")], body=EAST_AFRICA_BODY, faq=EAST_AFRICA_FAQ,
       area=["Kenya", "Uganda", "Tanzania", "Rwanda"]),
  dict(path="pricing/", updated="2026-12-14", title="AI Automation, Website & Software Pricing | Sahara Nova",
-      description="Prices before you call: automation from $1,200, AI agents from $3,500, websites from $1,500, SEO & AEO from $900. Fixed quote 2 working days after a call.",
-      eyebrow="Pricing", h1="Transparent pricing, fixed quotes",
-      lede="Published starting prices, so you know if we fit your budget before you pick up the phone.",
+      description="Three AI offers: AI Kickstart, Custom AI Agent and AI Care Plan, plus software, website and SEO prices. Projects from $1,200, with a fixed quote after a call.",
+      eyebrow="Pricing", h1="Simple pricing: assess, build, run",
+      lede="Three offers that follow how AI work actually happens. See what each one includes, then open the starting price when you're ready.",
       crumbs=[("/pricing/", "Pricing")], body=PRICING_BODY, faq=PRICING_FAQ),
  dict(path="about/", updated="2026-12-14", title="About Sahara Nova | AI Adoption Partner in Nairobi, Kenya",
       description="Sahara Nova is a founder-led AI adoption partner in Nairobi, Kenya, for businesses across East Africa and beyond: AI strategy, agents, software, web and SEO.",
@@ -1778,12 +1790,12 @@ PAGES = [
       eyebrow="Guide", h1="WhatsApp chatbot costs in Kenya and East Africa (2026): rates, examples and rules",
       lede="What a WhatsApp chatbot costs your business in Kenya and East Africa since Meta's October 2026 pricing change, in dollars and shillings, and the rules it has to follow.",
       crumbs=[("/blog/", "Blog"), ("/blog/whatsapp-ai-chatbot-rules-and-costs-2026/", "WhatsApp AI chatbots 2026")],
-      article={"date": "2026-11-03", "modified": "2026-12-05"}, body=WHATSAPP_BOTS_BODY,
+      article={"date": "2026-11-03", "modified": "2026-12-14"}, body=WHATSAPP_BOTS_BODY,
       faq=[("Are AI chatbots banned on WhatsApp?", "General-purpose AI assistants, where the AI itself is the product, have been barred from the WhatsApp Business Platform since 15 January 2026. Business chatbots that support your own products and customers, such as order, booking, support and lead-qualification bots, are still allowed."),
            ("How much does a WhatsApp chatbot cost in Kenya?", "In Meta fees, each number gets 1,000 free service replies a month. After that, each reply costs $0.0040 (about KES 0.52) for customers in Kenya, Uganda, Tanzania, Rwanda or Ethiopia, and each marketing message costs $0.0225 (about KES 2.93). A support bot sending 3,000 replies and 500 order updates a month pays about KES 1,300 a month to Meta. Add your provider's fees and the AI model's usage cost. Building the bot is a separate, one-off cost."),
            ("What affects how much a WhatsApp chatbot costs?", "Four things: your customers' country, because Meta prices by the recipient's country code; the message category, with marketing templates the most expensive; your volume, since each number gets 1,000 free service replies a month and utility rates fall at higher volume tiers; and costs outside Meta, namely your provider's fees and the AI model that writes the replies."),
            ("Do AI replies, images or videos cost more on WhatsApp?", "Not in Meta's fees. Meta's rate card prices each delivered message by category and country, whether it's text, an image or a document, and it doesn't charge differently for AI-written replies. The AI model itself is a separate cost from your AI provider, billed by usage."),
-           ("How much does a custom WhatsApp sales bot cost to build?", "With us, an AI assistant starts from $2,500, and a custom AI agent that acts in your CRM, ERP or booking system starts from $3,500. Running costs (Meta's message fees, the AI model and any automation plan) are passed through at cost, and our AI Care Plan, from $250 a month, covers monitoring and updates. See our <a href=\"{{/pricing/}}\">pricing</a>."),
+           ("How much does a custom WhatsApp sales bot cost to build?", "With us, a custom AI agent that acts in your CRM, ERP or booking system, with the WhatsApp assistant included, starts from $3,500. Running costs (Meta's message fees, the AI model and any automation plan) are passed through at cost, and our AI Care Plan, from $250 a month, covers monitoring and updates. See our <a href=\"{{/pricing/}}\">pricing</a>."),
            ("Can I use the free WhatsApp Business app for an AI chatbot?", "No. The Business app is for manual replies with simple automations. An AI chatbot needs the WhatsApp Business Platform (API), through Meta's Cloud API or a Business Solution Provider.")]),
  dict(path="blog/automate-email-orders-into-odoo-with-ai/",
       title="Automate Email Orders in Odoo With AI: A Practical Guide",
@@ -1801,8 +1813,8 @@ PAGES = [
       eyebrow="Guide", h1="AI automation for businesses in Kenya: what it costs and how to choose",
       lede="The three layers of cost, what moves each one up, the Kenya-specific checks, and the questions that separate a serious provider from a demo.",
       crumbs=[("/blog/", "Blog"), ("/blog/ai-automation-cost-kenya/", "AI automation cost in Kenya")],
-      article={"date": "2026-11-16"}, body=AI_COST_KENYA_BODY,
-      faq=[("How much does AI automation cost in Kenya?", "As a benchmark from Sahara Nova&rsquo;s published prices: a simple workflow automation from $1,200, an AI assistant from $2,500, and a custom AI agent that acts in your ERP or CRM from $3,500, which starts with an $800 discovery week credited to the build. Running costs such as AI model usage and WhatsApp fees are billed at cost, and maintenance starts at $250 a month. Other agencies price differently."),
+      article={"date": "2026-11-16", "modified": "2026-12-14"}, body=AI_COST_KENYA_BODY,
+      faq=[("How much does AI automation cost in Kenya?", "As a benchmark from Sahara Nova&rsquo;s published prices: an AI Kickstart from $1,200 (audit, roadmap and one or two workflows automated), and a custom AI agent that acts in your ERP, CRM or WhatsApp from $3,500, which starts with an $800 discovery week credited to the build. Running costs such as AI model usage and WhatsApp fees are billed at cost, and maintenance starts at $250 a month. Other agencies price differently."),
            ("Can I pay for AI automation in Kenyan shillings?", "Our prices are set in USD, and Kenyan businesses can pay the equivalent in KES by bank transfer."),
            ("Do I need AI, or is normal automation enough?", "If the inputs are structured, such as form fields or payment statuses, a rule-based workflow in Make, Zapier or n8n is usually cheaper and more predictable. Use AI where a person currently has to read free text, such as emails, documents or chat messages, or where multi-step work spans several systems."),
            ("What results have AI agents produced for Kenyan businesses?", "Two confirmed results from our own projects: a loan top-up agent for a digital lender took in KES 5.4M in applications in its first week, and a CRM sales agent cut average reply time to new leads from about five days to instant.")]),
@@ -1834,7 +1846,7 @@ PAGES = [
       eyebrow="Guide", h1="Which processes should you automate with AI? A practical audit",
       lede="Most AI projects that disappoint started with the tool instead of the process. Here's how to choose what to automate, and how, before you spend anything.",
       crumbs=[("/blog/", "Blog"), ("/blog/which-processes-to-automate-with-ai/", "What to automate with AI")],
-      article={"date": "2026-10-27", "modified": "2026-11-29"}, body=AI_AUDIT_BODY,
+      article={"date": "2026-10-27", "modified": "2026-12-14"}, body=AI_AUDIT_BODY,
       faq=[("Which business processes are best to automate with AI?", "Frequent, digital processes with stable steps, connectable systems and mistakes that are easy to catch. Use AI specifically where a person currently has to read free text, such as emails, documents or chat messages."),
            ("Do I need AI, or is normal automation enough?", "If the inputs are already structured, such as form fields or payment statuses, a rule-based workflow in Make, Zapier, n8n or your CRM is usually cheaper and more predictable. Add AI only for unstructured inputs or conversations."),
            ("When should a business not automate a process?", "When the process isn't agreed or keeps changing, happens rarely, has costly mistakes no one reviews, runs on tools without an API, or has no measurable benefit.")]),
