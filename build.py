@@ -136,6 +136,26 @@ def faq_html(p):
             f'<h2>{p.get("faq_title","Common questions")}</h2></div><div class="faq">{items}</div></div></section>')
 
 
+WA_MESSAGES = [   # most specific path prefix wins; "" is the default
+    ("pricing/", "Hi James, I have a question about your pricing."),
+    ("work/", "Hi James, I saw your AI agent case studies and would like to discuss one for my business."),
+    ("services/ai-automation/", "Hi James, I'd like to talk about an AI agent for my business."),
+    ("services/", "Hi James, I'd like to ask about your services."),
+    ("east-africa/", "Hi James, I'm in East Africa and would like to discuss AI for my business."),
+    ("blog/", "Hi James, I read one of your guides and have a question."),
+    ("", "Hi James, I'd like to ask about AI for my business."),
+]
+
+
+def wa_float(path):
+    from urllib.parse import quote
+    msg = next(m for pre, m in WA_MESSAGES if path.startswith(pre))
+    return (f'<a class="wa-float" href="https://wa.me/{SITE["whatsapp"]}?text={quote(msg)}" rel="noopener" target="_blank" data-wa '
+            'aria-label="Chat with us on WhatsApp. We reply the same working day.">'
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+            '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>WhatsApp</span></a>')
+
+
 def render(p):
     path = p["path"]
     canonical = SITE["url"] + "/" + path
@@ -196,6 +216,7 @@ def render(p):
 {'' if p.get('no_cta') else CTA}
 </main>
 {FOOTER}
+{wa_float(path)}
 <script src="{js}" defer></script>
 <script src="{fx}" defer></script>""" + (f'\n<script src="{rel(path, "/assets/analytics.js")}" data-ga="{SITE["ga4_id"]}" defer></script>' if SITE.get("ga4_id") else "") + f'\n<script src="{rel(path, "/assets/chat.js")}" defer></script>'
 
@@ -234,7 +255,7 @@ FOOTER = """<footer class="site-foot"><div class="wrap">
 <li><a href="{{/pricing/}}">Pricing</a></li><li><a href="{{/blog/}}">Blog</a></li>
 <li><a href="{{/contact/}}">Contact</a></li></ul></div>
 <div><h2>Contact</h2><ul>
-<li>""" + SITE["email"] + """</li><li><a href="https://wa.me/""" + SITE["whatsapp"] + """">WhatsApp """ + SITE["phone"] + """</a></li><li>Nairobi, Kenya · EAT (UTC+3)</li><li>Mon–Fri, 08:00–18:00 EAT</li></ul>
+<li>""" + SITE["email"] + """</li><li><a href="https://wa.me/""" + SITE["whatsapp"] + """">WhatsApp """ + SITE["phone"] + """</a></li><li>Nairobi, Kenya · EAT (UTC+3)</li><li>Mon–Fri, 08:00–18:00 EAT</li><li>We reply the same working day</li></ul>
 <h2 style="margin-top:22px">Follow us</h2><ul>""" + "".join(
     f'<li><a href="{u}" rel="noopener me" target="_blank">{n}</a></li>' for n, u in SITE.get("social", [])) + """</ul></div>
 </div>

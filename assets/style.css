@@ -263,3 +263,9 @@ details.reveal summary::after{content:"+";font:600 1.1rem/1 var(--f-mono)}
 details.reveal[open] summary::after{content:"−"}
 details.reveal[open] summary{margin-bottom:12px}
 details.reveal .price{margin-bottom:6px}
+/* Floating WhatsApp button: bottom-left, so it never covers the chat launcher (bottom-right) */
+.wa-float{position:fixed;left:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:#1B2140;color:#F4F1EA;font-weight:600;font-size:.92rem;text-decoration:none;box-shadow:0 6px 20px rgba(11,14,30,.25)}
+.wa-float:hover,.wa-float:focus-visible{background:#C8791E;color:#161A2E}
+.wa-float svg{color:#F2B544}
+.wa-float:hover svg,.wa-float:focus-visible svg{color:#161A2E}
+@media print{.wa-float{display:none}}

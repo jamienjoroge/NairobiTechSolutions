@@ -188,19 +188,19 @@ OFFERS = [
       items=["Process audit of how the work flows today", "Ranked automation opportunities, each with an ROI estimate",
              "A roadmap: what to build first, what to leave alone", "Your first 1–2 workflows automated, with error alerts and documentation",
              "Delivered in about 2 weeks"],
-      price="$1,200", kes="about KES 156,000", unit="from", affects="Price depends on how many teams and processes are in scope.",
+      price="$1,200", unit="from", affects="Price depends on how many teams and processes are in scope.",
       cta="Start with a Kickstart"),
  dict(id="custom-agent", tag="Build", name="Custom AI Agent", outcome="An agent that does real work inside your ERP, CRM, email or WhatsApp.",
       items=["Starts with a short paid discovery week that ends in a fixed, itemised quote",
              "Built with a demo every week, connected to the systems you already run",
              "A person approves anything important",
              "Website and WhatsApp assistants included: official WhatsApp Business API, handoff to a person, conversations logged to your CRM"],
-      price="$3,500", kes="about KES 455,000", unit="from", affects="Includes an $800 discovery week, credited to the build. Price depends on how many systems the agent works in, its channels and languages, and how clean your data is.",
+      price="$3,500", unit="from", affects="Includes an $800 discovery week, credited to the build. Price depends on how many systems the agent works in, its channels and languages, and how clean your data is.",
       cta="Scope my agent"),
  dict(id="care-plan", tag="Run", name="AI Care Plan", outcome="Keep your agents accurate, monitored and improving.",
       items=["Monitoring and error alerts", "Fixes, prompt and knowledge updates", "A monthly review of what the agents did and what to improve",
              "Running costs, such as AI model usage and WhatsApp fees, billed at cost"],
-      price="$250", kes="about KES 32,500 a month", unit="a month, from", affects="Price depends on how many agents you run and how much traffic they handle.",
+      price="$250", unit="a month, from", affects="Price depends on how many agents you run and how much traffic they handle.",
       cta="Ask about the Care Plan"),
 ]
 
@@ -211,7 +211,7 @@ def offer_cards(featured="kickstart"):
         out += (f'<div class="plan{" feature" if o["id"] == featured else ""}" id="{o["id"]}"><span class="tag">{o["tag"]}</span>'
                 f'<h3>{o["name"]}</h3><p>{o["outcome"]}</p><ul>{lis}</ul>'
                 f'<details class="reveal" data-offer="{o["name"]}"><summary>See starting price</summary>'
-                f'<div class="price">{o["price"]} <small>{o["unit"]}</small></div><p><strong>{o["kes"]}</strong></p><p class="meta">{o["affects"]}</p></details>'
+                f'<div class="price">{o["price"]} <small>{o["unit"]}</small></div><p class="meta">{o["affects"]}</p></details>'
                 f'<a class="btn{"" if o["id"] == featured else " ghost"}" href="{{{{/contact/}}}}">{o["cta"]}</a></div>')
     return '<div class="grid g3">' + out + '</div>'
 
@@ -591,7 +591,7 @@ WHY_KENYA_BODY = """<section class="band"><div class="wrap">
 PRICING_BODY = """<section class="band"><div class="wrap">
 <div class="sec-head"><p class="label">Three offers</p><h2>Assess, build, run</h2><p class="lede">Start with a Kickstart, build an agent once the payback is clear, and keep it running with a Care Plan. Every project starts with a free 30-minute call and gets a written, fixed quote within two working days of it.</p></div>
 """ + offer_cards() + """
-<p class="meta" style="margin-top:14px">Prices are starting points in USD. Shilling figures are approximate, at about KES 130 to the US dollar (Central Bank of Kenya, December 2026); Kenyan clients pay in KES by bank transfer at the day's rate. Your fixed quote depends on scope and integrations, and lists third-party costs separately.</p>
+<p class="meta" style="margin-top:14px">Prices are starting points in USD; Kenyan clients can pay in KES by bank transfer at the day's exchange rate. Your fixed quote depends on scope and integrations, and lists third-party costs separately.</p>
 </div></section>
 <section class="band alt" id="other-services"><div class="wrap">
 <div class="sec-head"><p class="label">When the work needs it</p><h2>Software, websites and SEO</h2>
@@ -701,7 +701,7 @@ CONTACT_BODY = """<section class="band"><div class="wrap"><div class="grid g2" s
 </form>
 <div class="contact-list">
 <h2>What happens next</h2>
-<div><b>Within 1 working day</b>We reply to confirm we've read your brief and book a 30-minute call.</div>
+<div><b>The same working day</b>We reply to confirm we've read your brief and book a 30-minute call. Messages after 16:00 EAT, or at the weekend, get a reply the next working day.</div>
 <div><b>Within 2 working days of the call</b>You receive a written proposal with scope, timeline and a fixed price.</div>
 <div><b>Email</b><span style="user-select:all">""" + SITE["email"] + """</span></div>
 <div><b>WhatsApp</b><a href="https://wa.me/""" + SITE["whatsapp"] + """?text=Hi%20Sahara%20Nova%2C%20I%27d%20like%20to%20ask%20about%20a%20project">""" + SITE["phone"] + """</a> · quickest for a short question</div>
@@ -1768,9 +1768,9 @@ PAGES = [
       lede="Founder-led. James leads every project and specialists join for design, engineering and SEO. We work with businesses across East Africa and beyond.",
       crumbs=[("/about/", "About")], body=ABOUT_BODY),
  dict(path="contact/", updated="2026-12-05", title="Contact Sahara Nova | Book an AI Automation Call, Nairobi",
-      description="Tell us about your website, software, SEO or automation project. We reply within one working day and send a fixed quote within two working days of our call.",
+      description="Tell us about your website, software, SEO or automation project. We reply the same working day and send a fixed quote within two working days of our call.",
       eyebrow="Contact", h1="Tell us about your project",
-      lede="A few details are enough to start. We reply within one working day.",
+      lede="A few details are enough to start. We reply the same working day, or the next one if you write after 16:00 EAT or at the weekend.",
       crumbs=[("/contact/", "Contact")], body=CONTACT_INTRO + CONTACT_BODY, no_cta=True),
  dict(path="blog/", title="Web, SEO & AI Guides for Small Businesses | Sahara Nova",
       description="Practical guides on websites, SEO, software and AI automation for small business owners, from the Sahara Nova team in Nairobi.",
@@ -1886,9 +1886,9 @@ PAGES = [
       description="How Sahara Nova collects, uses and protects personal data submitted through this website.",
       eyebrow="Legal", h1="Privacy policy", lede="Short, plain English, and no advertising cookies.",
       crumbs=[("/privacy/", "Privacy")], body=PRIVACY_BODY),
- dict(path="thanks/", title="Thank you | Sahara Nova", description="Thanks for your enquiry. Sahara Nova will reply within one working day.",
+ dict(path="thanks/", title="Thank you | Sahara Nova", description="Thanks for your enquiry. Sahara Nova replies the same working day.",
       eyebrow="Message received", h1="Thanks, your brief is in", noindex=True, no_cta=True,
-      lede="We reply within one working day to book a 30-minute call. In the meantime, you might like our guide to outsourcing to Kenya.",
+      lede="We reply the same working day to book a 30-minute call (the next working day if you wrote after 16:00 EAT or at the weekend). In the meantime, you might like our guide to outsourcing to Kenya.",
       body='<section class="band"><div class="wrap"><div class="btn-row" style="margin:0"><a class="btn" href="{{/blog/outsourcing-web-development-to-kenya/}}">Read the guide</a><a class="btn ghost" href="{{/}}">Back to the homepage</a></div></div></section>'),
  dict(path="404.html", title="Page not found | Sahara Nova", description="This page could not be found. Browse Sahara Nova's web, software, SEO and automation services.",
       eyebrow="404", h1="This page drifted off into the dunes",

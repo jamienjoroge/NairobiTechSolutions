@@ -33,3 +33,5 @@
 })();
 /* GA4: count price reveals (only fires if analytics consent was given and gtag exists) */
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('details.reveal')&&d.open&&typeof window.gtag==='function'){window.gtag('event','price_reveal',{offer:d.getAttribute('data-offer')||''});}},true);
+/* GA4: count WhatsApp taps (consent-gated: only fires when gtag exists) */
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="https://wa.me/"]'):null;if(a&&typeof window.gtag==='function'){window.gtag('event','whatsapp_click',{placement:a.hasAttribute('data-wa')?'floating':'inline',page:location.pathname});}});
