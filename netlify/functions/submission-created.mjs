@@ -23,6 +23,7 @@ const SERVICE_TAGS = {
   "Custom software / MVP": ["Software Development"],
   "Mobile app": ["Software Development"],
   "SEO / digital marketing": ["SEO & AEO"],
+  "AI strategy / assessment": ["AI & Automation"],
   "AI & automation": ["AI & Automation"],
   "Dedicated developer": ["Software Development", "Monthly Plan"],
 };
