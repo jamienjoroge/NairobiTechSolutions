@@ -63,8 +63,8 @@ def schema_for(p):
         "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
         "areaServed": [{"@type": "Country", "name": c} for c in ("Kenya", "Uganda", "Tanzania", "Rwanda")] + ["Worldwide"],
         "priceRange": "$$",
-        "knowsAbout": ["Web development", "Custom software development", "Search engine optimisation",
-                       "Digital marketing", "AI automation", "Business process automation"],
+        "knowsAbout": ["AI strategy", "AI agents", "AI automation", "Business process automation", "ERP implementation",
+                       "Custom software development", "Web development", "Search engine optimisation", "Digital marketing"],
     }
     if SITE.get("same_as"):
         org["sameAs"] = SITE["same_as"]
@@ -140,8 +140,10 @@ def render(p):
     path = p["path"]
     canonical = SITE["url"] + "/" + path
     cur = ' aria-current="page"'
+    here = "/" + path
+    best = max((u for u, _ in NAV if here.startswith(u)), key=len, default=None)   # most specific item wins
     nav = "".join(
-        '<a href="{{' + u + '}}"' + (cur if ("/" + path).startswith(u) else "") + ">" + n + "</a>"
+        '<a href="{{' + u + '}}"' + (cur if u == best else "") + ">" + n + "</a>"
         for u, n in NAV)
     head_block = p.get("hero") or (
         f'<header class="page-head"><div class="wrap">{crumbs_html(p)}'
@@ -221,12 +223,12 @@ CTA = """<section class="band"><div class="wrap"><div class="cta">
 FOOTER = """<footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="{{/}}">""" + LOGO + """</a>
-<p style="margin-top:14px;max-width:32ch">Your digital team in Nairobi. Websites, software, marketing and automation for small and mid-sized businesses worldwide.</p></div>
+<p style="margin-top:14px;max-width:32ch">Your AI adoption partner in Nairobi, from strategy to agents in production, for businesses in East Africa and beyond.</p></div>
 <div><h2>Services</h2><ul>
-<li><a href="{{/services/web-development/}}">Web design &amp; development</a></li>
+<li><a href="{{/services/ai-automation/}}">AI strategy &amp; agents</a></li>
 <li><a href="{{/services/software-development/}}">Custom software &amp; apps</a></li>
-<li><a href="{{/services/digital-marketing-seo/}}">Digital marketing &amp; SEO</a></li>
-<li><a href="{{/services/ai-automation/}}">AI &amp; automation</a></li></ul></div>
+<li><a href="{{/services/web-development/}}">Web design &amp; development</a></li>
+<li><a href="{{/services/digital-marketing-seo/}}">Digital marketing &amp; SEO</a></li></ul></div>
 <div><h2>Company</h2><ul>
 <li><a href="{{/about/}}">About</a></li><li><a href="{{/work/}}">Work</a></li><li><a href="{{/east-africa/}}">Kenya &amp; East Africa</a></li><li><a href="{{/why-kenya/}}">Why outsource to Kenya</a></li>
 <li><a href="{{/pricing/}}">Pricing</a></li><li><a href="{{/blog/}}">Blog</a></li>
@@ -300,6 +302,9 @@ def main():
             open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))
         open(os.path.join(OUT, "netlify.toml"), "w").write(NETLIFY.replace('    X-Frame-Options = "DENY"', '    X-Frame-Options = "DENY"\n    X-Robots-Tag = "noindex, nofollow"') if STAGING else NETLIFY)
     print("built", len(PAGES), "pages ->", OUT)
+    todo = sorted({p["path"] or "/" for p in PAGES if "TODO(James)" in render(p)})
+    if todo:
+        print("WARNING: TODO(James) placeholders still visible on:", ", ".join(todo))
 
 
 NETLIFY = """[build]

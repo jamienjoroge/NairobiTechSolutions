@@ -5,7 +5,7 @@ SITE = {
     "name": "Sahara Nova",
     "url": "https://saharanova.co.ke",           # live domain (no trailing slash)
     "email": "james@saharanova.co.ke",           # switch to hello@ once that mailbox exists
-    "description": "Sahara Nova is a Nairobi-based digital agency building websites, custom software, SEO and AI automation for small and mid-sized businesses in Kenya, East Africa and worldwide.",
+    "description": "Sahara Nova is a Nairobi-based AI adoption partner for businesses in Kenya, East Africa and worldwide: AI strategy, AI agents that work inside existing systems, and the websites, software and SEO around them.",
     "phone": "+254 794 122 747",                 # shown on the site; also the WhatsApp Business number
     "whatsapp": "254794122747",                  # wa.me number, digits only
     "ga4_id": "G-3BW6LDSBG4",                                # Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ"; empty = no analytics, no cookie bar
@@ -23,8 +23,8 @@ SITE = {
 FOUNDER = {
     "name": "James Njoroge",
     "role": "Founder & Lead Engineer",
-    "bio": ("James started out as an SAP-certified implementation consultant, rolling out ERP systems for businesses, "
-            "then moved into designing and building AI agents for lending, CRM and ERP teams, including the "
+    "bio": ("James is an SAP-certified ERP implementation consultant turned AI agent builder. He started out rolling out "
+            "ERP systems for businesses, then moved into designing and building AI agents for lending, CRM and ERP teams, including the "
             "loan top-up agent that took in KES 5.4M in applications in its first week. He holds a B.Tech in "
             "Communication and Computer Networks from the Technical University of Kenya and leads every Sahara Nova project."),
     "knows": ["AI agents", "Business process automation", "ERP implementation", "SAP", "Odoo", "HubSpot",
@@ -39,28 +39,6 @@ ICON = {
  "seo": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 12l2-2 2 1.5 2.5-3"/></svg>',
  "ai": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
 }
-
-def service_cards():
-    items = [
-        ("/services/web-development/", "web", "Web design &amp; development",
-         "Fast, search-ready websites and online stores that turn visitors into enquiries.",
-         ["Marketing websites &amp; landing pages", "Shopify &amp; WooCommerce stores", "Web apps &amp; customer portals"]),
-        ("/services/software-development/", "code", "Custom software &amp; apps",
-         "MVPs, internal tools and mobile apps, scoped tightly and shipped in weekly increments.",
-         ["MVP &amp; SaaS builds", "Dashboards &amp; internal tools", "iOS &amp; Android apps"]),
-        ("/services/digital-marketing-seo/", "seo", "Digital marketing &amp; SEO",
-         "Technical SEO, content and paid campaigns that compound into steady inbound leads.",
-         ["Technical SEO audits &amp; fixes", "Content &amp; link building", "Google &amp; Meta ads"]),
-        ("/services/ai-automation/", "ai", "AI &amp; automation",
-         "Automate the repetitive work: lead routing, reporting, support replies, data entry.",
-         ["Workflow automation (Make, Zapier, n8n)", "AI assistants &amp; chatbots", "CRM &amp; API integrations"]),
-    ]
-    out = ""
-    for url, ic, t, d, li in items:
-        lis = "".join(f"<li>{x}</li>" for x in li)
-        out += (f'<a class="service" href="{{{{{url}}}}}"><span class="glyph">{ICON[ic]}</span>'
-                f'<h3>{t}</h3><p>{d}</p><ul>{lis}</ul><span class="more">Learn more →</span></a>')
-    return out
 
 # ---------------------------------------------------------------------------
 # AI agent case studies (client names withheld). Add real figures to "results"
@@ -108,9 +86,50 @@ CASES = [
              "Hands complex or sensitive conversations to a human"],
       stack=["Large language model", "Website chat", "CRM"],
       results=[]),
+ dict(id="our-own-sales-agents", industry="Sales &amp; lead intake", tag="Our own setup", own=True,
+      title="How we run our own sales with AI agents",
+      summary="Sahara Nova's own sales run on two AI agents. One researches and scores prospects and drafts outreach for James to approve. The other, Nia, answers website visitors and files real enquiries into Odoo.",
+      challenge="In a founder-led business, every hour James spends researching prospects or screening enquiries is an hour away from client work. We built two agents to do the routine part, and kept every outreach message and every real enquiry with James.",
+      steps=["Prospecting agent: researches companies, scores how well each one fits, and drafts a first outreach message",
+             "James approves or edits every draft before anything is sent, and approved leads are filed into Odoo CRM",
+             "Website agent (Nia): screens each chat for spam and vendor pitches before the AI model is used, so junk never reaches it",
+             "Nia answers visitors' questions about our services, prices and work",
+             "Real enquiries are filed into Odoo as leads, with a to-do for James and an email alert"],
+      stack=["Odoo CRM", "Website chat", "Email", "Large language model"],
+      results=[],
+      todo="TODO(James): add result figures for these agents (for example, enquiries filed or reply time) once you have them."),
 ]
 
-FLOWS = {"loan-top-up-agent": [["Credit system", "The agent finds customers who are repaying well."], ["SMS offer", "Each gets a top-up offer by SMS with a link to WhatsApp."], ["WhatsApp agent", "The agent asks the qualifying questions: collateral, use of funds."], ["CRM", "A complete application is logged in the CRM."], ["Credit analyst", "An analyst reviews and decides, as the human in the loop."]], "odoo-order-to-cash-agent": [["Shared inbox", "An order arrives as email text, a PDF or an Excel sheet."], ["AI agent", "The agent reads the order and matches the customer and products to Odoo."], ["Stock check", "Inventory is checked for every line."], ["Quotation", "A quotation is created in Odoo, ready for review."], ["Approver on WhatsApp", "The approver is notified to review and confirm."], ["Restock", "If stock is short, a purchase request is prepared."]], "hubspot-crm-agent": [["Google Places", "The agent sources new prospects."], ["HubSpot", "Leads are qualified into the CRM."], ["Instant outreach", "Replies and follow-ups go out on WhatsApp, email, Instagram and Facebook."], ["CRM kept current", "Tasks, activity and deal stages are updated automatically."], ["Human handoff", "A person takes over on request, or for custom offers and haggling."]], "support-and-lead-intake-agents": [["Customer message", "A customer or prospect starts a conversation."], ["AI agent", "The agent answers from the business's own information."], ["Lead captured", "New enquiries are qualified with a few short questions."], ["Sales team", "Lead details are passed straight to the team."], ["Human handoff", "Complex or sensitive conversations go to a person."]]}
+# Shown on the homepage and AI services page (the strongest examples, our own setup included).
+FEATURED_CASES = ["loan-top-up-agent", "odoo-order-to-cash-agent", "hubspot-crm-agent", "our-own-sales-agents"]
+
+# Client quotes. Leave empty until James supplies real, approved quotes: an empty list renders nothing.
+# Each entry: dict(quote="...", name="First name or role", org="Industry, country", case="case-id or ''").
+TESTIMONIALS = []
+
+def testimonials_html():
+    if not TESTIMONIALS:
+        return ""
+    items = "".join(
+        f'<figure class="plan"><blockquote><p>{t["quote"]}</p></blockquote>'
+        f'<figcaption class="meta">{t["name"]}, {t["org"]}</figcaption></figure>' for t in TESTIMONIALS)
+    return ('<section class="band"><div class="wrap"><div class="sec-head"><p class="label">What clients say</p>'
+            '<h2>In their words</h2></div><div class="grid g3">' + items + '</div></div></section>')
+
+# Short demo videos of agents at work (client names withheld). James supplies the files.
+DEMOS = [
+ ("Loan top-up agent", "An offer, the WhatsApp qualifying questions and the application landing in the CRM.", "TODO(James): demo video file for the loan top-up agent"),
+ ("Email-to-Odoo order agent", "An emailed PDF order turned into an Odoo quotation, ready for approval.", "TODO(James): demo video file for the Odoo order agent"),
+ ("HubSpot CRM agent", "An instant first reply, a follow-up and the CRM updated without anyone typing.", "TODO(James): demo video file for the HubSpot CRM agent"),
+]
+
+def demos_html():
+    cards = "".join(f'<div class="plan"><h3>{t}</h3><p>{d}</p><p class="meta">{todo}</p></div>' for t, d, todo in DEMOS)
+    return ('<section class="band alt" id="demos"><div class="wrap"><div class="sec-head"><p class="label">Demos</p>'
+            '<h2>Watch the agents work</h2><p class="lede">Short screen recordings of agents doing real tasks. Client names and customer details are hidden.</p></div>'
+            '<div class="grid g3">' + cards + '</div></div></section>')
+
+FLOWS = {"loan-top-up-agent": [["Credit system", "The agent finds customers who are repaying well."], ["SMS offer", "Each gets a top-up offer by SMS with a link to WhatsApp."], ["WhatsApp agent", "The agent asks the qualifying questions: collateral, use of funds."], ["CRM", "A complete application is logged in the CRM."], ["Credit analyst", "An analyst reviews and decides, as the human in the loop."]], "odoo-order-to-cash-agent": [["Shared inbox", "An order arrives as email text, a PDF or an Excel sheet."], ["AI agent", "The agent reads the order and matches the customer and products to Odoo."], ["Stock check", "Inventory is checked for every line."], ["Quotation", "A quotation is created in Odoo, ready for review."], ["Approver on WhatsApp", "The approver is notified to review and confirm."], ["Restock", "If stock is short, a purchase request is prepared."]], "hubspot-crm-agent": [["Google Places", "The agent sources new prospects."], ["HubSpot", "Leads are qualified into the CRM."], ["Instant outreach", "Replies and follow-ups go out on WhatsApp, email, Instagram and Facebook."], ["CRM kept current", "Tasks, activity and deal stages are updated automatically."], ["Human handoff", "A person takes over on request, or for custom offers and haggling."]], "our-own-sales-agents": [["Prospect research", "The agent researches companies and scores how well each fits."], ["Draft for approval", "It drafts outreach. James approves or edits every message."], ["Odoo CRM", "Approved leads are filed into Odoo."], ["Website chat", "A visitor starts a chat with Nia."], ["Spam filter", "Spam and vendor pitches are screened out before the AI model."], ["Nia answers", "Nia answers questions about our work and prices."], ["Lead + alert", "Real enquiries become Odoo leads with a to-do and an email to James."]], "support-and-lead-intake-agents": [["Customer message", "A customer or prospect starts a conversation."], ["AI agent", "The agent answers from the business's own information."], ["Lead captured", "New enquiries are qualified with a few short questions."], ["Sales team", "Lead details are passed straight to the team."], ["Human handoff", "Complex or sensitive conversations go to a person."]]}
 
 import html as _h, json as _j, re as _re
 def flow_fig(cid, title=None):
@@ -139,72 +158,137 @@ def case_full(c):
             f'<h2>{c["title"]}</h2><p class="lede">{c["summary"]}</p>{res}{flow_fig(c["id"])}'
             f'<div class="case-body"><div><h3>The challenge</h3><p>{c["challenge"]}</p>'
             f'<h3 style="margin-top:22px">Connected to</h3><ul class="chips">{stack}</ul></div>'
-            f'<div><h3>What the agent does</h3><ol class="flow">{steps}</ol></div></div></article>')
+            f'<div><h3>{"What the agents do" if c.get("own") else "What the agent does"}</h3><ol class="flow">{steps}</ol></div></div>'
+            + (f'<p class="meta" style="margin-top:18px">{c["todo"]}</p>' if c.get("todo") else "") + '</article>')
 
-def case_cards():
+def case_cards(ids=None):
+    chosen = [c for c in CASES if ids is None or c["id"] in ids]
     return '<div class="grid g4">' + "".join(
         f'<a class="service" href="{{{{/work/#{c["id"]}}}}}"><span class="chip" style="align-self:flex-start">{c["tag"]}</span>'
         f'<h3>{c["title"]}</h3><p>{c["summary"]}</p>'
         + (f'<p class="card-fig"><b data-count="5.4" data-prefix="KES " data-suffix="M" data-dec="1">{c["results"][0][0]}</b> {c["results"][0][1]}</p>' if c["results"] and c["results"][0][0].startswith("KES ") else (f'<p class="card-fig"><b>{c["results"][0][0]}</b> {c["results"][0][1]}</p>' if c["results"] else ""))
         + '<span class="more">Read the case study →</span></a>'
-        for c in CASES) + "</div>"
+        for c in chosen) + "</div>"
 
 def cases_band(label, heading, alt=True):
     return (f'<section class="band{" alt" if alt else ""}"><div class="wrap"><div class="sec-head"><p class="label">{label}</p>'
-            f'<h2>{heading}</h2></div>' + case_cards() +
+            f'<h2>{heading}</h2></div>' + case_cards(FEATURED_CASES) +
             '<div class="btn-row"><a class="btn ghost" href="{{/work/}}">See all our work</a></div></div></section>')
 
 WORK_BODY = ('<section class="band"><div class="wrap"><div class="cases">' + "".join(case_full(c) for c in CASES) +
-             '</div><p class="meta" style="margin-top:28px">These agents were designed and built by our founder, James, in a previous role as an implementation engineer. Client names and identifying details are withheld. Want an agent like these? See our <a href="{{/services/ai-automation/}}">AI &amp; automation services</a> or <a href="{{/contact/}}">tell us about your process</a>.</p></div></section>')
+             '</div><p class="meta" style="margin-top:28px">The client agents were designed and built by our founder, James, in a previous role as an implementation engineer; client names withheld. The sales agents are Sahara Nova\'s own, and you can try Nia in the chat on this page. Want an agent like these? See our <a href="{{/services/ai-automation/}}">AI services</a> or <a href="{{/contact/}}">book a 30-minute AI call</a>.</p></div></section>'
+             + demos_html() + testimonials_html())
+
+# ---------------------------------------------------------------------------
+# The three offers (Assess -> Build -> Run). Prices sit inside <details> so
+# visitors see the value first; the numbers stay in the HTML for search engines.
+# ---------------------------------------------------------------------------
+OFFERS = [
+ dict(id="kickstart", tag="Assess", name="AI Kickstart", outcome="Find where AI pays off, and get your first win live.",
+      items=["Process audit of how the work flows today", "Ranked automation opportunities, each with an ROI estimate",
+             "A roadmap: what to build first, what to leave alone", "Your first 1–2 workflows automated, with error alerts and documentation",
+             "Delivered in about 2 weeks"],
+      price="$1,200", kes="about KES 156,000", unit="from", affects="Price depends on how many teams and processes are in scope.",
+      cta="Start with a Kickstart"),
+ dict(id="custom-agent", tag="Build", name="Custom AI Agent", outcome="An agent that does real work inside your ERP, CRM, email or WhatsApp.",
+      items=["Starts with a short paid discovery week that ends in a fixed, itemised quote",
+             "Built with a demo every week, connected to the systems you already run",
+             "A person approves anything important",
+             "Website and WhatsApp assistants included: official WhatsApp Business API, handoff to a person, conversations logged to your CRM"],
+      price="$3,500", kes="about KES 455,000", unit="from", affects="Includes an $800 discovery week, credited to the build. Price depends on how many systems the agent works in, its channels and languages, and how clean your data is.",
+      cta="Scope my agent"),
+ dict(id="care-plan", tag="Run", name="AI Care Plan", outcome="Keep your agents accurate, monitored and improving.",
+      items=["Monitoring and error alerts", "Fixes, prompt and knowledge updates", "A monthly review of what the agents did and what to improve",
+             "Running costs, such as AI model usage and WhatsApp fees, billed at cost"],
+      price="$250", kes="about KES 32,500 a month", unit="a month, from", affects="Price depends on how many agents you run and how much traffic they handle.",
+      cta="Ask about the Care Plan"),
+]
+
+def offer_cards(featured="kickstart"):
+    out = ""
+    for o in OFFERS:
+        lis = "".join(f"<li>{x}</li>" for x in o["items"])
+        out += (f'<div class="plan{" feature" if o["id"] == featured else ""}" id="{o["id"]}"><span class="tag">{o["tag"]}</span>'
+                f'<h3>{o["name"]}</h3><p>{o["outcome"]}</p><ul>{lis}</ul>'
+                f'<details class="reveal" data-offer="{o["name"]}"><summary>See starting price</summary>'
+                f'<div class="price">{o["price"]} <small>{o["unit"]}</small></div><p><strong>{o["kes"]}</strong></p><p class="meta">{o["affects"]}</p></details>'
+                f'<a class="btn{"" if o["id"] == featured else " ghost"}" href="{{{{/contact/}}}}">{o["cta"]}</a></div>')
+    return '<div class="grid g3">' + out + '</div>'
+
+def supporting_html(intro=True):
+    """Software, web and SEO: offered when the work needs them, not as equal headline services."""
+    items = [("/services/software-development/", "Custom software &amp; apps", "Internal tools, portals and MVPs when an agent needs a system that doesn't exist yet."),
+             ("/services/web-development/", "Websites", "Fast, search-ready websites that bring in the enquiries your agents then handle."),
+             ("/services/digital-marketing-seo/", "SEO &amp; AEO", "Search and AI-answer visibility, so the right buyers find you.")]
+    cards = "".join(f'<a class="edge" href="{{{{{u}}}}}" style="color:inherit;text-decoration:none"><h3>{t}</h3><p>{d} <span class="more">Learn more →</span></p></a>' for u, t, d in items)
+    head = ('<div class="sec-head"><p class="label">When the work needs it</p><h2>The software, web and SEO around your AI</h2>'
+            '<p class="lede">The same team builds what your AI work depends on, so you don\'t have to manage another supplier.</p></div>') if intro else ""
+    return head + '<div class="grid g3">' + cards + '</div>'
 
 HOME_HERO = """<header class="hero">
 <svg class="stars" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g fill="#F4F1EA"><circle cx="820" cy="60" r="1.4"/><circle cx="1010" cy="130" r="1"/><circle cx="930" cy="250" r="1.2"/><circle cx="1120" cy="70" r="1.6"/><circle cx="700" cy="140" r="1"/><circle cx="1080" cy="300" r="1"/><circle cx="760" cy="330" r="1.3"/><circle cx="640" cy="40" r="1"/><circle cx="1160" cy="210" r="1.1"/></g>
 </svg>
 <div class="wrap">
-<p class="label">Digital agency · Nairobi · East Africa &amp; worldwide</p>
-<h1 style="margin-top:18px">The Nairobi digital agency that <em>works your hours.</em></h1>
-<p class="lede">Sahara Nova designs, builds and grows websites, custom software, SEO and AI automation for small and mid-sized businesses in Kenya, East Africa and around the world. You get senior work and fast turnaround, at a fraction of onshore agency rates.</p>
-<div class="btn-row"><a class="btn" href="{{/contact/}}">Get a fixed quote</a><a class="btn ghost" href="{{/services/}}">See what we do</a></div>
-<div class="clock" role="group" aria-label="Current local times">
-<div class="home"><b data-tz="Africa/Nairobi">--:--</b><span>Nairobi · us</span></div>
-<div><b data-tz="Europe/London">--:--</b><span>London</span></div>
-<div><b data-tz="Europe/Berlin">--:--</b><span>Berlin</span></div>
-<div><b data-tz="Asia/Dubai">--:--</b><span>Dubai</span></div>
-<div><b data-tz="America/New_York">--:--</b><span>New York</span></div>
-</div>
-<p class="clock-note">Our 08:00–18:00 EAT day overlaps 6–8 hours with the UK and Europe, and the first 1–2 hours of the US East Coast day.</p>
+<p class="label">AI adoption partner · Nairobi · East Africa &amp; worldwide</p>
+<h1 style="margin-top:18px">AI that works inside your business, <em>from strategy to agents in production.</em></h1>
+<p class="lede">We help businesses in East Africa and beyond decide where AI pays off, then build agents that work inside your ERP, CRM and WhatsApp, with your team in control.</p>
+<div class="btn-row"><a class="btn" href="{{/contact/}}">Book a 30-minute AI call</a><a class="btn ghost" href="{{/work/}}">See agents we've built</a></div>
 </div>
 <svg class="dune" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 10, 420 10, 640 45 S 1100 95, 1440 30 L1440 90 L0 90 Z" style="fill:var(--bg)"/></svg>
 </header>"""
 
-HOME_BODY = """<section class="band" style="padding-top:24px"><div class="wrap">
-<div class="sec-head"><p class="label">What we do</p><h2>One accountable team for everything digital</h2>
-<p class="lede">Most small businesses juggle a web designer, a freelance developer and an SEO contractor who never talk to each other. We put all four disciplines under one roof, one project manager and one invoice. <a href="{{/services/}}">See all our services</a>, or start with <a href="{{/services/ai-automation/}}">AI automation</a>, such as <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">turning emailed orders into Odoo quotations</a>.</p></div>
-<div class="grid g4">""" + service_cards() + """</div>
-</div></section>
-
-""" + cases_band("Our work", "AI agents we've built for real businesses") + """
-<section class="band"><div class="wrap">
-<div class="sec-head"><p class="label">Why Sahara Nova</p><h2>Onshore-quality work without the onshore price tag</h2></div>
-<div class="grid g4">
-<div class="edge"><span class="fig">40–60%</span><h3>Lower cost</h3><p>Offshore rates can run 40–60% below onshore agencies (Qubit Labs, 2026), and Kenyan rates sit well below UK, EU and US agencies. We pass that saving on and keep a senior team on your project.</p></div>
-<div class="edge"><span class="fig">UTC+3</span><h3>Your working day</h3><p>East Africa Time overlaps most of the European day. Calls happen live, and feedback gets same-day answers.</p></div>
-<div class="edge"><span class="fig">2 days</span><h3>Fast quotes, faster sprints</h3><p>A written proposal within two working days. Weekly demos after that, so you always see progress.</p></div>
-<div class="edge"><span class="fig">1 team</span><h3>Four disciplines</h3><p>Design, engineering, SEO and automation in one team, so your website, software and marketing work together.</p></div>
+HOME_BODY = """<section class="band" style="padding-top:24px" aria-label="Results"><div class="wrap">
+<div class="grid g2" style="gap:24px">
+<a class="edge" href="{{/work/#loan-top-up-agent}}" style="color:inherit;text-decoration:none"><span class="fig">KES 5.4M</span><p>in loan top-up applications taken in during a lender's first week with its AI agent. A credit analyst still made every decision. <span class="more">Case study →</span></p></a>
+<a class="edge" href="{{/work/#hubspot-crm-agent}}" style="color:inherit;text-decoration:none"><span class="fig">~5 days → instant</span><p>average reply time to new leads after a CRM agent took over first replies. <span class="more">Case study →</span></p></a>
 </div>
-<div class="btn-row"><a class="btn ghost" href="{{/why-kenya/}}">Why hire a team in Kenya</a><a class="btn ghost" href="{{/about/#how-we-work}}">How we work</a></div>
+<p class="meta" style="margin-top:14px">Agents built by our founder, James, in a previous role; client names withheld. <a href="{{/work/}}">See all our work</a>.</p>
 </div></section>
 
+<section class="band alt" id="how-we-work"><div class="wrap">
+<div class="sec-head"><p class="label">What we do</p><h2>Assess, build, run</h2>
+<p class="lede">A chatbot on its own rarely changes much. We start from how your business actually runs, build agents that act in the systems you already use, such as <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">turning emailed orders into Odoo quotations</a>, and stay on to keep them working.</p></div>
+<div class="steps">
+<div class="step" data-w="Step 1 · Assess"><h3>Find what's worth automating</h3><p>We map how the work is done today, rank the processes worth automating and estimate the return on each, so you know where AI pays off before you pay for a build. Start with an <a href="{{/pricing/#kickstart}}">AI Kickstart</a>: the audit, a roadmap and your first one or two workflows live.</p></div>
+<div class="step" data-w="Step 2 · Build"><h3>Build inside your systems</h3><p>A <a href="{{/pricing/#custom-agent}}">Custom AI Agent</a> starts with a short paid discovery that ends in a fixed, itemised quote. Then we build with weekly demos, connected to your ERP, CRM, email or WhatsApp, with a person approving anything important.</p></div>
+<div class="step" data-w="Step 3 · Run"><h3>Keep it working</h3><p>Once an agent is live, the <a href="{{/pricing/#care-plan}}">AI Care Plan</a> covers monitoring, error alerts, fixes and improvements, with running costs such as AI model usage billed at cost.</p></div>
+</div>
+<div class="btn-row"><a class="btn" href="{{/contact/}}">Book a 30-minute AI call</a><a class="btn ghost" href="{{/services/ai-automation/}}">AI services in detail</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">""" + supporting_html() + """</div></section>
+
+""" + cases_band("Our work", "AI agents we've built and run", alt=False) + """
+<section class="band"><div class="wrap">
+<div class="sec-head"><p class="label">Why Sahara Nova</p><h2>We start from how your business actually runs</h2></div>
+<div class="grid g3">
+<div class="edge"><h3>Founder-led</h3><p>James leads every project, and specialists join for design, engineering and SEO. The person on your first call is accountable for the result. <a href="{{/about/}}">About us</a>.</p></div>
+<div class="edge"><h3>ERP background, AI agents now</h3><p>James is an SAP-certified ERP implementation consultant turned AI agent builder, so we map the process before we touch the AI.</p></div>
+<div class="edge"><h3>Your team stays in control</h3><p>Agents draft, check and prepare. A person approves anything that matters, such as a credit decision, a quotation or a message to a customer.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="try-nia"><div class="wrap">
+<div class="grid g2" style="align-items:center;gap:48px">
+<div class="sec-head" style="margin:0"><p class="label">Try one of our agents</p><h2>Talk to Nia</h2>
+<p class="lede">The chat in the corner is Nia, an AI agent we built and run. She answers questions about our work and passes real enquiries to James. Ask her anything.</p>
+<div class="btn-row"><button class="btn" type="button" data-open-chat>Chat with Nia</button><a class="btn ghost" href="{{/work/#our-own-sales-agents}}">How Nia works</a></div></div>
+<div class="grid" style="gap:16px">
+<div class="edge"><h3>Filters before it thinks</h3><p>Spam and vendor pitches are screened out before a message reaches the AI model.</p></div>
+<div class="edge"><h3>Hands real enquiries to a person</h3><p>A genuine enquiry is filed in our CRM with a to-do for James, and he gets an email alert.</p></div>
+</div>
+</div>
+</div></section>
 
 <section class="band"><div class="wrap">
 <div class="grid g2" style="align-items:start;gap:48px">
-<div class="sec-head" style="margin:0"><p class="label">Kenya &amp; East Africa</p><h2>Built for East African business, too</h2>
-<p class="lede">Our home market has its own needs: M-Pesa checkouts, WhatsApp-first customers, patchy mobile data and Android phones on 3G. We design for all of it, and we can meet you in person in Nairobi.</p>
+<div class="sec-head" style="margin:0"><p class="label">Kenya &amp; East Africa</p><h2>Built for how East Africa does business</h2>
+<p class="lede">Our home market has its own needs: M-Pesa and mobile money, WhatsApp-first customers, patchy mobile data and Android phones on 3G. We design for all of it, and we can meet you in person in Nairobi. Working with a team abroad? See <a href="{{/why-kenya/}}">why companies hire a team in Kenya</a>.</p>
 <div class="btn-row"><a class="btn" href="{{/east-africa/}}">Work with us in East Africa</a></div></div>
 <div class="grid g2" style="gap:16px">
 <div class="edge"><h3>M-Pesa &amp; mobile money</h3><p>STK Push checkouts, Paybill and Till payments, and reconciliation with your orders. Read our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa STK Push guide</a>.</p></div>
-<div class="edge"><h3>WhatsApp-first</h3><p>WhatsApp Business ordering, support bots and automated follow-ups. See <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">what a WhatsApp chatbot costs in Kenya</a>.</p></div>
+<div class="edge"><h3>WhatsApp as a channel</h3><p>Agents that answer, qualify and hand over to your team on WhatsApp, where your customers already are. See <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">WhatsApp AI rules and costs in Kenya</a>.</p></div>
 <div class="edge"><h3>Light, fast sites</h3><p>Pages built to load on budget Android phones and slow connections.</p></div>
 <div class="edge"><h3>Local search</h3><p>Google Business Profile and "near me" SEO for Nairobi, Kampala, Dar and Kigali. See our <a href="{{/services/digital-marketing-seo/}}">SEO and AEO services</a>.</p></div>
 </div>
@@ -213,27 +297,26 @@ HOME_BODY = """<section class="band" style="padding-top:24px"><div class="wrap">
 """
 
 HOME_FAQ = [
- ("What does Sahara Nova do?", "We are a Nairobi-based digital agency. We design and build websites, custom software and mobile apps, run SEO and digital marketing, and automate business workflows with AI for small and mid-sized businesses worldwide."),
- ("Where do you work?", "We serve businesses in Kenya and across East Africa, with in-person meetings in Nairobi, and work remotely with businesses anywhere in the world. We invoice in US dollars and work on a schedule that overlaps with yours."),
- ("How much does a website cost?", "Our Website Launch package starts from $1,500 for up to six pages with on-page SEO. Larger sites and e-commerce get a fixed quote within two working days of a short call. Web apps start with an $800 discovery week, credited to the build. See our <a href=\"{{/pricing/}}\">pricing page</a>."),
- ("How do we communicate?", "You get a named project lead, a shared Slack or Teams channel, a weekly video call and a demo link every week. Most of our day overlaps with UK and European business hours."),
+ ("What does Sahara Nova do?", "We help businesses adopt AI properly. We find the processes worth automating and estimate the return, build AI agents that work inside your existing systems (such as Odoo, SAP, HubSpot, email and WhatsApp) with a person approving anything important, and then monitor and improve them. We also build the websites, software and SEO around that work."),
+ ("Is this just a chatbot?", "No. A chat assistant is one small part. Most of the value comes from agents that act in your systems: reading orders into your ERP, qualifying leads into your CRM or taking in applications for your credit team. See <a href=\"{{/work/}}\">agents we've built</a>."),
+ ("Where do you work?", "We're based in Nairobi and work with businesses in Kenya and across East Africa, with in-person meetings in Nairobi, and remotely with businesses anywhere in the world. We invoice in US dollars, and Kenyan clients can pay in shillings."),
+ ("How much does an AI agent cost?", "We keep it to three offers. An AI Kickstart, with the process audit, a roadmap and your first one or two workflows automated, starts at $1,200. A Custom AI Agent that acts in your ERP, CRM or WhatsApp starts at $3,500, after an $800 discovery week that is credited to the build. The AI Care Plan, which keeps agents running, starts at $250 a month, with running costs billed at cost. See our <a href=\"{{/pricing/}}\">pricing page</a>."),
+ ("How much does a website cost?", "Our Website Launch package starts from $1,500 for up to six pages with on-page SEO. Larger sites and e-commerce get a fixed quote within two working days of a short call. See our <a href=\"{{/pricing/}}\">pricing page</a>."),
+ ("How do we communicate?", "You get one accountable lead (James), a shared Slack or Teams channel if you like, a weekly video call and a demo every week during a build. Most of our day overlaps with UK and European business hours."),
  ("Who owns the code and content?", "You do. Full ownership of code, designs and content transfers to you on final payment. We sign NDAs and data processing agreements on request."),
 ]
 
 SERVICES_BODY = """<section class="band"><div class="wrap">
-<div class="sec-head"><p class="label">Our services</p><h2>Four disciplines, one team</h2></div>
-<div class="grid g2">""" + service_cards() + """</div>
+<div class="sec-head"><p class="label">AI strategy &amp; agents</p><h2>One job: making AI work inside your business</h2>
+<p class="lede">We find where AI pays off, build agents that act in the systems you already run, such as Odoo, SAP, HubSpot, email and WhatsApp, and keep them working. A person approves anything important.</p></div>
+<div class="steps">
+<div class="step" data-w="Assess"><h3>AI Kickstart</h3><p>A process audit, ranked opportunities with an ROI estimate, a roadmap, and your first one or two workflows automated.</p></div>
+<div class="step" data-w="Build"><h3>Custom AI Agent</h3><p>An agent that reads, checks and acts in your ERP, CRM, email or WhatsApp, built with weekly demos.</p></div>
+<div class="step" data-w="Run"><h3>AI Care Plan</h3><p>Monitoring, fixes and improvements once your agents are live.</p></div>
+</div>
+<div class="btn-row"><a class="btn" href="{{/services/ai-automation/}}">AI strategy &amp; agents in detail</a><a class="btn ghost" href="{{/work/}}">See agents we've built</a><a class="btn ghost" href="{{/pricing/}}">Pricing</a></div>
 </div></section>
-<section class="band alt"><div class="wrap">
-<div class="sec-head"><p class="label">How the services connect</p><h2>Built to work together</h2>
-<p class="lede">A new website ships with SEO already in place. A web app includes the automations that feed your CRM. Marketing reports come from data we set up correctly at launch. Hiring one team for all of it means nothing gets lost in the handoffs.</p></div>
-<div class="table-wrap"><table><thead><tr><th>If you need…</th><th>Start with</th><th>Often paired with</th></tr></thead><tbody>
-<tr><td>More enquiries from Google and AI search</td><td><a href="{{/services/digital-marketing-seo/}}">SEO &amp; AEO Foundation</a></td><td>Website rebuild, content retainer</td></tr>
-<tr><td>A new or better website</td><td><a href="{{/services/web-development/}}">Website Launch</a></td><td>SEO retainer, care plan</td></tr>
-<tr><td>Software that doesn't exist yet</td><td><a href="{{/services/software-development/}}">MVP build</a></td><td>Automation, Dedicated Developer</td></tr>
-<tr><td>Fewer hours lost to admin</td><td><a href="{{/services/ai-automation/}}">Automation Sprint</a></td><td>CRM integration, AI assistant</td></tr>
-</tbody></table></div>
-</div></section>"""
+<section class="band alt"><div class="wrap">""" + supporting_html() + """</div></section>"""
 
 def service_page(path, crumb, title, desc, eyebrow, h1, lede, svc, sections, faq):
     return dict(path=path, title=title, description=desc, eyebrow=eyebrow, h1=h1, lede=lede,
@@ -374,12 +457,12 @@ SEO = service_page(
   ("What's included in a monthly SEO report?", "Organic traffic, keyword rankings, Search Console impressions and clicks, conversions from organic search, work completed and next month's priorities.")])
 
 AI = service_page(
- "services/ai-automation/", "AI & automation",
- "AI Automation for Small Businesses in Kenya | Sahara Nova",
- "AI agents and automation for SMEs in Kenya and East Africa: KES 5.4M in loan applications in week one, lead replies from ~5 days to instant. From $1,200.",
- "Service · AI &amp; automation",
- "AI automation for small businesses in Kenya",
- "AI agents and automations for small and mid-sized businesses in Kenya, East Africa and worldwide. We automate the repetitive work and add AI where it pays for itself.",
+ "services/ai-automation/", "AI strategy & agents",
+ "AI Automation & AI Agents for Businesses in Kenya | Sahara Nova",
+ "AI strategy, agents and automation for businesses in Kenya and East Africa: KES 5.4M in loan applications in week one, lead replies ~5 days → instant.",
+ "Service · AI strategy &amp; agents",
+ "AI automation and AI agents for businesses in Kenya and East Africa",
+ "We help businesses adopt AI properly: find the processes worth automating, build agents that work inside your existing systems, and keep them running. Based in Nairobi, working across East Africa and worldwide.",
  {"name": "AI and business process automation", "type": "Business process automation", "from": "1200"},
  """<section class="band"><div class="wrap"><div class="grid g2" style="gap:48px">
 <div class="prose">
@@ -389,44 +472,83 @@ AI = service_page(
 <div class="edge"><span class="fig">~5 days → instant</span><p>average reply time to new leads after a CRM agent took over first replies across WhatsApp, email, Instagram and Facebook.</p></div>
 </div>
 <p class="meta">Built by our founder, James, in a previous role as an implementation engineer. Client names withheld. <a href="{{/work/}}">Read the case studies</a>.</p>
-<h2>Automate the busywork, not the judgement</h2>
-<p>Most small businesses lose hours every week to manual tasks: moving leads from forms into a CRM, building the same weekly report, answering the same customer questions. We find those tasks, measure them and automate the ones with a clear payback. Our guide to <a href="{{/blog/which-processes-to-automate-with-ai/}}">choosing which processes to automate with AI</a> explains how.</p>
-<h3>Common automations we build</h3>
+<p>We work in three stages: <strong>assess</strong> where AI pays off, <strong>build</strong> agents inside your systems, then <strong>run</strong> them with monitoring and improvements. You can start at any stage.</p>
+
+<h2 id="assess">1. Assess: find where AI pays off</h2>
+<p>Most businesses lose hours every week to manual work: re-keying orders into the ERP, chasing leads, building the same report, answering the same questions. Not all of it is worth automating. We map how the work is done today and pick the processes with a clear payback. Our guide to <a href="{{/blog/which-processes-to-automate-with-ai/}}">choosing which processes to automate with AI</a> explains how we judge them.</p>
+<h3>AI Kickstart</h3>
 <ul>
-<li><strong>Lead handling:</strong> form → CRM → instant personalised reply → sales alert</li>
-<li><strong>Reporting:</strong> weekly dashboards assembled automatically from ads, CRM and accounting</li>
-<li><strong>Customer support:</strong> AI assistants trained on your own documents, on your website or WhatsApp, with human handoff. See <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">WhatsApp chatbot rules and costs</a></li>
-<li><strong>Document processing:</strong> invoices, receipts and forms read and filed by AI</li>
-<li><strong>Operations:</strong> onboarding checklists, reminders, approvals and data syncs between tools</li>
-<li><strong>AI agents:</strong> agents that take actions in your systems, like processing orders in your ERP or working leads in your CRM. See <a href="{{/work/}}">our case studies</a></li>
+<li><strong>Process audit:</strong> how each team's work actually flows, and where time goes</li>
+<li><strong>Ranked opportunities:</strong> a list of processes worth automating, from quick wins to bigger agents</li>
+<li><strong>ROI estimate:</strong> hours saved or revenue gained for each, against the cost to build and run</li>
+<li><strong>Roadmap:</strong> what to build first, what to leave alone and what needs a person</li>
+<li><strong>A first win:</strong> one or two workflows automated, with error alerts and documentation</li>
+</ul>
+<p>The Kickstart also gets your first one or two workflows automated, so you see a result in about two weeks, not just a report. See <a href="{{/pricing/#kickstart}}">pricing</a>.</p>
+
+<h2 id="build">2. Build: agents that work inside your systems</h2>
+<p>An AI agent doesn't just answer questions. It reads, checks and acts in the systems you already run, such as Odoo, SAP, HubSpot, email and WhatsApp, and a person approves anything important. A Custom AI Agent starts with a paid discovery week ($800, credited to the build) that ends in a fixed, itemised quote. Then we build with a demo every week.</p>
+<h3>Agents and automations we build</h3>
+<ul>
+<li><strong>Orders and documents:</strong> emailed orders, PDFs and spreadsheets read into your ERP as quotations for approval. See <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">automating email orders into Odoo</a></li>
+<li><strong>Leads and CRM:</strong> instant first replies, qualification, follow-ups and a CRM that stays up to date</li>
 <li><strong>Lending:</strong> loan top-up offers, application intake and compliant repayment reminders. See <a href="{{/blog/ai-agents-for-lenders-kenya/}}">AI agents for lenders and SACCOs</a></li>
+<li><strong>Reporting:</strong> weekly dashboards assembled automatically from ads, CRM and accounting</li>
+<li><strong>Operations:</strong> onboarding checklists, reminders, approvals and data syncs between tools</li>
 </ul>
 <h3>Tools</h3>
-<p>We connect AI agents to the systems you already run, including Odoo ERP, HubSpot CRM, email and your website chat. We use Make, Zapier and n8n for fast, maintainable workflows, and write custom code with leading AI model APIs when a no-code tool isn't enough. Every automation ships with documentation and error alerts, so nothing fails silently.</p>
+<p>We connect agents through each system's API, and use Make, Zapier or n8n for fast, maintainable workflows where they fit. When a no-code tool isn't enough, we write custom code with leading AI model APIs. Every agent ships with documentation and error alerts, so nothing fails silently.</p>
+
+<h2 id="run">3. Run: monitoring and improvement</h2>
+<p>An agent needs looking after once it's live: prompts and knowledge go out of date, systems change and edge cases turn up. Our <strong>AI Care Plan</strong>, from $250 a month, covers monitoring, error alerts, fixes, prompt and knowledge updates and a monthly review. Running costs, such as AI model usage, WhatsApp message fees and automation plans, are billed at cost. Our guide to <a href="{{/blog/ai-automation-cost-kenya/}}">AI automation costs in Kenya</a> breaks down all three cost layers.</p>
+
+<h3>Where chat assistants fit</h3>
+<p>A chat assistant on your website or WhatsApp is often the front door to an agent: it answers from your own documents, asks the qualifying questions and hands over to a person. We build it as part of a Custom AI Agent, connected to your CRM, rather than as a standalone bot. See <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">WhatsApp AI rules and costs</a>, or try Nia, our own agent, in the chat on this page.</p>
 <h3>Built for Kenyan and East African businesses</h3>
-<p>Our agents work where your customers already are: WhatsApp, SMS, Instagram and Facebook, in English or Swahili. They connect to M-Pesa payments, and they follow Kenya's Data Protection Act on consent and opt-outs. We work in person in Nairobi and remotely across East Africa and beyond. See <a href="{{/east-africa/}}">how we work with East African businesses</a> and <a href="{{/blog/ai-agents-for-lenders-kenya/}}">AI agents for lenders and SACCOs in Kenya</a>.</p>
+<p>Our agents work where your customers already are: WhatsApp, SMS, Instagram and Facebook, in English or Swahili. They connect to M-Pesa payments, and they follow Kenya's Data Protection Act on consent and opt-outs. We work in person in Nairobi and remotely across East Africa and beyond. See <a href="{{/east-africa/}}">how we work with East African businesses</a>.</p>
 <h3>Responsible AI</h3>
 <p>We keep a human in the loop for anything customer-facing, minimise the personal data sent to AI services, and document which models and vendors process your data.</p>
 </div>
 <div class="grid" style="align-content:start">
-<div class="plan feature"><span class="tag">Quick win</span><h3>Automation Sprint</h3><div class="price">$1,200 <small>from</small></div>
-<ul><li>Process audit of one team</li><li>1–2 workflows automated</li><li>Error alerts &amp; documentation</li><li>Delivered in about 2 weeks</li></ul><a class="btn" href="{{/contact/}}">Find my quick wins</a></div>
-<div class="plan"><h3>AI Assistant</h3><div class="price">$2,500 <small>from</small></div><ul><li>Website or internal assistant</li><li>Trained on your documents</li><li>Human handoff &amp; analytics</li></ul></div>
+<div class="sec-head" style="margin:0"><p class="label">Three offers</p><h3>Assess, build, run</h3></div>
+<div class="plan feature"><span class="tag">Assess</span><h3>AI Kickstart</h3><p>Audit, ROI estimate, roadmap and your first 1–2 workflows live.</p></div>
+<div class="plan"><span class="tag">Build</span><h3>Custom AI Agent</h3><p>An agent inside your ERP, CRM, email or WhatsApp. Website and WhatsApp assistants included.</p></div>
+<div class="plan"><span class="tag">Run</span><h3>AI Care Plan</h3><p>Monitoring, fixes and improvements once it's live.</p></div>
+<div class="btn-row"><a class="btn" href="{{/contact/}}">Book a 30-minute AI call</a><a class="btn ghost" href="{{/pricing/}}">See pricing</a></div>
 </div>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><p class="label">Watch an agent work</p><h2>From an emailed order to an approved quotation</h2>
-<p class="lede">This is the order agent we built for an Odoo ERP client. Each step used to be done by hand. Hover over or tap a step to see what the agent does. Our guide explains <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">how to automate email orders into Odoo</a> step by step.</p></div>""" + flow_fig("odoo-order-to-cash-agent") + """
+<p class="lede">This is the order agent built for an Odoo ERP client. Each step used to be done by hand. Hover over or tap a step to see what the agent does. Our guide explains <a href="{{/blog/automate-email-orders-into-odoo-with-ai/}}">how to automate email orders into Odoo</a> step by step.</p></div>""" + flow_fig("odoo-order-to-cash-agent") + """
 <div class="btn-row"><a class="btn ghost" href="{{/work/#odoo-order-to-cash-agent}}">Read the case study</a></div></div></section>""" + cases_band("Our work", "AI agents we've built"),
  [("What can a small business automate?", "Good candidates are frequent, rule-based and digital: lead routing, follow-up emails, invoicing reminders, reporting, data entry between tools and first-line support questions."),
   ("Do I need to change my existing software?", "Usually not. We connect the tools you already use, such as Odoo, HubSpot, Pipedrive, Xero, QuickBooks, Google Workspace, Microsoft 365 or Shopify, through their APIs."),
   ("Can you build AI agents for Odoo or HubSpot?", "Yes. We have built an agent that reads emailed orders, including PDFs and spreadsheets, checks stock and prepares quotations in Odoo for approval, and a HubSpot agent that follows up with leads, sets reminders and keeps the CRM up to date. See our <a href=\"{{/work/}}\">case studies</a>, our guide to <a href=\"{{/blog/automate-email-orders-into-odoo-with-ai/}}\">automating email orders into Odoo</a>, or our comparison of <a href=\"{{/blog/hubspot-breeze-vs-custom-ai-agent/}}\">HubSpot's own agents vs a custom agent</a>, or our <a href=\"{{/blog/hubspot-agent-builder/}}\">guide to HubSpot Agent Builder</a>."),
   ("Is our data safe with AI tools?", "We choose business-tier AI services that don't train on your data, minimise what's sent, and document every data flow. We sign a data processing agreement on request."),
   ("How do you measure ROI?", "Before building, we estimate hours saved per month. After launch, we track runs and time saved so you can see the payback."),
-  ("How much does AI automation cost in Kenya?", "Our Automation Sprint, covering one to two workflows, starts at $1,200. An AI assistant starts at $2,500, and a custom AI agent that acts in your ERP or CRM starts at $3,500. Kenyan clients pay the same published prices, in USD or KES by bank transfer. See our <a href=\"{{/pricing/}}\">pricing</a> and our guide to <a href=\"{{/blog/ai-automation-cost-kenya/}}\">AI automation costs in Kenya</a>."),
+  ("How much does AI automation cost in Kenya?", "Our AI Kickstart, with the process audit, a roadmap and one to two workflows automated, starts at $1,200. A Custom AI Agent that acts in your ERP, CRM or WhatsApp, website and WhatsApp assistants included, starts at $3,500. Kenyan clients pay the same published prices, in USD or KES by bank transfer. See our <a href=\"{{/pricing/}}\">pricing</a> and our guide to <a href=\"{{/blog/ai-automation-cost-kenya/}}\">AI automation costs in Kenya</a>."),
   ("Do you only work with businesses in Kenya?", "No. We're based in Nairobi and work with businesses across East Africa and worldwide. Our working day overlaps 6–8 hours with the UK and Europe."),
   ("What does it cost to run an AI agent?", "Running costs are billed at cost: AI model usage, WhatsApp message fees and any automation plan such as Make, Zapier or n8n. Our AI Care Plan, from $250 a month, covers monitoring, fixes and updates. Our guide to <a href=\"{{/blog/ai-automation-cost-kenya/}}\">AI automation costs in Kenya</a> breaks down all three cost layers.")])
 
-WHY_KENYA_BODY = """<section class="band"><div class="wrap"><div class="grid g2" style="gap:48px">
+WHY_KENYA_BODY = """<section class="band"><div class="wrap">
+<div class="cta">
+<p class="label" style="color:#F2B544">Working with Sahara Nova from abroad</p>
+<h2>Senior work on your hours, at a fraction of onshore agency rates</h2>
+<p>You get senior work and fast turnaround from a founder-led team in Nairobi. Our 08:00–18:00 EAT day overlaps 6–8 hours with the UK and Europe, and the first 1–2 hours of the US East Coast day.</p>
+<div class="clock" role="group" aria-label="Current local times" style="margin-top:8px">
+<div class="home"><b data-tz="Africa/Nairobi">--:--</b><span>Nairobi · us</span></div>
+<div><b data-tz="Europe/London">--:--</b><span>London</span></div>
+<div><b data-tz="Europe/Berlin">--:--</b><span>Berlin</span></div>
+<div><b data-tz="Asia/Dubai">--:--</b><span>Dubai</span></div>
+<div><b data-tz="America/New_York">--:--</b><span>New York</span></div>
+</div>
+</div>
+<div class="grid g3" style="margin-top:32px">
+<div class="edge"><span class="fig">40–60%</span><h3>Lower cost</h3><p>Offshore rates can run 40–60% below onshore agencies (Qubit Labs, 2026), and Kenyan rates sit well below UK, EU and US agencies. We pass that saving on, with James leading your project.</p></div>
+<div class="edge"><span class="fig">UTC+3</span><h3>Your working day</h3><p>East Africa Time overlaps most of the European day. Calls happen live, and feedback gets same-day answers.</p></div>
+<div class="edge"><span class="fig">2 days</span><h3>Fast quotes, faster sprints</h3><p>A written proposal within two working days of our call. Weekly demos after that, so you always see progress.</p></div>
+</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="grid g2" style="gap:48px">
 <div class="prose">
 <h2 style="margin-top:0">Africa's tech hub, in Europe's working day</h2>
 <p>Nairobi, nicknamed the "Silicon Savannah", is home to a large and growing community of software engineers, designers and digital marketers. M-Pesa, the mobile money platform that changed payments in Kenya, launched and scaled here, and the city's fintech, e-commerce and startup scene keeps producing experienced tech talent.</p>
@@ -467,32 +589,32 @@ WHY_KENYA_BODY = """<section class="band"><div class="wrap"><div class="grid g2"
 </div></div></section>"""
 
 PRICING_BODY = """<section class="band"><div class="wrap">
-<div class="sec-head"><p class="label">Projects</p><h2>Fixed-price packages</h2><p class="lede">Every project starts with a free 30-minute call. Packages get a written, fixed quote within two working days of it. MVPs and custom AI agents start with an $800 discovery week, credited to the build, which ends in a fixed, itemised quote. The prices below are starting points. Your quote depends on scope, content and integrations.</p></div>
-<div class="grid g4">
-<div class="plan feature"><span class="tag">Most popular</span><h3>Website Launch</h3><div class="price">$1,500 <small>from</small></div><ul><li>Up to 6 pages, custom design</li><li>On-page SEO, schema, sitemap</li><li>Analytics &amp; Search Console</li><li>2–3 weeks</li></ul><a class="btn" href="{{/contact/}}">Get a quote</a></div>
-<div class="plan"><h3>Growth Website</h3><div class="price">$3,500 <small>from</small></div><ul><li>Up to 15 pages + CMS/blog</li><li>Conversion tracking &amp; CRM forms</li><li>Keyword map + 3 articles</li><li>4–6 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Get a quote</a></div>
-<div class="plan"><h3>E-commerce Website</h3><div class="price">$4,500 <small>from</small></div><ul><li>Shopify or WooCommerce</li><li>Up to 50 products loaded</li><li>Payments, shipping, product SEO</li><li>4–8 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Get a quote</a></div>
-<div class="plan"><h3>MVP / Web App</h3><div class="price">$8,000 <small>from</small></div><ul><li>$800 discovery week (credited) &amp; prototype</li><li>Core features, weekly demos</li><li>Deployment &amp; documentation</li><li>6–10 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Scope my project</a></div>
-<div class="plan"><h3>SEO &amp; AEO Foundation</h3><div class="price">$900 <small>from</small></div><ul><li>Technical audit + quick fixes</li><li>Keyword research &amp; page map</li><li>AEO setup for AI search</li><li>Google Business Profile</li><li>90-day roadmap</li></ul><a class="btn ghost" href="{{/contact/}}">Book an audit</a></div>
-<div class="plan"><h3>Automation Sprint</h3><div class="price">$1,200 <small>from</small></div><ul><li>Process audit</li><li>1–2 workflows automated</li><li>Error alerts &amp; docs</li><li>About 2 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Find quick wins</a></div>
-<div class="plan"><h3>AI Assistant</h3><div class="price">$2,500 <small>from</small></div><ul><li>Website or internal assistant</li><li>Trained on your documents</li><li>Human handoff &amp; analytics</li><li>3–4 weeks</li></ul><a class="btn ghost" href="{{/contact/}}">Get a quote</a></div>
-<div class="plan"><h3>Custom AI Agent</h3><div class="price">$3,500 <small>from</small></div><ul><li>Agents that act in your ERP or CRM</li><li>e.g. order intake, lead follow-up</li><li>Human-in-the-loop controls</li><li><a href="{{/work/}}">See examples</a></li></ul><a class="btn ghost" href="{{/contact/}}">Scope my agent</a></div>
-</div>
-<p class="meta" style="margin-top:14px">SEO &amp; AEO Foundation fixes cover anything that needs no developer time, such as titles, metadata, Search Console and Google Business Profile; larger fixes are quoted separately. Mobile apps, and M-Pesa integration for an existing site, are quoted after discovery.</p>
+<div class="sec-head"><p class="label">Three offers</p><h2>Assess, build, run</h2><p class="lede">Start with a Kickstart, build an agent once the payback is clear, and keep it running with a Care Plan. Every project starts with a free 30-minute call and gets a written, fixed quote within two working days of it.</p></div>
+""" + offer_cards() + """
+<p class="meta" style="margin-top:14px">Prices are starting points in USD. Shilling figures are approximate, at about KES 130 to the US dollar (Central Bank of Kenya, December 2026); Kenyan clients pay in KES by bank transfer at the day's rate. Your fixed quote depends on scope and integrations, and lists third-party costs separately.</p>
 </div></section>
-<section class="band alt"><div class="wrap">
-<div class="sec-head"><p class="label">Ongoing</p><h2>Monthly plans</h2></div>
-<div class="table-wrap"><table><thead><tr><th>Plan</th><th>From</th><th>Includes</th></tr></thead><tbody>
-<tr><td><strong>SEO, AEO &amp; Content Retainer</strong></td><td class="num">$750/mo</td><td>2 articles a month, on-page work, link building, AI-answer visibility checks, monthly report</td></tr>
-<tr><td><strong>Dedicated Developer</strong></td><td class="num">$6,000/mo</td><td>Full-time engineer on your hours, managed by our tech lead</td></tr>
+<section class="band alt" id="other-services"><div class="wrap">
+<div class="sec-head"><p class="label">When the work needs it</p><h2>Software, websites and SEO</h2>
+<p class="lede">The same team builds the software, websites and search visibility around your AI work. These are quoted the same way: a free call, then a fixed quote.</p></div>
+<details class="reveal" data-offer="Other services"><summary>See software, website and SEO prices</summary>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Service</th><th>From</th><th>Includes</th></tr></thead><tbody>
+<tr><td><strong><a href="{{/services/web-development/}}">Website Launch</a></strong></td><td class="num">$1,500</td><td>Up to 6 pages, custom design, on-page SEO, analytics; 2–3 weeks</td></tr>
+<tr><td><strong>Growth Website</strong></td><td class="num">$3,500</td><td>Up to 15 pages, CMS/blog, conversion tracking, keyword map + 3 articles; 4–6 weeks</td></tr>
+<tr><td><strong>E-commerce Website</strong></td><td class="num">$4,500</td><td>Shopify or WooCommerce, up to 50 products, payments and shipping; 4–8 weeks</td></tr>
+<tr><td><strong><a href="{{/services/software-development/}}">MVP / Web App</a></strong></td><td class="num">$8,000</td><td>$800 discovery week (credited), core features, weekly demos; 6–10 weeks</td></tr>
+<tr><td><strong><a href="{{/services/digital-marketing-seo/}}">SEO &amp; AEO Foundation</a></strong></td><td class="num">$900</td><td>Technical audit and quick fixes, keyword map, AEO setup, Google Business Profile, 90-day roadmap</td></tr>
+<tr><td><strong>SEO, AEO &amp; Content Retainer</strong></td><td class="num">$750/mo</td><td>2 articles a month, on-page work, link building, AI-answer checks, monthly report</td></tr>
 <tr><td><strong>Website Care Plan</strong></td><td class="num">$150/mo</td><td>Hosting, updates, backups, uptime monitoring, 2 hours of changes</td></tr>
-<tr><td><strong>AI Care Plan</strong></td><td class="num">$250/mo</td><td>Monitoring, error alerts, fixes, prompt and knowledge updates, monthly review (running costs billed at cost)</td></tr>
-<tr><td><strong>Ad Management</strong></td><td class="num">$500/mo</td><td>Google or Meta campaigns, conversion tracking, monthly optimisation (ad spend separate)</td></tr>
+<tr><td><strong>Ad Management</strong></td><td class="num">$500/mo</td><td>Google or Meta campaigns and conversion tracking (ad spend separate)</td></tr>
+<tr><td><strong>Dedicated Developer</strong></td><td class="num">$6,000/mo</td><td>Full-time engineer on your hours</td></tr>
 </tbody></table></div>
-<p class="meta" style="margin-top:14px">Prices in USD, excluding any applicable taxes, paid by bank transfer. Clients in Kenya pay the same prices and can pay in KES by bank transfer at the day's exchange rate. Projects: 50% to start, 50% on launch. Plans: monthly in advance, cancel with 30 days' notice.</p>
+<p class="meta" style="margin-top:10px">SEO &amp; AEO Foundation fixes cover anything that needs no developer time; larger fixes are quoted separately. Mobile apps, and M-Pesa integration for an existing site, are quoted after discovery.</p>
+</details>
+<p class="meta" style="margin-top:18px">Projects: 50% to start, 50% on launch. Monthly plans: paid in advance, cancel with 30 days' notice. Prices exclude any applicable taxes.</p>
 </div></section>"""
 
 PRICING_FAQ = [
+ ("Why only three offers?", "Because most AI work follows the same path: find where AI pays off (AI Kickstart), build the agent that captures it (Custom AI Agent), then keep it running (AI Care Plan). Website and WhatsApp assistants are part of a Custom AI Agent, not a separate product. Software, websites and SEO are quoted separately when the work needs them."),
  ("How much does a website cost for a small business?", "A professional small business website with custom design and on-page SEO typically costs $1,500–$5,000 with us. UK agencies typically charge £3,000–£5,000 for a five-page site, and UK freelancers £1,500–£3,000 (Whito, October 2026). E-commerce and web apps cost more because of payments, integrations and custom features."),
  ("Why are your prices lower than UK or US agencies?", "Our team is based in Nairobi, where operating costs are lower. You get the same process and quality standards, with the saving passed on to you."),
  ("Are there hidden costs?", "No. Your quote lists everything, including third-party costs such as hosting, premium plugins, stock images, ad spend, AI model usage, WhatsApp message fees and automation plans such as Make, Zapier or n8n. You pay those directly or we pass them through at cost."),
@@ -501,7 +623,7 @@ PRICING_FAQ = [
 
 TEAM_SECTION = """<section class="band alt" id="team"><div class="wrap">
 <div class="sec-head"><p class="label">The team</p><h2>Who you'll work with</h2>
-<p class="lede">We're a small team on purpose. The person on your first call is the person accountable for your project.</p></div>
+<p class="lede">Founder-led. James leads every project and specialists join for design, engineering and SEO, so the person on your first call is accountable for the result.</p></div>
 <div class="grid g2" style="gap:48px;align-items:start">
 <div class="plan"><p class="label">""" + FOUNDER["role"] + """</p><h3 style="font-size:1.5rem">""" + FOUNDER["name"] + """</h3>
 <p>""" + FOUNDER["bio"] + """</p>
@@ -519,19 +641,19 @@ TEAM_SECTION = """<section class="band alt" id="team"><div class="wrap">
 ABOUT_BODY = """<section class="band"><div class="wrap"><div class="grid g2" style="gap:48px">
 <div class="prose">
 <h2 style="margin-top:0">Why we started Sahara Nova</h2>
-<p>Small and mid-sized businesses are stuck between two bad options. Onshore agencies charge more than they can afford. Freelance marketplaces leave them managing a string of individuals who don't talk to each other.</p>
-<p>We started Sahara Nova in Nairobi to offer a third option: one small, senior team that covers design, engineering, SEO and automation, works on your hours, and prices fairly.</p>
+<p>Plenty of businesses have tried AI as a chatbot added to the website, and seen little change. The value sits in the processes underneath: orders, leads, applications and approvals, running in systems such as Odoo, SAP and HubSpot.</p>
+<p>We started Sahara Nova in Nairobi to work on that layer, for businesses across East Africa and beyond. We start from how the business actually runs, automate the steps that pay off, keep a person in charge of the decisions, and stay on to run what we build. Software, websites and SEO sit in the same team, so the work around the AI gets done too.</p>
 <p>The name comes from two ideas. The <em>Sahara</em> stands for where we come from, a young continent, with a median age of about 19. A <em>nova</em> is a star that suddenly shines brighter, which is what we want every client's business to do online.</p>
 <h3>How we work</h3>
 <ul>
-<li><strong>Senior people on every project.</strong> The people you meet on the sales call do the work.</li>
+<li><strong>Founder-led.</strong> James leads every project, and specialists join for design, engineering and SEO.</li>
 <li><strong>Transparent by default.</strong> Published pricing, fixed quotes, weekly demos, and your code in your repository.</li>
 <li><strong>Measured outcomes.</strong> We agree success metrics up front, such as leads, speed or hours saved, and report on them.</li>
 <li><strong>Long-term thinking.</strong> We build things your team can maintain, and we stay available after launch.</li>
 </ul>
 </div>
 <div class="grid" style="align-content:start;gap:18px">
-<div class="edge"><span class="fig">Nairobi</span><p>Headquartered in Kenya's tech capital, serving clients worldwide.</p></div>
+<div class="edge"><span class="fig">Nairobi</span><p>Headquartered in Kenya's tech capital, working with businesses across East Africa and beyond.</p></div>
 <div class="edge"><span class="fig">EAT</span><p>Core hours 08:00–18:00 East Africa Time, Monday to Friday.</p></div>
 <div class="edge"><span class="fig">USD · KES</span><p>Invoiced in US dollars, or shillings in Kenya.</p></div>
 </div>
@@ -547,7 +669,7 @@ ABOUT_BODY = """<section class="band"><div class="wrap"><div class="grid g2" sty
 </div></section>
 <section class="band"><div class="wrap"><div class="grid g3">
 <a class="service" href="{{/work/}}"><h3>See our work</h3><p>AI agents we've built for lending, ERP and CRM teams, with real results.</p><span class="more">View case studies →</span></a>
-<a class="service" href="{{/why-kenya/}}"><h3>Why a team in Kenya</h3><p>Time zone overlap, English-first communication and fair rates.</p><span class="more">Why Kenya →</span></a>
+<a class="service" href="{{/why-kenya/}}"><h3>Working with us from abroad</h3><p>Time zone overlap, English-first communication and fair rates.</p><span class="more">Why Kenya →</span></a>
 <a class="service" href="{{/east-africa/}}"><h3>Based in East Africa?</h3><p>Meet us in Nairobi. We build for M-Pesa, WhatsApp and mobile-first customers.</p><span class="more">Kenya &amp; East Africa →</span></a>
 </div></div></section>"""
 
@@ -568,7 +690,7 @@ CONTACT_BODY = """<section class="band"><div class="wrap"><div class="grid g2" s
 </div>
 <div class="form-row">
 <div class="field"><label for="f-service">What do you need?</label><select id="f-service" name="service">
-<option>New website</option><option>E-commerce store</option><option>Custom software / MVP</option><option>Mobile app</option><option>SEO / digital marketing</option><option>AI &amp; automation</option><option>Dedicated developer</option><option>Not sure yet</option></select></div>
+<option>AI strategy / assessment</option><option>AI &amp; automation</option><option>New website</option><option>E-commerce store</option><option>Custom software / MVP</option><option>Mobile app</option><option>SEO / digital marketing</option><option>Dedicated developer</option><option>Not sure yet</option></select></div>
 <div class="field"><label for="f-budget">Budget (USD)</label><select id="f-budget" name="budget">
 <option>Under $2,000</option><option>$2,000–$5,000</option><option>$5,000–$15,000</option><option>$15,000–$50,000</option><option>$50,000+</option><option>Monthly retainer</option></select></div>
 </div>
@@ -1225,7 +1347,7 @@ ODOO_ORDERS_BODY = """<section class="band"><div class="wrap"><article class="pr
 
 AI_COST_KENYA_BODY = """<section class="band"><div class="wrap"><article class="prose">
 """ + BYLINE.format(date="16 November 2026", mins=8) + """
-<div class="callout"><p><strong>Short answer:</strong> in Kenya, AI automation has three costs: the one-off build, the monthly running costs, and maintenance. As a benchmark from our own published prices, a simple workflow automation starts at $1,200, an AI assistant at $2,500 and a custom AI agent that acts in your ERP or CRM at $3,500, with running costs billed at cost and maintenance from $250 a month. Prices are in USD; Kenyan businesses can pay in KES. Choose a provider on process fit, system reach, human approval points and written maintenance terms, not on the demo.</p></div>
+<div class="callout"><p><strong>Short answer:</strong> in Kenya, AI automation has three costs: the one-off build, the monthly running costs, and maintenance. As a benchmark from our own published prices, an AI Kickstart (process audit, roadmap and one or two workflows automated) starts at $1,200 and a custom AI agent that acts in your ERP, CRM or WhatsApp at $3,500, assistants included, with running costs billed at cost and maintenance from $250 a month. Prices are in USD; Kenyan businesses can pay in KES. Choose a provider on process fit, system reach, human approval points and written maintenance terms, not on the demo.</p></div>
 
 <p>&ldquo;What does AI automation cost?&rdquo; is usually the first question we get from Kenyan business owners, and most providers answer it with &ldquo;it depends&rdquo;. It does depend, but you can still put real numbers on it. This guide breaks the cost into its three layers, shows what moves each one up or down, and gives you the questions that separate a serious provider from a demo.</p>
 
@@ -1243,9 +1365,8 @@ AI_COST_KENYA_BODY = """<section class="band"><div class="wrap"><article class="
 <h3>1. The build (one-off)</h3>
 <p>As a benchmark, these are our own published prices, in USD, payable in KES by Kenyan businesses:</p>
 <div class="table-wrap"><table><thead><tr><th>Project</th><th>From</th><th>Notes</th></tr></thead><tbody>
-<tr><td>Automation Sprint (1&ndash;2 workflows)</td><td class="num">$1,200</td><td>Process audit included, about 2 weeks</td></tr>
-<tr><td>AI assistant</td><td class="num">$2,500</td><td>Trained on your documents, human handoff</td></tr>
-<tr><td>Custom AI agent</td><td class="num">$3,500</td><td>Starts with an $800 discovery week, credited to the build</td></tr>
+<tr><td>AI Kickstart (audit, roadmap, 1&ndash;2 workflows)</td><td class="num">$1,200</td><td>About 2 weeks</td></tr>
+<tr><td>Custom AI agent (assistants included)</td><td class="num">$3,500</td><td>Starts with an $800 discovery week, credited to the build</td></tr>
 </tbody></table></div>
 <p class="meta">Source: <a href="{{/pricing/}}">our published pricing</a>. Other agencies price differently; use these as a sanity check, not a market survey.</p>
 <p>What moves a build up from the &ldquo;from&rdquo; price: the number of systems the agent must work in, approval steps and compliance requirements, extra channels (adding voice or Instagram to a WhatsApp agent), and messy data that needs cleaning before anything can be automated.</p>
@@ -1500,7 +1621,7 @@ AI_AUDIT_BODY = """<section class="band"><div class="wrap"><article class="prose
 </ul>
 
 <h2>The bottom line</h2>
-<p>Map the process, score it honestly, use the simplest tool that does the job, and keep a person responsible for anything that matters. That sequence decides whether automation saves money or becomes another abandoned pilot. If you'd like a second opinion on which of your processes are worth automating, our <a href="{{/services/ai-automation/}}">Automation Sprint</a> starts with exactly this audit, or <a href="{{/contact/}}">send us a short description of the process</a>.</p>
+<p>Map the process, score it honestly, use the simplest tool that does the job, and keep a person responsible for anything that matters. That sequence decides whether automation saves money or becomes another abandoned pilot. If you'd like a second opinion on which of your processes are worth automating, our <a href="{{/services/ai-automation/}}">AI Kickstart</a> starts with exactly this audit, or <a href="{{/contact/}}">send us a short description of the process</a>.</p>
 <p class="meta">Sources: Gartner, "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027", 25 June 2025. Oldroyd, McElheran and Elkington, "The Short Life of Online Sales Leads", Harvard Business Review, March 2011.</p>
 </article></div></section>"""
 
@@ -1563,15 +1684,16 @@ LENDER_AGENTS_BODY = """<section class="band"><div class="wrap"><article class="
 EAST_AFRICA_BODY = """<section class="band"><div class="wrap"><div class="grid g2" style="gap:48px">
 <div class="prose">
 <h2 style="margin-top:0">A Nairobi team that knows your market</h2>
-<p>We're based in Nairobi and serve businesses in Kenya, Uganda, Tanzania and Rwanda, as well as clients abroad. Your customers pay by M-Pesa, message you on WhatsApp and browse on mid-range Android phones, and we build for exactly that. You get the same senior team and process we bring to every client, and you can meet us face to face.</p>
+<p>We're based in Nairobi and work across the region, with businesses in Kenya, Uganda, Tanzania and Rwanda, as well as clients abroad. Across East Africa, your customers pay by mobile money, message you on WhatsApp and browse on mid-range Android phones, and we build for exactly that. You get the same founder-led team and process we bring to every client, and in Nairobi you can meet us face to face.</p>
+<h3>AI agents for East African businesses</h3>
+<p>We help you find where AI pays off, then build agents that work inside your systems. One agent built for a digital lender took in <strong>KES 5.4M in loan top-up applications in its first week</strong>. Read the <a href="{{/work/#loan-top-up-agent}}">case study</a> and our guide to <a href="{{/blog/ai-agents-for-lenders-kenya/}}">AI agents for lenders and SACCOs</a>, or see our <a href="{{/services/ai-automation/}}">AI services</a>. New to budgeting for this? Start with <a href="{{/blog/ai-automation-cost-kenya/}}">what AI automation costs in Kenya</a>.</p>
 <h3>Websites that work on East African connections</h3>
 <p>Many of your visitors are on mobile data, so every kilobyte counts. We build lightweight, mobile-first sites that load quickly on 3G and budget phones, rank well on Google and don't drain your customers' bundles.</p>
 <h3>M-Pesa and mobile money integration</h3>
 <p>We integrate M-Pesa through the Daraja API: STK Push checkout, C2B Paybill and Till payments, B2C payouts and automatic reconciliation with your orders or accounting system. Our <a href="{{/blog/mpesa-stk-push-integration-guide/}}">M-Pesa STK Push integration guide</a> explains how it works.</p>
-<h3>WhatsApp and AI for customer service</h3>
-<p>Your customers already use WhatsApp. We set up WhatsApp Business ordering, automated replies and AI assistants that answer common questions in English or Swahili, take orders and hand over to a person when needed. Read <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">what WhatsApp chatbots are allowed to do and what they cost in 2026</a>.</p>
-<h3>AI agents already working in Kenya</h3>
-<p>We built an AI agent for a digital lender that took in <strong>KES 5.4M in loan top-up applications in its first week</strong>. Read the <a href="{{/work/#loan-top-up-agent}}">case study</a> and our guide to <a href="{{/blog/ai-agents-for-lenders-kenya/}}">AI agents for lenders and SACCOs</a>, or see our <a href="{{/services/ai-automation/}}">AI and automation services</a>. New to budgeting for this? Start with <a href="{{/blog/ai-automation-cost-kenya/}}">what AI automation costs in Kenya</a>.</p>
+<p>Mobile money is just as central elsewhere in the region, through different providers. MTN and Airtel lead in Uganda (<a href="https://business.cornell.edu/centers/2025/12/23/why-fintechs-are-winning-in-nigeria/" rel="noopener">Cornell, 2025</a>), MTN is the largest in Rwanda, and in Tanzania M-Pesa, Mixx by Yas and Airtel Money hold about 89% of accounts (<a href="https://thecitizen.co.tz/tanzania/news/national/mobile-money-surge-fuels-cashless-growth-5578364" rel="noopener">TCRA data via The Citizen</a>). Each provider has its own API and onboarding, so outside Kenya we confirm the payment integration during discovery.</p>
+<h3>AI agents on WhatsApp</h3>
+<p>WhatsApp is where many East African customers expect to reach a business, so our agents use it as a channel. They answer common questions in English or Swahili, take orders or enquiries, log them in your systems and hand over to a person when needed. Read <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">what WhatsApp chatbots are allowed to do and what they cost in 2026</a>.</p>
 <h3>Local SEO in Nairobi and beyond</h3>
 <p>We optimise your Google Business Profile, local citations and service-area pages so you show up when customers search for "near me" services in Nairobi, Mombasa, Kisumu, Kampala, Dar es Salaam or Kigali.</p>
 <h3>Working with businesses across Nairobi</h3>
@@ -1581,9 +1703,10 @@ EAST_AFRICA_BODY = """<section class="band"><div class="wrap"><div class="grid g
 </div>
 <div class="grid" style="align-content:start;gap:20px">
 <div class="table-wrap"><table><thead><tr><th>Need</th><th>What we build</th></tr></thead><tbody>
+<tr><td>Adopt AI</td><td>An assessment, then agents in your ERP, CRM and WhatsApp</td></tr>
 <tr><td>Sell online</td><td>E-commerce with M-Pesa STK Push, delivery zones and WhatsApp order alerts</td></tr>
 <tr><td>Get found</td><td>Google Business Profile, local SEO, Swahili/English pages</td></tr>
-<tr><td>Serve customers faster</td><td>WhatsApp Business bots and AI assistants</td></tr>
+<tr><td>Serve customers faster</td><td>AI agents that answer on WhatsApp and hand over to your team</td></tr>
 <tr><td>Run operations</td><td>Inventory, orders, bookings and invoicing</td></tr>
 <tr><td>Grow a startup</td><td>MVPs, mobile apps and mobile money payment flows</td></tr>
 </tbody></table></div>
@@ -1594,28 +1717,28 @@ EAST_AFRICA_BODY = """<section class="band"><div class="wrap"><div class="grid g
 EAST_AFRICA_FAQ = [
  ("Do you build websites for businesses in Nairobi?", "Yes. We're a Nairobi-based agency and build websites, e-commerce stores, software and marketing campaigns for Kenyan businesses, with in-person meetings available."),
  ("Can you integrate M-Pesa into my website or app?", "Yes. We integrate M-Pesa through Safaricom's Daraja API, including STK Push checkout, Paybill and Till payments, B2C payouts and automatic reconciliation. Adding it to an existing site is quoted after a short discovery."),
- ("Do you work with businesses in Uganda, Tanzania and Rwanda?", "Yes. We work with businesses across East Africa remotely, by video call."),
+ ("Do you work with businesses in Uganda, Tanzania and Rwanda?", "Yes. We work across East Africa, remotely by video call, and in person in Nairobi. Outside Kenya, we confirm the local mobile money integration during discovery."),
  ("Can I pay in Kenyan shillings?", "Yes. Our prices are published in USD and you can pay the equivalent in KES by bank transfer at the day's exchange rate."),
- ("Can you build a WhatsApp chatbot for my business?", "Yes. We build WhatsApp Business ordering flows, automated replies and AI assistants that answer in English or Swahili and hand over to your team when needed."),
+ ("Can you build a WhatsApp chatbot for my business?", "Yes, usually as part of an AI agent. It answers in English or Swahili, takes orders or enquiries, logs them in your CRM or ERP and hands over to your team when needed."),
 ]
 
 WEB["updated"] = "2026-12-05"
 SEO["updated"] = "2026-11-29"
-AI["updated"] = "2026-11-29"
+AI["updated"] = "2026-12-14"
 SOFT["updated"] = "2026-11-29"
 
 PAGES = [
- dict(path="", updated="2026-12-05", title="Sahara Nova | AI Agents & Automation for Businesses in Kenya",
-         description="Sahara Nova builds AI agents, automation, websites and software for businesses in Kenya, East Africa and worldwide. Nairobi team, fixed prices.",
-      h1="The Nairobi digital agency that works your hours", hero=HOME_HERO, body=HOME_BODY, faq=HOME_FAQ,
-      faq_title="Questions small businesses ask us"),
- dict(path="services/", updated="2026-11-29", title="Web, Software, SEO & AI for Small Businesses | Sahara Nova",
-      description="Web design and development, custom software and apps, SEO and digital marketing, and AI automation for small and mid-sized businesses, from one team in Nairobi.",
-      eyebrow="Services", h1="Everything digital, from one team",
-      lede="Four disciplines, one project lead, one invoice. Start with the service you need most and add the others when you're ready.",
+ dict(path="", updated="2026-12-14", title="Sahara Nova | AI Strategy & AI Agents in Kenya & East Africa",
+         description="AI strategy and AI agents for businesses in Kenya, East Africa and beyond: find where AI pays off, then agents inside your ERP, CRM and WhatsApp.",
+      h1="AI that works inside your business, from strategy to agents in production", hero=HOME_HERO, body=HOME_BODY, faq=HOME_FAQ,
+      faq_title="Questions about working with us"),
+ dict(path="services/", updated="2026-12-14", title="AI, Software, Web & SEO Services for Businesses | Sahara Nova",
+      description="AI strategy and AI agents first, plus custom software, web design and SEO for businesses in Kenya, East Africa and worldwide, from one team in Nairobi.",
+      eyebrow="Services", h1="AI strategy and agents, with the software, web and SEO around them",
+      lede="We're AI specialists first. One founder-led team in Nairobi, which also builds the software, websites and search visibility your AI work depends on.",
       crumbs=[("/services/", "Services")], body=SERVICES_BODY),
  WEB, SOFT, SEO, AI,
- dict(path="why-kenya/", updated="2026-11-29", title="Hire Developers in Kenya: Costs, Time Zones and Vetting",
+ dict(path="why-kenya/", updated="2026-12-14", title="Hire Developers in Kenya: Costs, Time Zones and Vetting",
       description="Why teams hire developers in Kenya: 6–8 hours of overlap with Europe, English-first communication, lower rates, and a checklist for vetting an agency.",
       eyebrow="Why Kenya", h1="Why hire a development team in Kenya?",
       lede="Time zone overlap with Europe, English as a working language, and rates well below onshore agencies. Here is what working with developers in Nairobi looks like in practice.",
@@ -1623,26 +1746,26 @@ PAGES = [
       faq=[("Is it safe to outsource development to Kenya?", "Yes, if you choose your partner carefully. Kenya's legal system is based on English common law, its Data Protection Act 2019 follows GDPR principles, and contracts can assign full IP ownership to you."),
            ("What time zone is Kenya in?", "Kenya uses East Africa Time (EAT), UTC+3, all year round with no daylight saving. That is 2–3 hours ahead of the UK and 1–2 hours ahead of central Europe."),
            ("How much do Kenyan developers cost?", "Agency rates in Kenya typically range from under $25 to $99 per hour, depending on seniority and agency size.")]),
- dict(path="work/", title="AI Agent Case Studies: Odoo, HubSpot & Lending | Sahara Nova",
-      description="AI agents we've built: loan top-up intake for a lender, email-to-Odoo order processing, a HubSpot CRM agent, and support and lead intake agents.",
+ dict(path="work/", updated="2026-12-14", title="AI Agent Case Studies: Odoo, HubSpot & Lending | Sahara Nova",
+      description="AI agents we've built: loan top-up intake, email-to-Odoo orders, a HubSpot CRM agent, support agents, and the agents that run our own sales.",
       eyebrow="Our work", h1="AI agents we've built",
-      lede="Real agents running inside real businesses: taking in loan applications, processing orders in an ERP, working a CRM pipeline and talking to customers. Built by our founder, James, in a previous role; client names are withheld.",
+      lede="Real agents running inside real businesses: taking in loan applications, processing orders in an ERP, working a CRM pipeline and talking to customers. The client agents were built by our founder, James, in a previous role, with client names withheld. The last case is our own sales setup.",
       crumbs=[("/work/", "Work")], body=WORK_BODY, cases=True),
- dict(path="east-africa/", title="Web Design & Software Company in Nairobi, Kenya | Sahara Nova",
-      description="Nairobi web design, software, SEO and AI for businesses in Kenya and East Africa: M-Pesa integration, WhatsApp bots, fast mobile sites and local SEO.",
-      eyebrow="Kenya &amp; East Africa", h1="Web design, software and marketing for businesses in Kenya and East Africa",
-      lede="A Nairobi team building fast websites, M-Pesa-ready apps, WhatsApp automation and local SEO for businesses in Kenya, Uganda, Tanzania and Rwanda.",
+ dict(path="east-africa/", updated="2026-12-14", title="Web Design & Software Company in Nairobi, Kenya | Sahara Nova",
+      description="Nairobi team for AI agents, web design, software and SEO across Kenya and East Africa: mobile money integration, WhatsApp agents, fast mobile sites.",
+      eyebrow="Kenya &amp; East Africa", h1="AI, web design and software for businesses in Kenya and East Africa",
+      lede="A Nairobi team working across Kenya, Uganda, Tanzania and Rwanda: AI agents on the channels your customers use, mobile-money-ready apps, fast websites and local SEO.",
       crumbs=[("/east-africa/", "Kenya & East Africa")], body=EAST_AFRICA_BODY, faq=EAST_AFRICA_FAQ,
       area=["Kenya", "Uganda", "Tanzania", "Rwanda"]),
- dict(path="pricing/", updated="2026-11-29", title="Website, Software & AI Automation Pricing | Sahara Nova",
-      description="Prices before you call: websites from $1,500, SEO & AEO from $900, automation from $1,200, AI agents from $3,500. Fixed quote 2 working days after a call.",
-      eyebrow="Pricing", h1="Transparent pricing, fixed quotes",
-      lede="Published starting prices, so you know if we fit your budget before you pick up the phone.",
+ dict(path="pricing/", updated="2026-12-14", title="AI Automation, Website & Software Pricing | Sahara Nova",
+      description="Three AI offers: AI Kickstart, Custom AI Agent and AI Care Plan, plus software, website and SEO prices. Projects from $1,200, with a fixed quote after a call.",
+      eyebrow="Pricing", h1="Simple pricing: assess, build, run",
+      lede="Three offers that follow how AI work actually happens. See what each one includes, then open the starting price when you're ready.",
       crumbs=[("/pricing/", "Pricing")], body=PRICING_BODY, faq=PRICING_FAQ),
- dict(path="about/", updated="2026-10-28", title="About Sahara Nova | Digital Agency in Nairobi, Kenya",
-      description="Sahara Nova is a small, senior digital team in Nairobi, Kenya, helping small and mid-sized businesses worldwide with websites, software, SEO and automation.",
-      eyebrow="About", h1="A small senior team, built for clients anywhere",
-      lede="We're a Nairobi-based digital agency that believes small businesses deserve senior, transparent, fairly priced digital work.",
+ dict(path="about/", updated="2026-12-14", title="About Sahara Nova | AI Adoption Partner in Nairobi, Kenya",
+      description="Sahara Nova is a founder-led AI adoption partner in Nairobi, Kenya, for businesses across East Africa and beyond: AI strategy, agents, software, web and SEO.",
+      eyebrow="About", h1="Founder-led, from AI strategy to agents in production",
+      lede="Founder-led. James leads every project and specialists join for design, engineering and SEO. We work with businesses across East Africa and beyond.",
       crumbs=[("/about/", "About")], body=ABOUT_BODY),
  dict(path="contact/", updated="2026-12-05", title="Contact Sahara Nova | Book an AI Automation Call, Nairobi",
       description="Tell us about your website, software, SEO or automation project. We reply within one working day and send a fixed quote within two working days of our call.",
@@ -1667,12 +1790,12 @@ PAGES = [
       eyebrow="Guide", h1="WhatsApp chatbot costs in Kenya and East Africa (2026): rates, examples and rules",
       lede="What a WhatsApp chatbot costs your business in Kenya and East Africa since Meta's October 2026 pricing change, in dollars and shillings, and the rules it has to follow.",
       crumbs=[("/blog/", "Blog"), ("/blog/whatsapp-ai-chatbot-rules-and-costs-2026/", "WhatsApp AI chatbots 2026")],
-      article={"date": "2026-11-03", "modified": "2026-12-05"}, body=WHATSAPP_BOTS_BODY,
+      article={"date": "2026-11-03", "modified": "2026-12-14"}, body=WHATSAPP_BOTS_BODY,
       faq=[("Are AI chatbots banned on WhatsApp?", "General-purpose AI assistants, where the AI itself is the product, have been barred from the WhatsApp Business Platform since 15 January 2026. Business chatbots that support your own products and customers, such as order, booking, support and lead-qualification bots, are still allowed."),
            ("How much does a WhatsApp chatbot cost in Kenya?", "In Meta fees, each number gets 1,000 free service replies a month. After that, each reply costs $0.0040 (about KES 0.52) for customers in Kenya, Uganda, Tanzania, Rwanda or Ethiopia, and each marketing message costs $0.0225 (about KES 2.93). A support bot sending 3,000 replies and 500 order updates a month pays about KES 1,300 a month to Meta. Add your provider's fees and the AI model's usage cost. Building the bot is a separate, one-off cost."),
            ("What affects how much a WhatsApp chatbot costs?", "Four things: your customers' country, because Meta prices by the recipient's country code; the message category, with marketing templates the most expensive; your volume, since each number gets 1,000 free service replies a month and utility rates fall at higher volume tiers; and costs outside Meta, namely your provider's fees and the AI model that writes the replies."),
            ("Do AI replies, images or videos cost more on WhatsApp?", "Not in Meta's fees. Meta's rate card prices each delivered message by category and country, whether it's text, an image or a document, and it doesn't charge differently for AI-written replies. The AI model itself is a separate cost from your AI provider, billed by usage."),
-           ("How much does a custom WhatsApp sales bot cost to build?", "With us, an AI assistant starts from $2,500, and a custom AI agent that acts in your CRM, ERP or booking system starts from $3,500. Running costs (Meta's message fees, the AI model and any automation plan) are passed through at cost, and our AI Care Plan, from $250 a month, covers monitoring and updates. See our <a href=\"{{/pricing/}}\">pricing</a>."),
+           ("How much does a custom WhatsApp sales bot cost to build?", "With us, a custom AI agent that acts in your CRM, ERP or booking system, with the WhatsApp assistant included, starts from $3,500. Running costs (Meta's message fees, the AI model and any automation plan) are passed through at cost, and our AI Care Plan, from $250 a month, covers monitoring and updates. See our <a href=\"{{/pricing/}}\">pricing</a>."),
            ("Can I use the free WhatsApp Business app for an AI chatbot?", "No. The Business app is for manual replies with simple automations. An AI chatbot needs the WhatsApp Business Platform (API), through Meta's Cloud API or a Business Solution Provider.")]),
  dict(path="blog/automate-email-orders-into-odoo-with-ai/",
       title="Automate Email Orders in Odoo With AI: A Practical Guide",
@@ -1690,8 +1813,8 @@ PAGES = [
       eyebrow="Guide", h1="AI automation for businesses in Kenya: what it costs and how to choose",
       lede="The three layers of cost, what moves each one up, the Kenya-specific checks, and the questions that separate a serious provider from a demo.",
       crumbs=[("/blog/", "Blog"), ("/blog/ai-automation-cost-kenya/", "AI automation cost in Kenya")],
-      article={"date": "2026-11-16"}, body=AI_COST_KENYA_BODY,
-      faq=[("How much does AI automation cost in Kenya?", "As a benchmark from Sahara Nova&rsquo;s published prices: a simple workflow automation from $1,200, an AI assistant from $2,500, and a custom AI agent that acts in your ERP or CRM from $3,500, which starts with an $800 discovery week credited to the build. Running costs such as AI model usage and WhatsApp fees are billed at cost, and maintenance starts at $250 a month. Other agencies price differently."),
+      article={"date": "2026-11-16", "modified": "2026-12-14"}, body=AI_COST_KENYA_BODY,
+      faq=[("How much does AI automation cost in Kenya?", "As a benchmark from Sahara Nova&rsquo;s published prices: an AI Kickstart from $1,200 (audit, roadmap and one or two workflows automated), and a custom AI agent that acts in your ERP, CRM or WhatsApp from $3,500, which starts with an $800 discovery week credited to the build. Running costs such as AI model usage and WhatsApp fees are billed at cost, and maintenance starts at $250 a month. Other agencies price differently."),
            ("Can I pay for AI automation in Kenyan shillings?", "Our prices are set in USD, and Kenyan businesses can pay the equivalent in KES by bank transfer."),
            ("Do I need AI, or is normal automation enough?", "If the inputs are structured, such as form fields or payment statuses, a rule-based workflow in Make, Zapier or n8n is usually cheaper and more predictable. Use AI where a person currently has to read free text, such as emails, documents or chat messages, or where multi-step work spans several systems."),
            ("What results have AI agents produced for Kenyan businesses?", "Two confirmed results from our own projects: a loan top-up agent for a digital lender took in KES 5.4M in applications in its first week, and a CRM sales agent cut average reply time to new leads from about five days to instant.")]),
@@ -1723,7 +1846,7 @@ PAGES = [
       eyebrow="Guide", h1="Which processes should you automate with AI? A practical audit",
       lede="Most AI projects that disappoint started with the tool instead of the process. Here's how to choose what to automate, and how, before you spend anything.",
       crumbs=[("/blog/", "Blog"), ("/blog/which-processes-to-automate-with-ai/", "What to automate with AI")],
-      article={"date": "2026-10-27", "modified": "2026-11-29"}, body=AI_AUDIT_BODY,
+      article={"date": "2026-10-27", "modified": "2026-12-14"}, body=AI_AUDIT_BODY,
       faq=[("Which business processes are best to automate with AI?", "Frequent, digital processes with stable steps, connectable systems and mistakes that are easy to catch. Use AI specifically where a person currently has to read free text, such as emails, documents or chat messages."),
            ("Do I need AI, or is normal automation enough?", "If the inputs are already structured, such as form fields or payment statuses, a rule-based workflow in Make, Zapier, n8n or your CRM is usually cheaper and more predictable. Add AI only for unstructured inputs or conversations."),
            ("When should a business not automate a process?", "When the process isn't agreed or keeps changing, happens rarely, has costly mistakes no one reviews, runs on tools without an API, or has no measurable benefit.")]),

@@ -255,3 +255,11 @@ form.contact{display:grid;gap:16px;background:var(--surface);border:1px solid va
 .prose code{font:.88em var(--f-mono)}
 .prose pre code{font:inherit;white-space:pre}
 table.compact{min-width:0}
+/* Price reveal: value first, starting price on request (content stays in the HTML for search engines) */
+details.reveal{border-top:1px solid var(--line);padding-top:14px}
+details.reveal summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--accent-ink)}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::after{content:"+";font:600 1.1rem/1 var(--f-mono)}
+details.reveal[open] summary::after{content:"−"}
+details.reveal[open] summary{margin-bottom:12px}
+details.reveal .price{margin-bottom:6px}
