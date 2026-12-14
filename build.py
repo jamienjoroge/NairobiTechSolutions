@@ -195,7 +195,7 @@ def render(p):
 </main>
 {FOOTER}
 <script src="{js}" defer></script>
-<script src="{fx}" defer></script>""" + (f'\n<script src="{rel(path, "/assets/analytics.js")}" data-ga="{SITE["ga4_id"]}" defer></script>' if SITE.get("ga4_id") else "")
+<script src="{fx}" defer></script>""" + (f'\n<script src="{rel(path, "/assets/analytics.js")}" data-ga="{SITE["ga4_id"]}" defer></script>' if SITE.get("ga4_id") else "") + f'\n<script src="{rel(path, "/assets/chat.js")}" defer></script>'
 
     body = links(body, path).replace("__YEAR__", str(datetime.date.today().year))
     body = body.replace("__COOKIE__", ' · <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>' if SITE.get("ga4_id") else "")
@@ -313,7 +313,7 @@ NETLIFY = """[build]
     X-Frame-Options = "DENY"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' https://www.googletagmanager.com https://lua-ai-global.github.io; style-src 'self' 'unsafe-inline' https://lua-ai-global.github.io; img-src 'self' data: blob: https:; font-src 'self' data: https://lua-ai-global.github.io; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.heylua.ai wss://*.heylua.ai; media-src 'self' blob: https://*.heylua.ai; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
 [[headers]]
   for = "/assets/*"
