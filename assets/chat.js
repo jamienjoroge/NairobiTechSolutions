@@ -18,7 +18,19 @@
     s.async = true;
     s.onload = function () {
       if (!window.LuaPop) return;
-      window.LuaPop.init({ agentId: AGENT_ID, environment: "production" });
+      window.LuaPop.init({
+        agentId: AGENT_ID,
+        environment: "production",
+        chatTitle: "Nia \u00b7 Sahara Nova",
+        welcomeMessage: "Hi, I'm Nia from Sahara Nova. Ask me what an AI agent could do for your business, what a WhatsApp chatbot costs, or book a call with James.",
+        chatInputPlaceholder: "Ask about AI agents, websites or pricing\u2026",
+        buttonText: "Chat with Nia",
+        buttonColor: "#C8791E",
+        popupButtonStyles: { color: "#161A2E" },
+        // The site's Permissions-Policy blocks the microphone, so hide voice controls.
+        voiceModeEnabled: false,
+        microphoneEnabled: false
+      });
       if (typeof window.gtag === "function") {
         window.gtag("event", "chat_widget_loaded");
       }
