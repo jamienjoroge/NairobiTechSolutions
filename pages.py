@@ -188,19 +188,19 @@ OFFERS = [
       items=["Process audit of how the work flows today", "Ranked automation opportunities, each with an ROI estimate",
              "A roadmap: what to build first, what to leave alone", "Your first 1–2 workflows automated, with error alerts and documentation",
              "Delivered in about 2 weeks"],
-      price="$1,200", unit="from", affects="Price depends on how many teams and processes are in scope.",
+      price="$1,200", kes="about KES 156,000", unit="from", affects="Price depends on how many teams and processes are in scope.",
       cta="Start with a Kickstart"),
  dict(id="custom-agent", tag="Build", name="Custom AI Agent", outcome="An agent that does real work inside your ERP, CRM, email or WhatsApp.",
       items=["Starts with a short paid discovery week that ends in a fixed, itemised quote",
              "Built with a demo every week, connected to the systems you already run",
              "A person approves anything important",
              "Website and WhatsApp assistants included: official WhatsApp Business API, handoff to a person, conversations logged to your CRM"],
-      price="$3,500", unit="from", affects="Includes an $800 discovery week, credited to the build. Price depends on how many systems the agent works in, its channels and languages, and how clean your data is.",
+      price="$3,500", kes="about KES 455,000", unit="from", affects="Includes an $800 discovery week, credited to the build. Price depends on how many systems the agent works in, its channels and languages, and how clean your data is.",
       cta="Scope my agent"),
  dict(id="care-plan", tag="Run", name="AI Care Plan", outcome="Keep your agents accurate, monitored and improving.",
       items=["Monitoring and error alerts", "Fixes, prompt and knowledge updates", "A monthly review of what the agents did and what to improve",
              "Running costs, such as AI model usage and WhatsApp fees, billed at cost"],
-      price="$250", unit="a month, from", affects="Price depends on how many agents you run and how much traffic they handle.",
+      price="$250", kes="about KES 32,500 a month", unit="a month, from", affects="Price depends on how many agents you run and how much traffic they handle.",
       cta="Ask about the Care Plan"),
 ]
 
@@ -211,7 +211,7 @@ def offer_cards(featured="kickstart"):
         out += (f'<div class="plan{" feature" if o["id"] == featured else ""}" id="{o["id"]}"><span class="tag">{o["tag"]}</span>'
                 f'<h3>{o["name"]}</h3><p>{o["outcome"]}</p><ul>{lis}</ul>'
                 f'<details class="reveal" data-offer="{o["name"]}"><summary>See starting price</summary>'
-                f'<div class="price">{o["price"]} <small>{o["unit"]}</small></div><p class="meta">{o["affects"]}</p></details>'
+                f'<div class="price">{o["price"]} <small>{o["unit"]}</small></div><p><strong>{o["kes"]}</strong></p><p class="meta">{o["affects"]}</p></details>'
                 f'<a class="btn{"" if o["id"] == featured else " ghost"}" href="{{{{/contact/}}}}">{o["cta"]}</a></div>')
     return '<div class="grid g3">' + out + '</div>'
 
@@ -591,7 +591,7 @@ WHY_KENYA_BODY = """<section class="band"><div class="wrap">
 PRICING_BODY = """<section class="band"><div class="wrap">
 <div class="sec-head"><p class="label">Three offers</p><h2>Assess, build, run</h2><p class="lede">Start with a Kickstart, build an agent once the payback is clear, and keep it running with a Care Plan. Every project starts with a free 30-minute call and gets a written, fixed quote within two working days of it.</p></div>
 """ + offer_cards() + """
-<p class="meta" style="margin-top:14px">Prices are starting points in USD; Kenyan clients can pay in KES by bank transfer at the day's exchange rate. Your fixed quote depends on scope and integrations, and lists third-party costs separately.</p>
+<p class="meta" style="margin-top:14px">Prices are starting points in USD. Shilling figures are approximate, at about KES 130 to the US dollar (Central Bank of Kenya, December 2026); Kenyan clients pay in KES by bank transfer at the day's rate. Your fixed quote depends on scope and integrations, and lists third-party costs separately.</p>
 </div></section>
 <section class="band alt" id="other-services"><div class="wrap">
 <div class="sec-head"><p class="label">When the work needs it</p><h2>Software, websites and SEO</h2>
