@@ -200,7 +200,7 @@ def render(p):
 <link rel="stylesheet" href="{css}">
 <script type="application/ld+json">
 {schema_for(p)}
-</script>""" + (f'\n<meta name="google-site-verification" content="{SITE["gsc_verification"]}">' if SITE.get("gsc_verification") else "")
+</script>""" + (f'\n<meta name="google-site-verification" content="{SITE["gsc_verification"]}">' if SITE.get("gsc_verification") else "") + ('\n<meta name="metatron-verification" content="metatron-82550981b9">' if p["path"] == "" else "")
 
     body = f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
