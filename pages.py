@@ -259,7 +259,7 @@ HOME_BODY = """<section class="band" style="padding-top:24px" aria-label="Result
 
 <section class="band"><div class="wrap">""" + supporting_html() + """</div></section>
 
-""" + cases_band("Our work", "AI agents we've built and run", alt=False) + """
+""" + cases_band("Our work", "AI agents our team has built", alt=False) + """
 <section class="band"><div class="wrap">
 <div class="sec-head"><p class="label">Why Sahara Nova</p><h2>We start from how your business actually runs</h2></div>
 <div class="grid g3">
@@ -272,7 +272,7 @@ HOME_BODY = """<section class="band" style="padding-top:24px" aria-label="Result
 <section class="band alt" id="try-nia"><div class="wrap">
 <div class="grid g2" style="align-items:center;gap:48px">
 <div class="sec-head" style="margin:0"><p class="label">Try one of our agents</p><h2>Talk to Nia</h2>
-<p class="lede">The chat in the corner is Nia, an AI agent we built and run. She answers questions about our work and passes real enquiries to James. Ask her anything.</p>
+<p class="lede">The chat in the corner is Nia, an AI agent we built and run. She answers questions about our work and passes real enquiries to James. Ask her anything, or read <a href="{{/blog/how-we-built-our-ai-sales-agents/}}">how we built her</a>.</p>
 <div class="btn-row"><button class="btn" type="button" data-open-chat>Chat with Nia</button><a class="btn ghost" href="{{/work/#our-own-sales-agents}}">How Nia works</a></div></div>
 <div class="grid" style="gap:16px">
 <div class="edge"><h3>Filters before it thinks</h3><p>Spam and vendor pitches are screened out before a message reaches the AI model.</p></div>
@@ -728,6 +728,8 @@ PRIVACY_BODY = """<section class="band"><div class="wrap"><div class="prose">
 </div></div></section>"""
 
 BLOG_BODY = """<section class="band"><div class="wrap"><div class="sec-head"><p class="label">Latest</p><h2>Latest guides</h2></div><div class="grid g2">
+<a class="post-card" href="{{/blog/one-ai-agent-across-crm-erp-whatsapp/}}"><span class="meta">Guide · 21 Dec 2026 · 8 min read</span><h3>One AI agent across your CRM, ERP and WhatsApp: when it&rsquo;s worth it</h3><p>When joining your systems with one agent beats each platform&rsquo;s own AI, when it doesn&rsquo;t, and how to design it so it can&rsquo;t do damage.</p><span class="more" style="color:var(--accent-ink);font-weight:600">Read the guide →</span></a>
+<a class="post-card" href="{{/blog/how-we-built-our-ai-sales-agents/}}"><span class="meta">Guide · 21 Dec 2026 · 7 min read</span><h3>How we built our own AI sales agents, and what we kept human</h3><p>A prospecting agent and a website agent filing leads into Odoo, the automatic-sending mistake we fixed, and Kenya&rsquo;s data protection rules.</p><span class="more" style="color:var(--accent-ink);font-weight:600">Read the guide →</span></a>
 <a class="post-card" href="{{/blog/ai-automation-cost-kenya/}}"><span class="meta">Guide · 16 Nov 2026 · 8 min read</span><h3>AI automation for businesses in Kenya: what it costs and how to choose</h3><p>The three layers of cost, the Kenya-specific checks, and seven questions that separate a serious provider from a demo.</p><span class="more" style="color:var(--accent-ink);font-weight:600">Read the guide →</span></a>
 <a class="post-card" href="{{/blog/hubspot-agent-builder/}}"><span class="meta">Guide · 16 Nov 2026 · 7 min read</span><h3>HubSpot Agent Builder: what it can and can&rsquo;t do</h3><p>What agents built inside HubSpot can reach, what they cost in credits, and the point where a custom agent makes more sense.</p><span class="more" style="color:var(--accent-ink);font-weight:600">Read the guide →</span></a>
 <a class="post-card" href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}"><span class="meta">Guide · 3 Nov 2026 · 9 min read</span><h3>WhatsApp AI chatbots in 2026: rules, costs and what's not allowed</h3><p>Meta's AI-provider rules, the October 2026 pricing change, messaging limits, and how to design a bot that stays compliant.</p><span class="more" style="color:var(--accent-ink);font-weight:600">Read the guide →</span></a>
@@ -1727,6 +1729,121 @@ SEO["updated"] = "2026-11-29"
 AI["updated"] = "2026-12-14"
 SOFT["updated"] = "2026-11-29"
 
+ONE_AGENT_BODY = """<section class="band"><div class="wrap"><article class="prose">
+""" + BYLINE.format(date="21 December 2026", mins=8) + """
+<div class="callout"><p><strong>Short answer:</strong> one AI agent that works across your CRM, your ERP and WhatsApp is worth building when a single customer conversation or order needs information from more than one system, and the hand-off between systems is where work stalls today. If the whole job lives inside one platform, that platform&rsquo;s own AI is usually cheaper. Either way, the safe design is the same: give the agent narrow actions in each system, the minimum permissions, rules enforced in code rather than in the prompt, and a person approving anything that commits money or stock.</p></div>
+
+<p>Most business processes don&rsquo;t stay inside one piece of software. A customer asks on WhatsApp whether something is in stock. The answer lives in the ERP. The lead belongs in the CRM. The approval sits with a manager who is out of the office. Every platform now sells its own AI, but each one mostly sees its own data. This guide covers when one agent across all of those systems is the right build, when it isn&rsquo;t, and how to design it so it can&rsquo;t do damage.</p>
+
+<h2>Why the work falls between systems</h2>
+<p>The slow part of most processes isn&rsquo;t inside any one system. It&rsquo;s the gap between them: someone reads a message in one place, looks something up in another and types the result into a third. That re-keying is where delays and mistakes come from, and it&rsquo;s exactly what a platform&rsquo;s built-in AI struggles to reach.</p>
+<p>HubSpot is a good example. Its Agent Builder can reach tools outside HubSpot only through a fixed list of connectors, plus Zapier, and most ERPs aren&rsquo;t on that list. Our <a href="{{/blog/hubspot-agent-builder/}}">HubSpot Agent Builder guide</a> covers the detail. That&rsquo;s a sensible design for a CRM vendor, but it means the agent can&rsquo;t answer &ldquo;is it in stock?&rdquo; when the stock lives in Odoo or SAP.</p>
+
+<h2>What it looks like in practice</h2>
+<p>Three agents built by our team, each working across several systems:</p>
+<ul>
+<li><strong>Orders: inbox, Odoo and WhatsApp.</strong> An agent reads orders arriving in a shared inbox as email text, PDFs or spreadsheets, matches customers and products to Odoo, checks stock, creates a quotation and notifies the approver on WhatsApp. When stock is short it prepares a purchase request. <a href="{{/work/#odoo-order-to-cash-agent}}">Read the case study</a>.</li>
+<li><strong>Bookings: three chat channels and a custom ERP.</strong> For a storage business in Nairobi, one agent answered customers on WhatsApp, Facebook Messenger and Instagram, checked unit availability and prices in the client&rsquo;s own ERP, booked site visits and units, and handed over to a person when someone wanted to bargain or asked for one. Before, enquiries that came in after hours or at the weekend waited until Monday. With the agent, customers could check availability and book at the weekend.</li>
+<li><strong>Lending: credit system, SMS, WhatsApp and CRM.</strong> A top-up agent found customers repaying well in a lender&rsquo;s credit system, offered them a top-up by SMS, qualified them on WhatsApp and logged complete applications in the CRM for a credit analyst to decide. It took in <strong>KES 5.4M in applications in its first week</strong>. <a href="{{/work/#loan-top-up-agent}}">Read the case study</a>.</li>
+</ul>
+<p>In each case the value came from joining the systems up, not from the chat itself. The customer talks in one place, and the agent does the looking-up and the paperwork across the rest.</p>
+
+<h2>When one agent across systems is worth it</h2>
+<ul>
+<li><strong>One conversation needs two or more systems.</strong> &ldquo;Price, stock and delivery date&rdquo; usually means the ERP; &ldquo;who is this customer and what did we promise them&rdquo; means the CRM.</li>
+<li><strong>The hand-off is the bottleneck.</strong> Orders wait for someone to re-key them, or leads wait for someone to check availability before replying.</li>
+<li><strong>Your customers already use one channel.</strong> In Kenya and much of East Africa that is often WhatsApp. One agent on that channel, connected to the back office, saves customers from being passed around.</li>
+<li><strong>Volume is steady.</strong> Enough orders, enquiries or applications every week to repay the build. Our <a href="{{/blog/which-processes-to-automate-with-ai/}}">process audit guide</a> shows how to check.</li>
+</ul>
+
+<h2>When it isn&rsquo;t</h2>
+<ul>
+<li><strong>The whole job lives in one platform.</strong> If everything the agent needs is in HubSpot, use HubSpot&rsquo;s own agents first. Our comparison of <a href="{{/blog/hubspot-breeze-vs-custom-ai-agent/}}">HubSpot&rsquo;s agents and a custom agent</a> helps you decide.</li>
+<li><strong>A system has no API you can use.</strong> On Odoo Online, for example, external API access needs the Custom plan. Check access for every system before planning anything.</li>
+<li><strong>The data disagrees with itself.</strong> If there are three price lists, or stock that is counted once a week, an agent connected to them will answer quickly and wrongly. Fix the source data first.</li>
+<li><strong>The process isn&rsquo;t agreed.</strong> If two staff members handle the same order differently, the agent has no single correct way to follow.</li>
+</ul>
+
+<h2>How to design it so it can&rsquo;t do damage</h2>
+<p>An agent with access to several systems can do more harm than one with access to a single system, so the design matters more than the model. OWASP&rsquo;s Top 10 for LLM applications (2026 edition) lists &ldquo;excessive agency&rdquo; as the third most critical risk, and traces it to three causes: too many functions, too many permissions and too much autonomy. Its recommended controls map directly onto a multi-system agent:</p>
+<ol>
+<li><strong>Narrow actions, not open access.</strong> Give the agent specific actions such as &ldquo;check stock for a product&rdquo; or &ldquo;create a draft quotation&rdquo;, each with strict inputs. Don&rsquo;t give it a general database or API connection.</li>
+<li><strong>Minimum permissions in each system.</strong> Give the agent its own account in each system, with read-only access wherever it only needs to look things up. A booking agent needs to read prices; it doesn&rsquo;t need to edit them.</li>
+<li><strong>Rules in code, not in the prompt.</strong> Discount limits, credit checks and who may approve what should be enforced by the system the agent calls, not by asking the AI to behave. A prompt is guidance; code is a rule.</li>
+<li><strong>A person approves anything that commits the business.</strong> In the agents above, the agent drafts and a person commits: a quotation waits for approval, and a credit analyst makes every lending decision. Low-risk, reversible steps such as answering a stock question can run on their own.</li>
+<li><strong>A clear handover.</strong> Decide in advance which topics go to a person, such as negotiation, complaints or anything the agent can&rsquo;t match confidently, and pass the full conversation along so the customer doesn&rsquo;t repeat themselves.</li>
+<li><strong>Log every action.</strong> Record what the agent read and wrote in each system, so you can trace any mistake and improve the agent.</li>
+</ol>
+<p>One more rule for WhatsApp: Meta&rsquo;s policies and pricing decide what the agent may send and when. Read our <a href="{{/blog/whatsapp-ai-chatbot-rules-and-costs-2026/}}">guide to WhatsApp chatbot rules and costs</a> before designing around that channel.</p>
+
+<h2>What you need before you start</h2>
+<ul>
+<li>A list of every system the process touches, and who owns each one.</li>
+<li>API access, or an export or import route, for each system. Where a system can only take a file, an end-of-day import can still work for the parts that don&rsquo;t need to happen in real time.</li>
+<li>One agreed version of the process, including who approves what.</li>
+<li>One source of truth for prices, stock and customers.</li>
+</ul>
+<p>Our <a href="{{/services/ai-automation/}}">Custom AI Agent</a> starts with a paid discovery week that works through exactly this list, then a fixed quote for the build. Prices are on our <a href="{{/pricing/}}">pricing page</a>, and our guide to <a href="{{/blog/ai-automation-cost-kenya/}}">AI automation costs</a> explains the running costs.</p>
+<p class="meta">Sources: OWASP Top 10 for LLM Applications 2026, &ldquo;LLM03:2026 Excessive Agency&rdquo; (genai.owasp.org, checked 21 December 2026); Cloud Security Alliance, &ldquo;The OWASP Top 10 for LLM Applications (2026): What Changed&rdquo; (21 October 2026). HubSpot connector and Odoo API details as sourced in our linked guides. Case details are from projects built by our team.</p>
+</article></div></section>
+"""
+
+SALES_AGENTS_BODY = """<section class="band"><div class="wrap"><article class="prose">
+""" + BYLINE.format(date="21 December 2026", mins=7) + """
+<div class="callout"><p><strong>Short answer:</strong> we run our own sales on two AI agents. One researches and scores prospects, drafts a first email and files the lead in Odoo; a person approves every email before it goes. The other, Nia, answers visitors on our website and files real enquiries into Odoo for James. The biggest lesson so far: fully automatic sending made our emails land in recipients&rsquo; Promotions tab, so sending stays manual. The AI does the research and the drafting; a person owns every first contact.</p></div>
+
+<p>Sahara Nova is founder-led, which means every hour spent researching prospects or screening enquiries is an hour taken from client work. So we built agents for our own sales, on the same principles we use for clients. This is how they work, what went wrong and what we deliberately kept human.</p>
+
+<h2>Agent one: the prospecting agent</h2>
+<p>The prospecting agent finds small and mid-sized businesses in Kenya that might need AI automation, and does the slow part of outreach:</p>
+<ol>
+<li><strong>Research.</strong> It looks up each company and gathers what it does and how it sells.</li>
+<li><strong>Scoring with fixed rules.</strong> It scores how well each company fits using rules we wrote, not the AI&rsquo;s own judgement. Fixed rules give the same answer every time and we can see why a company scored the way it did. The AI collects the facts; the rules decide.</li>
+<li><strong>A first draft.</strong> It drafts a first email for each good fit.</li>
+<li><strong>Odoo.</strong> It files the lead in our Odoo CRM, so nothing lives only in a spreadsheet or someone&rsquo;s head.</li>
+</ol>
+<p>Then a person reads every draft, edits or rejects it, and approves what goes out. We&rsquo;re on the tenth version of this agent, and most of the changes have been to the research and scoring, not to the writing.</p>
+
+<h2>What went wrong: automatic sending</h2>
+<p>Our first design sent approved emails automatically. They landed in recipients&rsquo; Promotions tab, where a first contact is easy to miss. So we switched automatic sending off. Approved emails now go out by hand from a normal mailbox, and the lead is tagged &ldquo;Outreach sent&rdquo; in Odoo.</p>
+<p>That costs a few minutes a day, but it is the right trade for a small volume of carefully chosen first contacts. If you plan to send at volume, know the rules first. Gmail requires every sender to authenticate their email with SPF or DKIM, and marketing messages must offer one-click unsubscribe with a visible unsubscribe link. Bulk senders, from 5,000 messages a day to personal Gmail accounts, face stricter checks. An agent that sends a lot of near-identical email is exactly what those filters look for.</p>
+
+<h2>Agent two: Nia, on our website</h2>
+<p>The chat in the corner of our site is Nia. She works like this:</p>
+<ol>
+<li><strong>Spam screening first.</strong> Each chat is checked for spam and vendor pitches before the AI model sees it, so junk never reaches the model or costs anything to answer.</li>
+<li><strong>Answers from our own information.</strong> Nia answers questions about our services, published prices and work.</li>
+<li><strong>Real enquiries go to a person.</strong> A genuine enquiry becomes a lead in Odoo, with a to-do for James and an email alert.</li>
+</ol>
+<p>Nia doesn&rsquo;t negotiate, promise delivery dates or quote beyond our published prices. Those conversations belong to James.</p>
+
+<h2>What we kept human, and why</h2>
+<ul>
+<li><strong>Every first email.</strong> A wrong or careless first contact costs more than the minutes saved by sending automatically.</li>
+<li><strong>Every real enquiry.</strong> The agent qualifies and files; a person replies and sells.</li>
+<li><strong>The rules.</strong> Who counts as a good fit is our decision, written down, not something the model works out each time.</li>
+</ul>
+<p>This is the same pattern we use in client work: the agent does the reading, looking-up and drafting, and a person makes the decisions that commit the business. Our guide to <a href="{{/blog/one-ai-agent-across-crm-erp-whatsapp/}}">one agent across your CRM, ERP and WhatsApp</a> covers that design in more detail.</p>
+
+<h2>Results so far</h2>
+<p>It&rsquo;s early, and we won&rsquo;t publish numbers until there are enough to mean something. What we can say: approved outreach emails have already turned into sales calls, and every lead, from outreach or the website, now sits in one CRM with a clear next step.</p>
+
+<h2>If you&rsquo;re in Kenya: the data protection rules</h2>
+<p>Outreach and lead capture use personal data, such as a named contact&rsquo;s email address, so Kenya&rsquo;s Data Protection Act 2019 applies. Section 37 restricts using personal data for commercial purposes without the person&rsquo;s express consent or another legal basis under written law. The Data Protection (General) Regulations 2021 add duties for direct marketing, including a simple way to opt out (regulations 14 to 18). In practice that means:</p>
+<ul>
+<li>Say who you are in every message.</li>
+<li>Give an easy way to opt out, and honour it.</li>
+<li>Keep a do-not-contact list so an agent never re-adds someone who said no.</li>
+<li>Collect only what you need about each prospect.</li>
+</ul>
+<p>How these rules apply to business-to-business outreach depends on your situation. Confirm your obligations with your own legal or compliance adviser before an agent contacts anyone on your behalf.</p>
+
+<h2>Want agents like these for your sales?</h2>
+<p>We build prospecting, lead-intake and CRM agents that work in the systems you already use, with a person approving every message that matters. See our <a href="{{/services/ai-automation/}}">AI and automation services</a>, our <a href="{{/work/#our-own-sales-agents}}">own sales setup as a case study</a>, or <a href="{{/contact/}}">tell us how your sales work today</a>.</p>
+<p class="meta">Sources: Google, &ldquo;Email sender guidelines&rdquo; and &ldquo;Email sender guidelines FAQ&rdquo; (support.google.com, checked 21 December 2026); Data Protection Act 2019, section 37 (Kenya Law); Data Protection (General) Regulations 2021, Part III; Oraro &amp; Company, &ldquo;Beyond the Text of the Law: Adopting Best Practices for Direct Marketing in Kenya&rdquo;. Details of our agents are from our own setup.</p>
+</article></div></section>
+"""
+
 PAGES = [
  dict(path="", updated="2026-12-14", title="Sahara Nova | AI Strategy & AI Agents in Kenya & East Africa",
          description="AI strategy and AI agents for businesses in Kenya, East Africa and beyond: find where AI pays off, then agents inside your ERP, CRM and WhatsApp.",
@@ -1807,6 +1924,26 @@ PAGES = [
       faq=[("Can Odoo create sales orders from emails automatically?", "An email alias can turn an incoming email into a record, but it won't read the order lines and build a quotation. For that you need a third-party app or a custom AI agent connected to Odoo's API."),
            ("Should an AI agent confirm orders in Odoo on its own?", "Not at first. Have the agent create quotations and a person approve them. Confirming starts your delivery and invoicing workflow, so widen the agent's autonomy only when approvers rarely need to edit its quotations."),
            ("Which Odoo plan do I need to connect an AI agent?", "On Odoo Online, external API access requires the Custom plan; it isn't available on One App Free or Standard. Odoo.sh and on-premise installations can use the API. New integrations should use the JSON-2 API.")]),
+ dict(path="blog/one-ai-agent-across-crm-erp-whatsapp/",
+      title="One AI Agent Across Your CRM, ERP and WhatsApp: When It Pays",
+      description="When one AI agent working across your CRM, ERP and WhatsApp beats each platform's own AI, when it doesn't, and how to design it safely with approvals.",
+      eyebrow="Guide", h1="One AI agent across your CRM, ERP and WhatsApp: when it's worth it",
+      lede="Most work falls between systems, not inside them. When one agent that joins them up is the right build, when it isn't, and the design rules that keep it safe.",
+      crumbs=[("/blog/", "Blog"), ("/blog/one-ai-agent-across-crm-erp-whatsapp/", "One agent across systems")],
+      article={"date": "2026-12-21", "modified": "2026-12-21"}, body=ONE_AGENT_BODY,
+      faq=[("Can one AI agent work across my CRM, ERP and WhatsApp?", "Yes, if each system offers an API or an import route. The agent talks to customers on one channel, such as WhatsApp, and looks things up or creates records in the CRM and ERP through narrow, specific actions, with a person approving anything that commits money or stock."),
+           ("Is a custom agent better than my CRM's built-in AI?", "Only when the work needs systems the built-in AI can't reach. If everything the agent needs lives in one platform, that platform's own AI is usually cheaper and simpler. A custom agent earns its cost when one conversation or order needs data from several systems."),
+           ("How do you stop an AI agent doing damage in business systems?", "Give it only the actions it needs, its own account with minimum permissions in each system, rules enforced in code rather than in the prompt, a person approving high-impact steps, and a log of every action. These follow OWASP's guidance on excessive agency.")]),
+ dict(path="blog/how-we-built-our-ai-sales-agents/",
+      title="How We Built Our Own AI Sales Agents, and What We Kept Human",
+      description="Our prospecting agent and website agent Nia: research, fixed-rule scoring, Odoo CRM, a person approving every email, and the automatic-sending mistake we fixed.",
+      eyebrow="Guide", h1="How we built our own AI sales agents, and what we kept human",
+      lede="Two agents run our own sales: one finds and researches prospects, the other answers website visitors. Here's how they work, what went wrong and what stays with a person.",
+      crumbs=[("/blog/", "Blog"), ("/blog/how-we-built-our-ai-sales-agents/", "Our AI sales agents")],
+      article={"date": "2026-12-21", "modified": "2026-12-21"}, body=SALES_AGENTS_BODY,
+      faq=[("Should an AI agent send sales emails automatically?", "For first contacts, we don't. Our automatically sent emails landed in recipients' Promotions tab, so a person now approves and sends each one. The agent does the research and drafting, which is where most of the time goes."),
+           ("How does an AI prospecting agent decide which leads are a good fit?", "Ours scores fit with fixed rules we wrote, using facts the AI gathers. Fixed rules give consistent, explainable scores, rather than leaving the judgement to the model each time."),
+           ("Does Kenya's Data Protection Act apply to AI sales outreach?", "It can. Section 37 of the Data Protection Act 2019 restricts commercial use of personal data without express consent or another basis in written law, and the 2021 General Regulations require a simple opt-out for direct marketing. Confirm how this applies to your outreach with your own legal adviser.")]),
  dict(path="blog/ai-automation-cost-kenya/",
       title="AI Automation for Businesses in Kenya: Costs & How to Choose",
       description="What AI automation costs for Kenyan businesses in 2026: build prices, running costs and maintenance, plus seven questions to ask before choosing a provider.",
